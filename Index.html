@@ -54,7 +54,7 @@ a{color:#22d3ee}img.prev{width:100%;border-radius:12px;margin-top:10px}
 .btn-carregar{background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:0 14px;font-weight:900}
 .btn-x,.btn-mic{background:#2a2a2a;color:#fff;border:1px solid #3a3a3a;border-radius:14px;width:44px;display:flex;align-items:center;justify-content:center}
 .anexo-botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.anexo-botoes button{background:#222;color:#fff;border:1px solid #3a3a3a;border-radius:24px;padding:10px 14px;font-weight:900;display:inline-flex;align-items:center;gap:7px}
+.anexo-botoes button{background:#222;color:#fff;border:1px solid #3a3a3a;border-radius:24px;padding:10px 14px;font-weight:900}
 .card{background:#111;border:1px solid #164e63;border-radius:16px;padding:14px;margin-top:10px}
 .topo-card{display:flex;gap:12px;align-items:center}
 .foto{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid #22d3ee}
@@ -70,7 +70,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .mini{height:74px;display:flex;align-items:flex-end;gap:7px;justify-content:center}
 .mini span{width:18px;border-radius:5px 5px 0 0;transform-origin:bottom;animation:barra 1s ease-in-out infinite}
 .gerando{background:#2b2b2b;border-radius:12px;margin-top:10px;padding:26px;text-align:center}
-.voltar{position:fixed;left:16px;bottom:104px;z-index:36;display:none;align-items:center;gap:8px;background:linear-gradient(90deg,#164e63,#1d4ed8);color:#fff;border:1px solid #22d3ee;border-radius:30px;padding:12px 16px;font-weight:900}
+.voltar{position:fixed;left:16px;bottom:104px;z-index:36;display:none;background:linear-gradient(90deg,#164e63,#1d4ed8);color:#fff;border:1px solid #22d3ee;border-radius:30px;padding:12px 16px;font-weight:900}
 .voltar.show{display:flex}
 .player-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
 .player-frame.vertical{aspect-ratio:9/16;max-height:72vh}
@@ -125,7 +125,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div class="modal" id="modalApis"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>CHAVES DAS APIs</b>
 <button type="button" class="icon-btn" id="btnFecharApis"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
-<p class="small">Já vêm preenchidas com as suas. Só troca se alguma der erro no teste.</p>
+<p class="small">Já vêm preenchidas com as suas.</p>
 <input class="campo" id="keyGroq" placeholder="Groq">
 <input class="campo" id="keyGemini" placeholder="Gemini">
 <input class="campo" id="keyYoutube" placeholder="YouTube">
@@ -308,11 +308,11 @@ function limparFala(t){
  .replace(/\d[\d.]*(?:,\d+)?/g,m=>{
   const limpo=m.replace(/\./g,"").replace(",",".");
   const v=parseFloat(limpo);if(!isFinite(v))return m;
-  if(limpo.includes("."))return numeroExtenso(Math.floor(v))+" vírgula "
-   +limpo.split(".")[1].split("").map(x=>numeroExtenso(Number(x))).join(" ");
+  if(limpo.indexOf(".")>-1)return numeroExtenso(Math.floor(v))+" vírgula "
+   +limpo.substring(limpo.indexOf(".")+1).split("").map(x=>numeroExtenso(Number(x))).join(" ");
   return numeroExtenso(v)})
  .replace(/[^A-Za-zÀ-ÖØ-öø-ÿ\s.,!?;:]/g," ").replace(/\s+/g," ").trim()}
-/* ===== VOZ: Gemini, se falhar usa a do navegador ===== */
+/* ===== VOZ ===== */
 function destravarVoz(){try{
  if(!window._ctx)window._ctx=new(window.AudioContext||window.webkitAudioContext)();
  if(window._ctx.state==="suspended")window._ctx.resume();
@@ -482,7 +482,7 @@ function atualizarGrafics(){
  $("inputBaixo").placeholder=$("inputGrande").placeholder;
  $("textoBtnGrafics").textContent=appGrafics?"NAVEGATION A.I":"NAVEGATION GRAFICS";
  atualizarLogo();atualizarVoltar()}
-/* ===== IA: só modelos que existem ===== */
+/* ===== IA ===== */
 async function chamarGroq(modelo,mensagens){
  const r=await fetchTempo("https://api.groq.com/openai/v1/chat/completions",{
   method:"POST",
@@ -493,8 +493,9 @@ async function chamarGroq(modelo,mensagens){
  return d.choices[0].message.content.trim()}
 async function chamarGemini(modelo,texto,imagem){
  const partes=[{text:texto}];
- if(imagem)partes.push({inlineData:{mimeType:imagem.tipo||"image/jpeg",
-  data:imagem.dataUrl.split(",")[1]}});
+ if(imagem){
+  const base64=imagem.dataUrl.substring(imagem.dataUrl.indexOf(",")+1);
+  partes.push({inlineData:{mimeType:imagem.tipo||"image/jpeg",data:base64}})}
  const r=await fetchTempo(
   "https://generativelanguage.googleapis.com/v1beta/models/"+modelo+":generateContent",{
   method:"POST",
@@ -524,8 +525,7 @@ async function conversar(prompt,imagem){
     if(!erros.includes(e.message))erros.push(e.message);
     statusCarregando("[TENTANDO OUTRO MODELO]")}}
   await esperar(1200)}
- return "Nenhum modelo respondeu. Erros que voltaram:\n"+erros.join("\n")
-  +"\n\nErro 401 ou 403 é chave bloqueada. Erro 429 é cota acabada por agora."}
+ return "Nenhum modelo respondeu. Erros que voltaram:\n"+erros.join("\n")}
 const ehWikipedia=url=>/wikipedia\.org|wikimedia\.org/i.test(String(url||""));
 async function buscarWeb(termo){
  try{
@@ -1155,9 +1155,8 @@ async function enviar(e,anexoPassado){
  let res="",extra="";
  try{
   if(modo==="anexo"&&anexo){
-   if(anexo.isImage){
-    res=await conversar("Analise em portugues: "+texto,anexo);
-   }else res=await conversar("Analise "+anexo.nome+". "+texto+"\n"+anexo.conteudo);
+   if(anexo.isImage)res=await conversar("Analise em portugues: "+texto,anexo);
+   else res=await conversar("Analise "+anexo.nome+". "+texto+"\n"+anexo.conteudo);
   }
   else if(modo==="perfil"){
    const nome=texto.replace(/perfil|canal|conta|do|da|de/gi,"").trim();
