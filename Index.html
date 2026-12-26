@@ -26,8 +26,9 @@ button{cursor:pointer}button:active{transform:scale(.96)}svg{display:block;flex-
 .item{background:#222;border-radius:12px;padding:10px;margin:8px 0;cursor:pointer}
 .center{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 16px 16px}.hidden{display:none!important}
 .login-box{width:100%;max-width:400px;background:linear-gradient(160deg,#1e293b,#111827);border:1px solid #334155;border-radius:28px;padding:30px 24px;text-align:center}
-.input-wrap{background:#ffffff10;border:1px solid #334155;border-radius:16px;padding:0 16px;margin:12px 0}
-.input-wrap input{width:100%;background:transparent;border:0;outline:0;color:#fff;padding:14px 0}
+.input-wrap{background:#ffffff10;border:1px solid #334155;border-radius:16px;padding:0 16px;margin:12px 0;display:flex;align-items:center;gap:6px}
+.input-wrap input{flex:1;background:transparent;border:0;outline:0;color:#fff;padding:14px 0}
+.input-wrap button{background:transparent;border:0;color:#94a3b8;display:flex}
 .small{font-size:12px;color:#999}
 .buscador{width:100%;max-width:760px;background:#1e1e1e;border:1px solid #333;border-radius:28px;display:flex;align-items:center;padding:6px;gap:4px;position:relative;flex-wrap:wrap}
 .buscador input{flex:1;min-width:100px;background:transparent;border:0;outline:0;color:#fff;padding:12px 4px}
@@ -141,11 +142,12 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <button type="button" class="pill" id="btnEntrarTopo">Entrar</button></div></div>
 <div class="center" id="telaLogin"><div class="login-box">
 <div class="logo" style="font-size:27px;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="#22d3ee"/></svg><span>NAVEGATION<b>.</b></span></div>
-<h2>Como quer ser chamado?</h2><p class="small">Coloca teu nome.</p>
-<div class="input-wrap"><input id="inputNome" placeholder="Teu nome"></div>
-<div class="input-wrap"><input id="inputEmail" placeholder="Email (opcional)"></div>
+<h2>Entrar na conta</h2><p class="small">Nome, email e senha obrigatórios. Na primeira vez a conta é criada com essa senha.</p>
+<div class="input-wrap"><input id="inputNome" placeholder="Teu nome" autocomplete="name"></div>
+<div class="input-wrap"><input id="inputEmail" type="email" placeholder="Teu email" autocomplete="email"></div>
+<div class="input-wrap"><input id="inputSenha" type="password" placeholder="Tua senha (mínimo 4)" autocomplete="current-password">
+<button type="button" id="btnVerSenha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <button type="button" class="principal" id="btnLogin">Entrar</button>
-<button type="button" class="ghost" id="btnSemLogin">Continuar sem entrar</button>
 <p class="small" id="statusLogin"></p></div></div>
 <div class="center hidden" id="telaPrincipal">
 <h1 style="font-weight:400" id="tituloPrincipal">Como posso ajudar?</h1>
@@ -316,15 +318,15 @@ function pcmWav(b64){const bin=atob(b64),bytes=new Uint8Array(bin.length);
 /* Fetch com limite de tempo e nova tentativa, pra conexão não falhar do nada */
 async function fetchTempo(url,opcoes,ms){
  let ultimoErro=null;
- for(let tent=0;tent<3;tent++){
+ for(let tent=0;tent<4;tent++){
   const ctrl=new AbortController();
   const rel=setTimeout(()=>ctrl.abort(),ms||20000);
   try{
    const r=await fetch(url,Object.assign({},opcoes,{signal:ctrl.signal}));
    clearTimeout(rel);
-   if(r.status>=500&&tent<2){await esperar(700*(tent+1));continue}
+   if((r.status>=500||r.status===429)&&tent<3){await esperar(900*(tent+1));continue}
    return r;
-  }catch(e){clearTimeout(rel);ultimoErro=e;await esperar(700*(tent+1))}}
+  }catch(e){clearTimeout(rel);ultimoErro=e;await esperar(900*(tent+1))}}
  throw ultimoErro}
 let ttsQuebrado=false;
 async function audioGemini(trecho){
@@ -385,11 +387,12 @@ async function falarIA(texto){
    parte.audio.onerror=()=>res(false);
    parte.audio.play().then(()=>{}).catch(()=>res(false))});
   if(!tocou&&meu===falaToken&&somLigado)await falarNavegador(parte.trecho)}}
-/* PESQUISA POR VOZ: pede permissão do microfone e ouve */
-let reconhecimentoAtual=null;
+/* PESQUISA POR VOZ: pede permissão e reconecta sozinho se a rede cair */
+let reconhecimentoAtual=null,pararMic=false;
 async function ouvirVoz(botao,campo,aoTerminar){
- if(reconhecimentoAtual){try{reconhecimentoAtual.stop()}catch(e){}return}
- destravarVoz();pararFala();
+ if(reconhecimentoAtual){pararMic=true;
+  try{reconhecimentoAtual.stop()}catch(e){}return}
+ destravarVoz();pararFala();pararMic=false;
  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!R)return alert("Sem reconhecimento de voz neste navegador. Usa Chrome ou Edge.");
  if(!window.isSecureContext)
@@ -398,39 +401,57 @@ async function ouvirVoz(botao,campo,aoTerminar){
  try{
   const fluxo=await navigator.mediaDevices.getUserMedia({audio:true});
   fluxo.getTracks().forEach(t=>t.stop());
+  await esperar(350);
  }catch(e){
   return alert("Microfone negado. Libera no cadeado da barra de endereço e tenta de novo.")}
- const rec=new R();
- reconhecimentoAtual=rec;
- rec.lang="pt-BR";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
  const placeholderAntes=campo.placeholder;
- let textoFinal="",terminou=false;
+ let textoFinal="",terminou=false,tentativas=0;
  if(botao)botao.classList.add("ouvindo");
  campo.placeholder="Ouvindo... fala aí";
  campo.value="";
- rec.onresult=e=>{
-  let parcial="";
-  for(let i=e.resultIndex;i<e.results.length;i++){
-   if(e.results[i].isFinal)textoFinal+=e.results[i][0].transcript;
-   else parcial+=e.results[i][0].transcript}
-  campo.value=(textoFinal+parcial).trim()};
- rec.onerror=e=>{
-  if(e.error==="not-allowed"||e.error==="service-not-allowed")
-   alert("Microfone negado. Libera nas configurações do site.");
-  else if(e.error==="no-speech")
-   alert("Não ouvi nada. Tenta de novo.");
-  else if(e.error!=="aborted")
-   alert("Erro no microfone: "+e.error)};
- rec.onend=()=>{
+ const encerrar=()=>{
   reconhecimentoAtual=null;
   if(botao)botao.classList.remove("ouvindo");
   campo.placeholder=placeholderAntes;
   const texto=campo.value.trim();
-  if(texto&&aoTerminar&&!terminou){terminou=true;aoTerminar(texto)}};
- try{rec.start()}catch(e){
-  reconhecimentoAtual=null;
-  if(botao)botao.classList.remove("ouvindo");
-  campo.placeholder=placeholderAntes}}
+  if(texto&&aoTerminar&&!terminou&&!pararMic){
+   terminou=true;aoTerminar(texto)}};
+ const iniciar=()=>{
+  if(pararMic)return encerrar();
+  const rec=new R();
+  reconhecimentoAtual=rec;
+  rec.lang="pt-BR";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  let erroRede=false;
+  rec.onresult=e=>{
+   tentativas=0;
+   let parcial="";
+   for(let i=e.resultIndex;i<e.results.length;i++){
+    if(e.results[i].isFinal)textoFinal+=e.results[i][0].transcript;
+    else parcial+=e.results[i][0].transcript}
+   campo.value=(textoFinal+parcial).trim()};
+  rec.onerror=e=>{
+   console.warn("NAVEGATION mic:",e.error);
+   if(e.error==="network"||e.error==="no-speech"||e.error==="audio-capture")
+    erroRede=true;
+   else if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+    pararMic=true;
+    alert("Microfone negado. Libera nas configurações do site.")}
+   else if(e.error!=="aborted")erroRede=true};
+  rec.onend=async()=>{
+   if(pararMic||campo.value.trim())return encerrar();
+   /* Conexão do reconhecimento caiu: tenta de novo sozinho */
+   if(erroRede&&tentativas<5){
+    tentativas++;
+    campo.placeholder="Reconectando microfone "+tentativas+"/5... fala aí";
+    await esperar(600*tentativas);
+    iniciar();return}
+   if(erroRede&&!campo.value.trim())
+    alert("O microfone não conseguiu conectar. Confere a internet e toca de novo.");
+   encerrar()};
+  try{rec.start()}catch(e){
+   if(tentativas<5){tentativas++;setTimeout(iniciar,700)}
+   else encerrar()}};
+ iniciar()}
 /* TELAS E MENU */
 function abrirMenu(){$("sidebar").classList.add("open");$("overlay").classList.add("show");renderConversas()}
 function fecharMenu(){$("sidebar").classList.remove("open");$("overlay").classList.remove("show")}
@@ -483,24 +504,53 @@ function atualizarGrafics(){
  $("textoBtnGrafics").textContent=appGrafics?"NAVEGATION A.I":"NAVEGATION GRAFICS";
  atualizarLogo();atualizarVoltar()}
 /* IA E BUSCAS */
+function statusCarregando(texto){
+ const el=document.querySelector("#loadingMsg .procurando");
+ if(el)el.textContent=texto}
 async function conversar(prompt){
  const ins="Você é o NAVEGATION. Português, engraçado, pode usar emojis nas suas respostas, destaque com **assim**. Só mande código se pedirem.\nUsuário: "+prompt;
- try{
-  const r=await fetchTempo("https://api.groq.com/openai/v1/chat/completions",{method:"POST",
-   headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY},
-   body:JSON.stringify({model:"llama-3.3-70b-versatile",max_tokens:4000,
-    messages:[{role:"user",content:ins}]})},30000);
-  const d=await r.json();
-  if(r.ok)return d.choices[0].message.content.trim();
-  throw new Error("groq");
- }catch(e){
-  try{
-   const r2=await fetchTempo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",{
+ /* Vários modelos: se um falhar ou cair, tenta o próximo */
+ const tentativas=[
+  async()=>{
+   const r=await fetchTempo("https://api.groq.com/openai/v1/chat/completions",{method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY},
+    body:JSON.stringify({model:"llama-3.3-70b-versatile",max_tokens:2000,
+     messages:[{role:"user",content:ins}]})},45000);
+   const d=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error("groq "+r.status);
+   return d.choices[0].message.content.trim()},
+  async()=>{
+   const r=await fetchTempo("https://api.groq.com/openai/v1/chat/completions",{method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY},
+    body:JSON.stringify({model:"llama-3.1-8b-instant",max_tokens:2000,
+     messages:[{role:"user",content:ins}]})},45000);
+   const d=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error("groq8b "+r.status);
+   return d.choices[0].message.content.trim()},
+  async()=>{
+   const r=await fetchTempo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",{
     method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
-    body:JSON.stringify({contents:[{role:"user",parts:[{text:ins}]}]})},30000);
-   const d2=await r2.json();
-   return d2.candidates[0].content.parts.map(p=>p.text||"").join("").trim();
-  }catch(e2){return "Minha conexão falhou. Manda de novo."}}}
+    body:JSON.stringify({contents:[{role:"user",parts:[{text:ins}]}]})},45000);
+   const d=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error("gemini "+r.status);
+   return d.candidates[0].content.parts.map(p=>p.text||"").join("").trim()},
+  async()=>{
+   const r=await fetchTempo("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{
+    method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
+    body:JSON.stringify({contents:[{role:"user",parts:[{text:ins}]}]})},45000);
+   const d=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error("gemini25 "+r.status);
+   return d.candidates[0].content.parts.map(p=>p.text||"").join("").trim()}];
+ for(let volta=0;volta<2;volta++){
+  for(let i=0;i<tentativas.length;i++){
+   try{
+    const resposta=await tentativas[i]();
+    if(resposta)return resposta;
+   }catch(e){
+    console.warn("NAVEGATION ia:",e.message);
+    statusCarregando("[CONEXÃO OSCILOU, TENTANDO DE NOVO]")}}
+  await esperar(1200)}
+ return "Tentei todos os modelos e a conexão não respondeu. Confere a internet e manda de novo que eu respondo."}
 const ehWikipedia=url=>/wikipedia\.org|wikimedia\.org/i.test(String(url||""));
 async function buscarWeb(termo){
  try{
@@ -1360,6 +1410,38 @@ async function pesquisarNaveVideo(e,mais){
     :"Nada achado no "+redeAtual.nome+" pra isso. Tenta outro termo.";
    $("btnMaisNV").classList.add("hidden")}
  }catch(erro){$("statusNV").textContent="Erro ao procurar. Tenta de novo."}}
+/* LOGIN COM SENHA */
+function hashSenha(s){let h=0;const t="nav_"+s;
+ for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return String(h)}
+$("btnVerSenha").onclick=()=>{
+ const c=$("inputSenha");
+ c.type=c.type==="password"?"text":"password"};
+$("btnLogin").onclick=()=>{
+ destravarVoz();
+ const nome=$("inputNome").value.trim();
+ const email=$("inputEmail").value.trim().toLowerCase();
+ const senha=$("inputSenha").value;
+ if(!nome)return $("statusLogin").textContent="Coloca teu nome.";
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
+  return $("statusLogin").textContent="Coloca um email válido.";
+ if(senha.length<4)
+  return $("statusLogin").textContent="A senha precisa de pelo menos 4 caracteres.";
+ const contas=ler("nav_contas",{});
+ if(contas[email]){
+  if(contas[email].senha!==hashSenha(senha))
+   return $("statusLogin").textContent="Senha errada pra esse email. Tenta de novo.";
+  contas[email].nome=nome;
+ }else{
+  contas[email]={nome,senha:hashSenha(senha)};
+  $("statusLogin").textContent="Conta criada."}
+ sal("nav_contas",contas);
+ usuario={nome,email};
+ sal("nav_usuario",usuario);
+ $("inputSenha").value="";
+ atualizarTopo();depoisLogin()};
+["inputNome","inputEmail","inputSenha"].forEach(id=>{
+ $(id).addEventListener("keydown",e=>{
+  if(e.key==="Enter")$("btnLogin").click()})});
 /* LIGAÇÃO DE TODOS OS BOTÕES */
 $("btnMenu").onclick=abrirMenu;
 $("btnFecharMenu").onclick=fecharMenu;
@@ -1374,16 +1456,11 @@ $("logoMenu").onclick=()=>{fecharMenu();
 $("btnSom").onclick=()=>{
  somLigado=!somLigado;sal("nav_som",somLigado);atualizarSom();
  if(!somLigado)pararFala();else destravarVoz()};
-$("btnEntrarTopo").onclick=abrirLogin;
-$("btnLogin").onclick=()=>{
- destravarVoz();
- const nome=$("inputNome").value.trim();
- if(!nome){$("statusLogin").textContent="Coloca teu nome.";return}
- usuario={nome,email:$("inputEmail").value.trim()};
- sal("nav_usuario",usuario);atualizarTopo();depoisLogin()};
-$("btnSemLogin").onclick=()=>{
- destravarVoz();usuario={nome:"Visitante",email:""};
- sal("nav_usuario",usuario);atualizarTopo();depoisLogin()};
+$("btnEntrarTopo").onclick=()=>{
+ if(usuario&&usuario.email){
+  $("inputNome").value=usuario.nome||"";
+  $("inputEmail").value=usuario.email||""}
+ abrirLogin()};
 $("btnSair").onclick=()=>{
  usuario=null;localStorage.removeItem("nav_usuario");
  atualizarTopo();fecharMenu();abrirLogin()};
@@ -1404,7 +1481,9 @@ $("btnGrafics").onclick=async()=>{
  $("carregandoGrafics").classList.remove("show");
  if(usuario)ativarGrafics();
  else{graficsPendente=true;abrirLogin()}};
-$("btnNaveVideo").onclick=()=>{fecharMenu();abrirNaveVideo()};
+$("btnNaveVideo").onclick=()=>{fecharMenu();
+ if(!usuario){graficsPendente=false;abrirLogin();return}
+ abrirNaveVideo()};
 $("btnSairNV").onclick=irInicio;
 $("btnVoltar").onclick=()=>{
  pararFala();irInicio();
@@ -1604,5 +1683,10 @@ $("fileInput").addEventListener("change",e=>{
 document.addEventListener("pointerdown",destravarVoz,{once:true});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
 atualizarTopo();renderConversas();atualizarSom();montarRedes();atualizarLogo();
-if(usuario){$("telaLogin").classList.add("hidden");irInicio()}
+/* Só entra direto quem já tem conta com senha */
+if(usuario&&usuario.email&&ler("nav_contas",{})[usuario.email]){
+ $("telaLogin").classList.add("hidden");irInicio();
+}else{
+ usuario=null;localStorage.removeItem("nav_usuario");
+ atualizarTopo();abrirLogin()}
 </script></body></html>
