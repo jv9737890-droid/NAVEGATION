@@ -671,11 +671,11 @@ const salvarMsg=d=>sal("nav_messengers",d);
 function publicarPerfil(){
  if(!usuario)return;
  const contas=ler("nav_contas",{});
- if(contas[usuario.email]){
-  contas[usuario.email].nome=usuario.nome;
-  contas[usuario.email].foto=usuario.foto;
-  contas[usuario.email].visto=Date.now();
-  sal("nav_contas",contas)}}
+ if(!contas[usuario.email])contas[usuario.email]={senha:""};
+ contas[usuario.email].nome=usuario.nome;
+ contas[usuario.email].foto=usuario.foto||fotoGerada(usuario.nome);
+ contas[usuario.email].visto=Date.now();
+ sal("nav_contas",contas)}
 function marcarVisto(){publicarPerfil()}
 setInterval(()=>{if(usuario)publicarPerfil()},30000);
 function textoVisto(email){
@@ -695,7 +695,7 @@ function abrirMessengers(){
  esconderTelas();$("telaMessengers").classList.remove("hidden");
  atualizarVoltar();
  $("statusMsgOnline").textContent="Salvo neste aparelho: contas criadas aqui se encontram e conversam.";
- renderMessengers()}
+ renderMessengers();buscarPessoas()}
 function renderMessengers(){
  if(!usuario)return;
  const d=dadosMsg(),contas=ler("nav_contas",{});
@@ -713,15 +713,27 @@ function renderMessengers(){
   <img src="${c.foto||fotoGerada(c.nome)}" style="width:44px;height:44px;border-radius:50%;object-fit:cover">
   <div><b>${esc(c.nome)}</b><div class="small">${textoVisto(email)}</div></div></div>`}).join("")
   :"<p class='small'>Nenhuma conversa ainda. Pesquisa uma pessoa aí em cima.</p>"}
-$("btnBuscarPessoa").onclick=()=>{
- const termo=$("inputBuscaPessoa").value.trim().toLowerCase();
+function buscarPessoas(){
+ const termo=normalizar($("inputBuscaPessoa").value.trim());
  const contas=ler("nav_contas",{}),d=dadosMsg();
- const achados=Object.entries(contas).filter(([email,c])=>
-  email!==usuario.email&&(!termo||c.nome.toLowerCase().includes(termo)||email.includes(termo)));
+ const todos=Object.entries(contas).filter(([email])=>email!==usuario.email);
+ if(!todos.length){
+  $("resultadoPessoas").innerHTML="<p class='small'>Só tem a tua conta cadastrada neste aparelho. Sai da conta, cria outra com outro email, depois volta pra tua e pesquisa.</p>";
+  return}
+ const achados=todos
+  .filter(([email,c])=>!termo
+   ||normalizar(c.nome).includes(termo)
+   ||normalizar(email).includes(termo))
+  .sort((a,b)=>{
+   const aComeca=normalizar(a[1].nome).startsWith(termo)?0:1;
+   const bComeca=normalizar(b[1].nome).startsWith(termo)?0:1;
+   return aComeca-bComeca||a[1].nome.localeCompare(b[1].nome)});
  if(!achados.length){
   mostrarErro(503,"Pessoa não encontrada.",5);
-  $("resultadoPessoas").innerHTML="<p class='small'>ERRO 503: pessoa não encontrada.</p>";return}
- $("resultadoPessoas").innerHTML=achados.map(([email,c])=>{
+  $("resultadoPessoas").innerHTML="<p class='small'>ERRO 503: ninguém cadastrado com essa inicial/nome. Cadastrados aqui: "
+   +todos.map(([,c])=>esc(c.nome)).join(", ")+"</p>";return}
+ $("resultadoPessoas").innerHTML="<p class='small'>"+achados.length+" pessoa(s) cadastrada(s):</p>"
+  +achados.map(([email,c])=>{
   const jaAmigo=(d.amigos[usuario.email]||[]).includes(email);
   const jaPediu=d.pedidos.some(p=>p.de===usuario.email&&p.para===email);
   return `<div class="item" style="display:flex;gap:10px;align-items:center">
@@ -731,13 +743,17 @@ $("btnBuscarPessoa").onclick=()=>{
    :jaPediu?"<span class='small'>Pedido enviado</span>"
    :`<button type="button" class="acao" data-pedir="${email}">Pedir amizade</button>
      <button type="button" class="acao ativo" data-contato="${email}">Conversar</button>`}
-  </div>`}).join("")};
+  </div>`}).join("")}
+$("btnBuscarPessoa").onclick=buscarPessoas;
+$("inputBuscaPessoa").addEventListener("input",buscarPessoas);
+$("inputBuscaPessoa").addEventListener("keydown",e=>{
+ if(e.key==="Enter")buscarPessoas()});
 $("telaMessengers").addEventListener("click",e=>{
  const d=dadosMsg();
  const pedir=e.target.closest("[data-pedir]");
  if(pedir){
   d.pedidos.push({de:usuario.email,para:pedir.dataset.pedir});
-  salvarMsg(d);$("btnBuscarPessoa").click();return}
+  salvarMsg(d);buscarPessoas();return}
  const aceitar=e.target.closest("[data-aceitar]");
  if(aceitar){
   const outro=aceitar.dataset.aceitar;
@@ -1880,7 +1896,7 @@ $("btnLogin").onclick=()=>{
  if(senha.length<4)
   return $("statusLogin").textContent="A senha precisa de pelo menos 4 caracteres.";
  const contas=ler("nav_contas",{});
- if(contas[email]){
+ if(contas[email]&&contas[email].senha){
   if(contas[email].senha!==hashSenha(senha))
    return $("statusLogin").textContent="Senha errada pra esse email.";
   contas[email].nome=nome;
@@ -2168,9 +2184,10 @@ $("fileInput").addEventListener("change",e=>{
 document.addEventListener("pointerdown",destravarVoz,{once:true});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
 renderConversas();atualizarSom();montarRedes();atualizarLogo();checarInternet();
-if(usuario&&usuario.email&&ler("nav_contas",{})[usuario.email]){
+if(usuario&&usuario.email){
+ publicarPerfil();
  if(!usuario.foto)usuario.foto=ler("nav_contas",{})[usuario.email].foto||fotoGerada(usuario.nome);
- atualizarTopo();publicarPerfil();
+ atualizarTopo();
  $("telaLogin").classList.add("hidden");irInicio();
 }else{
  usuario=null;localStorage.removeItem("nav_usuario");
