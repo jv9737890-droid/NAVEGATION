@@ -1451,8 +1451,8 @@ async function atualizarAoVivo(div){
 async function carregarItem(div){
  const entrada=div.querySelector("input").value.trim();
  const plataforma=div.querySelector("select").value;
- const slot=div.querySelector(".card-slot```javascript
  const slot=div.querySelector(".card-slot");
+ if(!entrada)return alert("Coloca```javascript
  if(!entrada)return alert("Coloca link, @ ou nome exato");
  div._item=null;if(div._timer)clearInterval(div._timer);
  const inicio=Date.now();
