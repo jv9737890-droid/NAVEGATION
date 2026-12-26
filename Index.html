@@ -32,7 +32,7 @@ button{cursor:pointer}button:active{transform:scale(.96)}svg{display:block;flex-
 .buscador{width:100%;max-width:760px;background:#1e1e1e;border:1px solid #333;border-radius:28px;display:flex;align-items:center;padding:6px;gap:4px;position:relative;flex-wrap:wrap}
 .buscador input{flex:1;min-width:100px;background:transparent;border:0;outline:0;color:#fff;padding:12px 4px}
 .select-modo{background:#2a2a2a;color:#fff;border:1px solid #3a3a3a;border-radius:20px;font-size:12px;padding:7px 6px;max-width:140px}
-.menu-mais{position:absolute;bottom:58px;left:10px;background:#222;border:1px solid #333;border-radius:14px;padding:8px;width:200px;display:none;z-index:50}.menu-mais.show{display:block}
+.menu-mais{position:absolute;bottom:58px;left:10px;background:#222;border:1px solid #333;border-radius:14px;padding:8px;width:210px;display:none;z-index:50}.menu-mais.show{display:block}
 .menu-mais button{width:100%;background:transparent;border:0;color:#fff;padding:11px;text-align:left}
 .barra-baixo{position:fixed;inset:auto 0 0;background:#121212;padding:14px 16px;display:none;justify-content:center;border-top:1px solid #222;z-index:15}.barra-baixo.show{display:flex}
 .wrap{max-width:720px;margin:auto;padding:80px 16px 140px}
@@ -52,6 +52,8 @@ a{color:#22d3ee}img.prev{width:100%;border-radius:12px;margin-top:10px}
 .linha select{background:#222;color:#fff;border:1px solid #333;border-radius:14px;padding:10px}
 .btn-carregar{background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:0 14px;font-weight:900}
 .btn-x,.btn-mic{background:#2a2a2a;color:#fff;border:1px solid #3a3a3a;border-radius:14px;width:44px;display:flex;align-items:center;justify-content:center}
+.anexo-botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.anexo-botoes button{background:#222;color:#fff;border:1px solid #3a3a3a;border-radius:24px;padding:10px 14px;font-weight:900;display:inline-flex;align-items:center;gap:7px}
 .card{background:#111;border:1px solid #164e63;border-radius:16px;padding:14px;margin-top:10px}
 .topo-card{display:flex;gap:12px;align-items:center}
 .foto{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid #22d3ee}
@@ -149,8 +151,9 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <h1 style="font-weight:400" id="tituloPrincipal">Como posso ajudar?</h1>
 <form class="buscador" id="formGrande">
 <div class="menu-mais" id="menuGrande">
-<button type="button" data-arquivo="image/*">Enviar Imagem</button>
-<button type="button" data-arquivo="*/*">Enviar Arquivo</button></div>
+<button type="button" data-arquivo="image/*" data-destino="chat">Enviar Foto</button>
+<button type="button" data-arquivo="*/*" data-destino="chat">Enviar Arquivo</button>
+<button type="button" data-camera="1" data-destino="chat">Fazer Foto Agora</button></div>
 <button type="button" class="icon-btn" id="btnMaisGrande"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <input id="inputGrande" placeholder="PERGUNTE AO NAVEGATION" autocomplete="off">
 <select id="modoGrande" class="select-modo">
@@ -169,6 +172,11 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div style="display:flex;gap:6px">
 <input id="perguntaComparar" class="campo" style="flex:1" placeholder="O que quer que compare?">
 <button type="button" class="btn-mic" id="btnVozGrafics" style="margin:6px 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button></div>
+<div class="anexo-botoes">
+<button type="button" data-arquivo="image/*" data-destino="grafics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Foto</button>
+<button type="button" data-arquivo="*/*" data-destino="grafics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.5l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.85 1.85 0 0 1-2.6-2.6L14 9.2"/></svg>Arquivo</button>
+<button type="button" data-camera="1" data-destino="grafics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Fazer Foto Agora</button></div>
+<div id="areaAnexoGrafics"></div>
 <button type="button" class="principal" id="btnComparar">Comparar</button>
 <div class="procurando" id="statusGrafics"></div>
 <div id="resultadoGrafics"></div></div></div>
@@ -189,6 +197,11 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <option value="perfis">Perfis</option></select>
 <select id="selectRedeNV" class="nv-select"></select>
 <button type="button" class="pill" id="btnSairNV">Voltar</button></div>
+<div class="anexo-botoes">
+<button type="button" data-arquivo="image/*" data-destino="navevideo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Foto</button>
+<button type="button" data-arquivo="*/*" data-destino="navevideo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.5l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.85 1.85 0 0 1-2.6-2.6L14 9.2"/></svg>Arquivo</button>
+<button type="button" data-camera="1" data-destino="navevideo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Fazer Foto Agora</button></div>
+<div id="areaAnexoNV"></div>
 <div class="nv-chips" id="historicoNV"></div>
 <div class="procurando" id="statusNV"></div>
 <div class="nv-grid" id="resultadosNV"></div>
@@ -197,8 +210,9 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div class="barra-baixo" id="barraBaixo">
 <form class="buscador" id="formBaixo">
 <div class="menu-mais" id="menuBaixo">
-<button type="button" data-arquivo="image/*">Enviar Imagem</button>
-<button type="button" data-arquivo="*/*">Enviar Arquivo</button></div>
+<button type="button" data-arquivo="image/*" data-destino="chat">Enviar Foto</button>
+<button type="button" data-arquivo="*/*" data-destino="chat">Enviar Arquivo</button>
+<button type="button" data-camera="1" data-destino="chat">Fazer Foto Agora</button></div>
 <button type="button" class="icon-btn" id="btnMaisBaixo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <input id="inputBaixo" placeholder="PERGUNTE AO NAVEGATION" autocomplete="off">
 <select id="modoBaixo" class="select-modo">
@@ -226,6 +240,7 @@ const formatar=t=>esc(t).replace(/\*\*([^*]+)\*\*/g,"<span class='destaque'>$1</
 const ICO={
  bussola:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="#22d3ee"/></svg>',
  grafico:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" fill="currentColor" stroke="none"/><rect x="12" y="8" width="3" height="10" fill="currentColor" stroke="none"/><rect x="17" y="5" width="3" height="13" fill="#22d3ee" stroke="none"/></svg>',
+ navevideo:'<svg width="26" height="26" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ef4444"/><polygon points="10,9 16,12 10,15" fill="#fff"/></svg>',
  som:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
  mudo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19" fill="currentColor" stroke="none"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg>',
  mic:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>',
@@ -236,11 +251,12 @@ let usuario=ler("nav_usuario",null),conversas=ler("nav_conversas",[]);
 let cid=null,anexoAtual=null,audioAtual=null,falaToken=0;
 let somLigado=ler("nav_som",true);
 let appGrafics=false,graficsPendente=false,itens=[],ultimaExplicacao="";
-let playerAtual=null;
+let playerAtual=null,modoAtual="ai";
 /* VOZ */
 function destravarVoz(){try{
  if(!window._ctx)window._ctx=new(window.AudioContext||window.webkitAudioContext)();
- if(window._ctx.state==="suspended")window._ctx.resume()}catch(e){}}
+ if(window._ctx.state==="suspended")window._ctx.resume();
+ if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}}
 function atualizarSom(){
  $("btnSom").classList.toggle("mutado",!somLigado);
  $("iconeSom").innerHTML=somLigado?ICO.som:ICO.mudo;
@@ -248,8 +264,40 @@ function atualizarSom(){
 function pararFala(){falaToken++;
  try{speechSynthesis.cancel()}catch(e){}
  if(audioAtual){try{audioAtual.pause()}catch(e){}audioAtual=null}}
-function limparFala(t){return String(t||"").replace(/https?:\/\/\S+/g,"")
- .replace(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9\s.,!?;:]/g," ").replace(/\s+/g," ").trim()}
+/* Número por extenso, pra voz falar a quantidade e não repetir dígito */
+function numeroExtenso(n){
+ n=Math.round(Number(n)||0);
+ if(n===0)return"zero";
+ const u=["","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","quatorze","quinze","dezesseis","dezessete","dezoito","dezenove"];
+ const d=["","","vinte","trinta","quarenta","cinquenta","sessenta","setenta","oitenta","noventa"];
+ const c=["","cento","duzentos","trezentos","quatrocentos","quinhentos","seiscentos","setecentos","oitocentos","novecentos"];
+ const ate999=x=>{
+  if(x===100)return"cem";
+  const partes=[];
+  if(Math.floor(x/100))partes.push(c[Math.floor(x/100)]);
+  const r=x%100;
+  if(r<20){if(r)partes.push(u[r])}
+  else{partes.push(d[Math.floor(r/10)]);if(r%10)partes.push(u[r%10])}
+  return partes.join(" e ")};
+ const escalas=[[1e12,"trilhão","trilhões"],[1e9,"bilhão","bilhões"],[1e6,"milhão","milhões"],[1e3,"mil","mil"]];
+ const partes=[];
+ for(const[valor,singular,plural]of escalas){
+  const q=Math.floor(n/valor);
+  if(q){partes.push((valor===1000&&q===1?"":ate999(q)+" ")+(q===1?singular:plural));n%=valor}}
+ if(n)partes.push(ate999(n));
+ return partes.join(" e ")}
+function limparFala(t){
+ return String(t||"").replace(/https?:\/\/\S+/g,"")
+ .replace(/\d[\d.]*(?:,\d+)?/g,m=>{
+  const limpo=m.replace(/\./g,"").replace(",",".");
+  const v=parseFloat(limpo);
+  if(!isFinite(v))return m;
+  if(limpo.includes(".")){
+   const inteiro=Math.floor(v);
+   const decimal=limpo.split(".")[1];
+   return numeroExtenso(inteiro)+" vírgula "+decimal.split("").map(x=>numeroExtenso(Number(x))).join(" ")}
+  return numeroExtenso(v)})
+ .replace(/[^A-Za-zÀ-ÖØ-öø-ÿ\s.,!?;:]/g," ").replace(/\s+/g," ").trim()}
 function dividirFala(texto){
  const frases=texto.match(/[^.!?\n]+[.!?]+|\S[^.!?\n]*$/g)||[texto];
  const partes=[];let atual="";
@@ -265,15 +313,41 @@ function pcmWav(b64){const bin=atob(b64),bytes=new Uint8Array(bin.length);
  v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,24000,true);v.setUint32(28,48000,true);
  v.setUint16(32,2,true);v.setUint16(34,16,true);e(36,"data");v.setUint32(40,bytes.length,true);
  return new Blob([cab,bytes],{type:"audio/wav"})}
+/* Fetch com limite de tempo e nova tentativa, pra conexão não falhar do nada */
+async function fetchTempo(url,opcoes,ms){
+ let ultimoErro=null;
+ for(let tent=0;tent<3;tent++){
+  const ctrl=new AbortController();
+  const rel=setTimeout(()=>ctrl.abort(),ms||20000);
+  try{
+   const r=await fetch(url,Object.assign({},opcoes,{signal:ctrl.signal}));
+   clearTimeout(rel);
+   if(r.status>=500&&tent<2){await esperar(700*(tent+1));continue}
+   return r;
+  }catch(e){clearTimeout(rel);ultimoErro=e;await esperar(700*(tent+1))}}
+ throw ultimoErro}
+let ttsQuebrado=false;
 async function audioGemini(trecho){
- const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent",{
-  method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
-  body:JSON.stringify({contents:[{parts:[{text:"Fale como um jovem brasileiro conversando naturalmente, voz clara, ritmo normal, pausas naturais, sem soar robo. Diga exatamente isto: "+trecho}]}],
-  generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Charon"}}}}})});
- const d=await r.json();
- const dados=d.candidates&&d.candidates[0].content.parts[0].inlineData.data;
- if(!dados)throw new Error("sem audio");
- return new Audio(URL.createObjectURL(pcmWav(dados)))}
+ if(ttsQuebrado)throw new Error("tts fora");
+ const modelos=["gemini-2.5-flash-preview-tts","gemini-2.5-pro-preview-tts"];
+ let ultimoErro=null;
+ for(const modelo of modelos){
+  try{
+   const r=await fetchTempo("https://generativelanguage.googleapis.com/v1beta/models/"+modelo+":generateContent",{
+    method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
+    body:JSON.stringify({contents:[{parts:[{text:"Fale como um jovem brasileiro conversando naturalmente, voz clara, ritmo normal, pausas naturais, sem soar robo. Diga exatamente isto: "+trecho}]}],
+    generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Charon"}}}}})},25000);
+   const d=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error("tts "+r.status+" "+((d.error&&d.error.message)||""));
+   const partes=(d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[];
+   const comAudio=partes.find(p=>p.inlineData&&p.inlineData.data);
+   if(!comAudio)throw new Error("tts sem audio");
+   return new Audio(URL.createObjectURL(pcmWav(comAudio.inlineData.data)));
+  }catch(e){ultimoErro=e;console.warn("NAVEGATION audio:",modelo,e.message)}}
+ /* Se os dois modelos falharem, para de insistir e usa a voz do navegador */
+ ttsQuebrado=true;
+ setTimeout(()=>ttsQuebrado=false,120000);
+ throw ultimoErro||new Error("tts fora")}
 async function gerarAudios(texto,meuToken){
  const trechos=[];
  String(texto).split("\n").forEach(l=>{const limpa=limparFala(l);
@@ -282,18 +356,21 @@ async function gerarAudios(texto,meuToken){
  for(const trecho of trechos){
   if(meuToken!==undefined&&meuToken!==falaToken)return[];
   let audio=null;
-  for(let tent=0;tent<5&&!audio;tent++){
+  for(let tent=0;tent<2&&!audio;tent++){
    if(meuToken!==undefined&&meuToken!==falaToken)return[];
-   try{audio=await audioGemini(trecho)}catch(e){await esperar(600*(tent+1))}}
+   try{audio=await audioGemini(trecho)}catch(e){await esperar(400)}}
   audios.push({trecho,audio})}
  return audios}
 function falarNavegador(trecho){return new Promise(res=>{
  let fim=false;const f=()=>{if(!fim){fim=true;res()}};
  try{const fala=new SpeechSynthesisUtterance(trecho);
   fala.lang="pt-BR";fala.rate=.96;fala.pitch=.95;
-  const voz=speechSynthesis.getVoices().find(v=>v.lang==="pt-BR");
+  const vozes=speechSynthesis.getVoices();
+  const voz=vozes.find(v=>v.lang==="pt-BR")||vozes.find(v=>v.lang&&v.lang.startsWith("pt"));
   if(voz)fala.voice=voz;
-  fala.onend=f;fala.onerror=f;speechSynthesis.speak(fala);
+  fala.onend=f;fala.onerror=f;
+  speechSynthesis.resume();
+  speechSynthesis.speak(fala);
   setTimeout(f,trecho.length*180+3000)}catch(e){f()}})}
 async function falarIA(texto){
  if(!somLigado)return;const meu=++falaToken;
@@ -303,8 +380,11 @@ async function falarIA(texto){
   if(meu!==falaToken||!somLigado)return;
   if(!parte.audio){await falarNavegador(parte.trecho);continue}
   audioAtual=parte.audio;
-  await new Promise(res=>{parte.audio.onended=res;parte.audio.onerror=res;
-   parte.audio.play().catch(res)})}}
+  const tocou=await new Promise(res=>{
+   parte.audio.onended=()=>res(true);
+   parte.audio.onerror=()=>res(false);
+   parte.audio.play().then(()=>{}).catch(()=>res(false))});
+  if(!tocou&&meu===falaToken&&somLigado)await falarNavegador(parte.trecho)}}
 /* PESQUISA POR VOZ: pede permissão do microfone e ouve */
 let reconhecimentoAtual=null;
 async function ouvirVoz(botao,campo,aoTerminar){
@@ -354,11 +434,27 @@ async function ouvirVoz(botao,campo,aoTerminar){
 /* TELAS E MENU */
 function abrirMenu(){$("sidebar").classList.add("open");$("overlay").classList.add("show");renderConversas()}
 function fecharMenu(){$("sidebar").classList.remove("open");$("overlay").classList.remove("show")}
-function atualizarVoltar(){$("btnVoltar").classList.toggle("show",appGrafics&&!$("wrap").classList.contains("hidden"))}
-function irInicio(){$("telaLogin").classList.add("hidden");$("telaPrincipal").classList.remove("hidden");
+function atualizarVoltar(){$("btnVoltar").classList.toggle("show",appGrafics&&modoAtual!=="navevideo"&&!$("wrap").classList.contains("hidden"))}
+/* Logo do canto conforme o app aberto */
+function atualizarLogo(){
+ if(modoAtual==="navevideo"){
+  $("logoIcone").innerHTML=ICO.navevideo;
+  $("logoTexto").innerHTML="NAVE<span style='color:#ef4444'>VIDEO</span>";
+  $("logoMenuTexto").textContent="NAVEVIDEO";
+ }else if(appGrafics){
+  $("logoIcone").innerHTML=ICO.grafico;
+  $("logoTexto").innerHTML="NAVEGATION <b>GRAFICS</b>";
+  $("logoMenuTexto").innerHTML="NAVEGATION <b>GRAFICS</b>";
+ }else{
+  $("logoIcone").innerHTML=ICO.bussola;
+  $("logoTexto").innerHTML="NAVEGATION<b>.</b>";
+  $("logoMenuTexto").textContent="NAVEGATION"}}
+function irInicio(){modoAtual=appGrafics?"grafics":"ai";atualizarLogo();
+ $("telaLogin").classList.add("hidden");$("telaPrincipal").classList.remove("hidden");
  $("wrap").classList.add("hidden");$("telaNaveVideo").classList.add("hidden");
  $("barraBaixo").classList.remove("show");atualizarVoltar()}
-function abrirLogin(){$("telaPrincipal").classList.add("hidden");$("wrap").classList.add("hidden");
+function abrirLogin(){modoAtual="ai";atualizarLogo();
+ $("telaPrincipal").classList.add("hidden");$("wrap").classList.add("hidden");
  $("telaNaveVideo").classList.add("hidden");$("barraBaixo").classList.remove("show");
  $("telaLogin").classList.remove("hidden");atualizarVoltar()}
 function atualizarTopo(){$("btnEntrarTopo").textContent=usuario?usuario.nome:"Entrar"}
@@ -371,6 +467,7 @@ function novaConversa(){cid="c"+Date.now();
  conversas.unshift({id:cid,titulo:"Nova conversa",msgs:[]});
  sal("nav_conversas",conversas);$("areaChat").innerHTML="";fecharMenu();irInicio()}
 function abrirConversa(id){const c=conversas.find(x=>x.id===id);if(!c)return;cid=id;fecharMenu();
+ modoAtual=appGrafics?"grafics":"ai";atualizarLogo();
  $("telaPrincipal").classList.add("hidden");$("telaNaveVideo").classList.add("hidden");
  $("wrap").classList.remove("hidden");$("barraBaixo").classList.add("show");atualizarVoltar();
  $("areaChat").innerHTML=c.msgs.map(m=>m.role==="user"
@@ -383,36 +480,33 @@ function atualizarGrafics(){
  $("tituloPrincipal").textContent=appGrafics?"Quem você quer comparar?":"Como posso ajudar?";
  $("inputGrande").placeholder=appGrafics?"PERGUNTE AO NAVEGATION GRAFICS":"PERGUNTE AO NAVEGATION";
  $("inputBaixo").placeholder=$("inputGrande").placeholder;
- $("logoIcone").innerHTML=appGrafics?ICO.grafico:ICO.bussola;
- $("logoTexto").innerHTML=appGrafics?"NAVEGATION <b>GRAFICS</b>":"NAVEGATION<b>.</b>";
- $("logoMenuTexto").innerHTML=appGrafics?"NAVEGATION <b>GRAFICS</b>":"NAVEGATION";
  $("textoBtnGrafics").textContent=appGrafics?"NAVEGATION A.I":"NAVEGATION GRAFICS";
- atualizarVoltar()}
+ atualizarLogo();atualizarVoltar()}
 /* IA E BUSCAS */
 async function conversar(prompt){
  const ins="Você é o NAVEGATION. Português, engraçado, pode usar emojis nas suas respostas, destaque com **assim**. Só mande código se pedirem.\nUsuário: "+prompt;
  try{
-  const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",
+  const r=await fetchTempo("https://api.groq.com/openai/v1/chat/completions",{method:"POST",
    headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY},
    body:JSON.stringify({model:"llama-3.3-70b-versatile",max_tokens:4000,
-    messages:[{role:"user",content:ins}]})});
+    messages:[{role:"user",content:ins}]})},30000);
   const d=await r.json();
   if(r.ok)return d.choices[0].message.content.trim();
   throw new Error("groq");
  }catch(e){
   try{
-   const r2=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",{
+   const r2=await fetchTempo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",{
     method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
-    body:JSON.stringify({contents:[{role:"user",parts:[{text:ins}]}]})});
+    body:JSON.stringify({contents:[{role:"user",parts:[{text:ins}]}]})},30000);
    const d2=await r2.json();
    return d2.candidates[0].content.parts.map(p=>p.text||"").join("").trim();
   }catch(e2){return "Minha conexão falhou. Manda de novo."}}}
 const ehWikipedia=url=>/wikipedia\.org|wikimedia\.org/i.test(String(url||""));
 async function buscarWeb(termo){
  try{
-  const t=await(await fetch("https://api.tavily.com/search",{method:"POST",
+  const t=await(await fetchTempo("https://api.tavily.com/search",{method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({api_key:TAVILY_KEY,query:termo,search_depth:"advanced",max_results:20})})).json();
+   body:JSON.stringify({api_key:TAVILY_KEY,query:termo,search_depth:"advanced",max_results:20})},25000)).json();
   return (t.results||[]).filter(x=>!ehWikipedia(x.url))
    .map(x=>({titulo:x.title,url:x.url,descricao:x.content||""}));
  }catch(e){return[]}}
@@ -439,8 +533,8 @@ async function canaisBusca(nome){
  const ids=new Set(),lista=[];
  for(const q of [nome,'"'+nome+'"',"@"+normalizar(nome),nome+" canal"]){
   try{
-   const d=await(await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=channel&maxResults=50&q="
-    +encodeURIComponent(q)+"&key="+YOUTUBE_KEY)).json();
+   const d=await(await fetchTempo("https://www.googleapis.com/youtube/v3/search?part=snippet&type=channel&maxResults=50&q="
+    +encodeURIComponent(q)+"&key="+YOUTUBE_KEY,{},20000)).json();
    (d.items||[]).forEach(c=>{const id=c.snippet.channelId;
     if(id&&!ids.has(id)){ids.add(id);lista.push(id)}});
   }catch(e){}
@@ -448,8 +542,8 @@ async function canaisBusca(nome){
  if(!lista.length)return[];
  let canais=[];
  for(let i=0;i<lista.length;i+=50){
-  const det=await(await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id="
-   +lista.slice(i,i+50).join(",")+"&key="+YOUTUBE_KEY)).json();
+  const det=await(await fetchTempo("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id="
+   +lista.slice(i,i+50).join(",")+"&key="+YOUTUBE_KEY,{},20000)).json();
   canais=canais.concat(det.items||[])}
  return canais.map(c=>({canal:c,pontos:pontuar(nome,c.snippet.title,(c.snippet.customUrl||"").replace(/^@/,""))}))
   .filter(x=>x.pontos>=300)
@@ -457,8 +551,8 @@ async function canaisBusca(nome){
   .map(x=>x.canal)}
 async function buscarVideos(assunto){
  try{
-  const d=await(await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=12&q="
-   +encodeURIComponent(assunto)+"&key="+YOUTUBE_KEY)).json();
+  const d=await(await fetchTempo("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=12&q="
+   +encodeURIComponent(assunto)+"&key="+YOUTUBE_KEY,{},20000)).json();
   return (d.items||[]).map(v=>({titulo:v.snippet.title,videoId:v.id.videoId,
    url:"https://www.youtube.com/watch?v="+v.id.videoId,
    canal:v.snippet.channelTitle,canalId:v.snippet.channelId,
@@ -496,8 +590,8 @@ async function abrirVideo(videoId){
  $("modalPlayer").classList.add("show");
  mostrarMeusComentarios();
  try{
-  const d=await(await fetch("https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet&id="
-   +videoId+"&key="+YOUTUBE_KEY)).json();
+  const d=await(await fetchTempo("https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet&id="
+   +videoId+"&key="+YOUTUBE_KEY,{},20000)).json();
   const video=d.items&&d.items[0];
   if(video){
    playerAtual.titulo=video.snippet.title;
@@ -511,8 +605,8 @@ async function abrirVideo(videoId){
    if(inscritos[playerAtual.canalId]){
     $("btnSeguirPlayer").textContent="Inscrito";
     $("btnSeguirPlayer").classList.remove("ativo")}
-   const cd=await(await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id="
-    +playerAtual.canalId+"&key="+YOUTUBE_KEY)).json();
+   const cd=await(await fetchTempo("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id="
+    +playerAtual.canalId+"&key="+YOUTUBE_KEY,{},20000)).json();
    if(cd.items&&cd.items[0]){
     $("playerFoto").src=cd.items[0].snippet.thumbnails.high.url;
     $("playerFoto").style.display="block";
@@ -627,8 +721,8 @@ function mostrarMeusComentarios(){
   <div><b>${esc(c.nome)}</b> <span class="small">no NAVEGATION</span><div>${esc(c.texto)}</div></div></div>`).join("")}
 async function carregarComentarios(videoId){
  try{
-  const d=await(await fetch("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&order=relevance&maxResults=20&videoId="
-   +videoId+"&key="+YOUTUBE_KEY)).json();
+  const d=await(await fetchTempo("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&order=relevance&maxResults=20&videoId="
+   +videoId+"&key="+YOUTUBE_KEY,{},20000)).json();
   const itens=d.items||[];
   $("listaComentarios").innerHTML=itens.length?itens.map(item=>{
    const c=item.snippet.topLevelComment.snippet;
@@ -678,16 +772,16 @@ async function monetizacao(item){
 async function montarCanal(c){
  const st=c.statistics;
  const buscas=await Promise.all([
-  fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=viewCount&maxResults=10&channelId="+c.id+"&key="+YOUTUBE_KEY).then(r=>r.json()),
-  fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=date&maxResults=10&channelId="+c.id+"&key="+YOUTUBE_KEY).then(r=>r.json())]);
+  fetchTempo("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=viewCount&maxResults=10&channelId="+c.id+"&key="+YOUTUBE_KEY,{},20000).then(r=>r.json()),
+  fetchTempo("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=date&maxResults=10&channelId="+c.id+"&key="+YOUTUBE_KEY,{},20000).then(r=>r.json())]);
  const vistos=new Set();let videos=[];
  buscas.forEach(d=>(d.items||[]).forEach(v=>{
   if(v.snippet.channelId!==c.id||vistos.has(v.id.videoId))return;
   vistos.add(v.id.videoId);videos.push(v)}));
  let likes=0;
  if(videos.length){
-  const det=await(await fetch("https://www.googleapis.com/youtube/v3/videos?part=statistics&id="
-   +videos.map(v=>v.id.videoId).join(",")+"&key="+YOUTUBE_KEY)).json();
+  const det=await(await fetchTempo("https://www.googleapis.com/youtube/v3/videos?part=statistics&id="
+   +videos.map(v=>v.id.videoId).join(",")+"&key="+YOUTUBE_KEY,{},20000)).json();
   const porId={};(det.items||[]).forEach(v=>porId[v.id]=v.statistics);
   videos=videos.map(v=>{const s=porId[v.id.videoId]||{};
    likes+=Number(s.likeCount||0);
@@ -711,7 +805,7 @@ async function canalYouTube(entrada){
   const url=id
    ?"https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id="+id+"&key="+YOUTUBE_KEY
    :"https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&forHandle="+encodeURIComponent(handle)+"&key="+YOUTUBE_KEY;
-  const d=await(await fetch(url)).json();
+  const d=await(await fetchTempo(url,{},20000)).json();
   if(d.items&&d.items.length)return montarCanal(d.items[0]);
   if(!handle)return null}
  const canais=await canaisBusca((handle||entrada).replace(/^@/,"").trim());
@@ -786,8 +880,8 @@ async function atualizarAoVivo(div){
  const item=div._item;
  if(!item||item.plataforma!=="YouTube"||!item.canalId)return;
  try{
-  const d=await(await fetch("https://www.googleapis.com/youtube/v3/channels?part=statistics&id="
-   +item.canalId+"&key="+YOUTUBE_KEY)).json();
+  const d=await(await fetchTempo("https://www.googleapis.com/youtube/v3/channels?part=statistics&id="
+   +item.canalId+"&key="+YOUTUBE_KEY,{},20000)).json();
   const st=d.items&&d.items[0]&&d.items[0].statistics;if(!st)return;
   atualizarNumero(item,"seguidores",Number(st.subscriberCount||0));
   atualizarNumero(item,"views",Number(st.viewCount||0));
@@ -833,8 +927,8 @@ async function carregarItem(div){
   div._timer=setInterval(()=>atualizarAoVivo(div),30000);
   setTimeout(()=>atualizarAoVivo(div),4000)}
  falarIA("Carreguei "+item.nome+" no "+item.plataforma+". "
-  +numeroExato(item.seguidores)+" seguidores, "
-  +numeroExato(item.views)+" visualizações.")}
+  +numeroExtenso(item.seguidores)+" seguidores, "
+  +numeroExtenso(item.views)+" visualizações.")}
 const pontuacao=item=>Math.log10(1+item.seguidores)*3+Math.log10(1+item.views)*3
  +Math.log10(1+item.likes)*2+Math.log10(1+item.faturamento)*2;
 function roteiro(lista,vencedor,pergunta){
@@ -846,10 +940,10 @@ function roteiro(lista,vencedor,pergunta){
    fala:"Os participantes são "+ordenados.map(i=>i.nome+" no "+i.plataforma).join(", contra ")+"."}];
  ordenados.slice(0,4).forEach(item=>cenas.push({titulo:item.nome,item,
   texto:numeroExato(item.seguidores)+" seguidores - "+numeroExato(item.views)+" views",
-  fala:item.nome+" tem "+numeroExato(item.seguidores)+" seguidores, "
-   +numeroExato(item.views)+" visualizações e "+numeroExato(item.likes)
+  fala:item.nome+" tem "+numeroExtenso(item.seguidores)+" seguidores, "
+   +numeroExtenso(item.views)+" visualizações e "+numeroExtenso(item.likes)
    +" likes. Monetização: "+item.monetizacao
-   +". Faturamento estimado: "+numeroExato(item.faturamento)+" reais."}));
+   +". Faturamento estimado: "+numeroExtenso(item.faturamento)+" reais."}));
  cenas.push({titulo:"GRÁFICO",grafico:true,texto:"Seguidores, views, likes e faturamento",
   fala:"Agora veja o gráfico subindo."});
  cenas.push({titulo:"MONETIZAÇÃO",
@@ -866,13 +960,13 @@ async function videoGrafico(lista,vencedor,pergunta){
  const cenas=roteiro(lista,vencedor,pergunta);
  const duracaoCena=60000/cenas.length;
  ultimaExplicacao=cenas.map(c=>c.fala).join("\n");
- const audiosPorCena=[];
- for(let i=0;i<cenas.length;i++){
-  $("statusGrafics").textContent="[ÁUDIO DA NARRAÇÃO: cena "+(i+1)+"/"+cenas.length+"]";
-  audiosPorCena.push(await gerarAudios(cenas[i].fala))}
+ /* Monta e mostra o vídeo na tela antes de gerar o áudio */
  const canvas=document.createElement("canvas");
  canvas.width=960;canvas.height=540;canvas.className="gv";
  const ctx=canvas.getContext("2d"),fotos={};
+ const slot=$("slotGrafico");
+ if(slot){slot.innerHTML="";slot.appendChild(canvas);
+  canvas.scrollIntoView({behavior:"smooth",block:"center"})}
  await Promise.all(lista.map(item=>new Promise(res=>{
   const im=new Image();im.crossOrigin="anonymous";
   im.onload=()=>{fotos[item.nome]=im;res()};im.onerror=res;im.src=item.foto})));
@@ -937,19 +1031,24 @@ async function videoGrafico(lista,vencedor,pergunta){
   ctx.fillText(legenda[Math.min(legenda.length-1,Math.floor(dentro*legenda.length))]||"",480,506);
   ctx.fillStyle="#1e293b";ctx.fillRect(0,532,960,8);
   ctx.fillStyle="#22d3ee";ctx.fillRect(0,532,960*(tempo/60000),8)}
- const slot=$("slotGrafico");
- if(slot){slot.innerHTML="";slot.appendChild(canvas);
-  canvas.scrollIntoView({behavior:"smooth",block:"center"})}
+ desenhar(0);
+ const audiosPorCena=[];
+ for(let i=0;i<cenas.length;i++){
+  $("statusGrafics").textContent="[ÁUDIO DA NARRAÇÃO: cena "+(i+1)+"/"+cenas.length+"]";
+  desenhar(i*duracaoCena+100);
+  audiosPorCena.push(await gerarAudios(cenas[i].fala))}
  destravarVoz();
  const ctxAudio=window._ctx||new(window.AudioContext||window.webkitAudioContext)();
  window._ctx=ctxAudio;
  if(ctxAudio.state==="suspended")await ctxAudio.resume();
  const destino=ctxAudio.createMediaStreamDestination();
- const fluxo=new MediaStream(canvas.captureStream(30).getVideoTracks()
-  .concat(destino.stream.getAudioTracks()));
  let gravador=null;const pedacos=[];
- try{gravador=new MediaRecorder(fluxo,{mimeType:"video/webm;codecs=vp9,opus"})}
- catch(e){try{gravador=new MediaRecorder(fluxo)}catch(e2){}}
+ try{
+  const fluxo=new MediaStream(canvas.captureStream(30).getVideoTracks()
+   .concat(destino.stream.getAudioTracks()));
+  try{gravador=new MediaRecorder(fluxo,{mimeType:"video/webm;codecs=vp9,opus"})}
+  catch(e){gravador=new MediaRecorder(fluxo)}
+ }catch(e){gravador=null}
  if(gravador){
   gravador.ondataavailable=e=>{if(e.data.size)pedacos.push(e.data)};
   gravador.start(250)}
@@ -1011,11 +1110,14 @@ async function comparar(){
  buscarVideos(vencedor.nome+" "+pergunta).then(videos=>{
   const caixa=$("relacionadosGrafics");
   if(caixa)caixa.innerHTML=htmlRelacionados(videos.slice(0,6))});
- const videoUrl=await videoGrafico(itens,vencedor,pergunta);
+ let videoUrl=null;
+ try{videoUrl=await videoGrafico(itens,vencedor,pergunta)}
+ catch(e){console.warn("NAVEGATION video:",e);
+  $("statusGrafics").textContent="[ERRO NO VÍDEO: "+e.message+"]"}
  if(videoUrl){
   $("slotGrafico").innerHTML=`<video class="gv" controls autoplay loop src="${videoUrl}"></video>
-  <p class="small">Vídeo de 1 minuto com narração dentro.</p>`}
- $("statusGrafics").textContent="[VÍDEO DE 1 MINUTO COM NARRAÇÃO PRONTO]"}
+  <p class="small">Vídeo de 1 minuto com narração dentro.</p>`;
+  $("statusGrafics").textContent="[VÍDEO DE 1 MINUTO COM NARRAÇÃO PRONTO]"}}
 /* CHAT */
 async function enviar(e,anexoPassado){
  if(e)e.preventDefault();destravarVoz();
@@ -1034,6 +1136,7 @@ async function enviar(e,anexoPassado){
   else if(/imagem|foto|desenho/.test(low)&&/gera|cria|faz|quero/.test(low))modo="imagem";
   else if(/noticia|hoje|site|link|pesquisa|busca|quem e|o que e|como|porque|quando|onde/.test(low))modo="web";
   else modo="conversa"}
+ modoAtual=appGrafics?"grafics":"ai";atualizarLogo();
  $("telaPrincipal").classList.add("hidden");$("telaLogin").classList.add("hidden");
  $("telaNaveVideo").classList.add("hidden");
  $("wrap").classList.remove("hidden");$("barraBaixo").classList.add("show");atualizarVoltar();
@@ -1053,9 +1156,9 @@ async function enviar(e,anexoPassado){
     const parteImagem={inlineData:{mimeType:anexo.tipo||"image/jpeg"}};
     parteImagem.inlineData.data=dadosImagem;
     const corpo={contents:[{role:"user",parts:[{text:"Analise em portugues: "+texto},parteImagem]}]};
-    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",{
+    const r=await fetchTempo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",{
      method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
-     body:JSON.stringify(corpo)});
+     body:JSON.stringify(corpo)},30000);
     const d=await r.json();
     res=d.candidates[0].content.parts.map(p=>p.text||"").join("");
     extra=`<img class="prev" src="${anexo.dataUrl}">`;
@@ -1081,8 +1184,8 @@ async function enviar(e,anexoPassado){
   else if(modo==="tempo"){
    const m=texto.match(/em\s+([^,]+)/i);
    const cidade=m?m[1]:"Ibia, MG, Brazil";
-   const tw=await(await fetch("https://api.weatherapi.com/v1/forecast.json?key="+WEATHER_KEY
-    +"&q="+encodeURIComponent(cidade)+"&days=3&lang=pt")).json();
+   const tw=await(await fetchTempo("https://api.weatherapi.com/v1/forecast.json?key="+WEATHER_KEY
+    +"&q="+encodeURIComponent(cidade)+"&days=3&lang=pt",{},20000)).json();
    res=tw.error?"Erro: "+tw.error.message
     :"Em **"+tw.location.name+"**: **"+Math.round(tw.current.temp_c)+"°C**, "+tw.current.condition.text+".";
   }
@@ -1131,6 +1234,7 @@ function montarRedes(){
   op.value=i;op.textContent=rede.nome;select.appendChild(op)})}
 function abrirNaveVideo(){
  destravarVoz();montarRedes();
+ modoAtual="navevideo";atualizarLogo();
  $("telaLogin").classList.add("hidden");
  $("telaPrincipal").classList.add("hidden");
  $("wrap").classList.add("hidden");
@@ -1189,7 +1293,7 @@ function renderNV(itens,acrescentar){
   <div class="small comentarios-nv"></div>
   </div></div>`}).join("");
  if(acrescentar)$("resultadosNV").innerHTML+=html;
- else $("resultadosNV").innerHTML=html||"<p class='small'>Nada encontrado nessa rede.</p>"}
+ else $("resultadosNV").innerHTML=html||"<p class='small'>Nada encontrado nessa rede. Tenta outro termo.</p>"}
 async function buscarYouTubeNV(termo,filtro,pagina){
  const q=filtro==="shorts"?termo+" #shorts":termo;
  let url="https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=50&q="
@@ -1197,7 +1301,7 @@ async function buscarYouTubeNV(termo,filtro,pagina){
  url+=filtro==="perfis"?"&type=channel":"&type=video";
  if(filtro==="lives")url+="&eventType=live";
  if(pagina)url+="&pageToken="+pagina;
- const d=await(await fetch(url)).json();
+ const d=await(await fetchTempo(url,{},20000)).json();
  nvTokenPagina=d.nextPageToken||"";
  const itens=(d.items||[]).map(v=>filtro==="perfis"
   ?{titulo:v.snippet.title,canal:v.snippet.title,tipo:"Perfil",
@@ -1227,32 +1331,46 @@ async function pesquisarNaveVideo(e,mais){
     +numeroExato(r.total)+" resultados no YouTube";
    $("btnMaisNV").classList.toggle("hidden",!nvTokenPagina);
   }else{
-   const palavras={todos:"",videos:"video",shorts:"reels shorts",lives:"live ao vivo",
-    posts:"post",status:"status stories",perfis:"perfil"}[filtro]||"";
+   const palavras={todos:"video",videos:"video",shorts:"reels shorts",lives:"live ao vivo",
+    posts:"post",status:"status stories",perfis:"perfil"}[filtro]||"video";
    /* Busca o link direto do vídeo/post, que é o que dá pra incorporar */
    const padrao={Instagram:"reel",TikTok:"video",Facebook:"videos reel watch",
     "X Twitter":"status",Twitch:"videos clip",Kwai:"video",Reddit:"comments",
     Pinterest:"pin",Dailymotion:"video",Kick:"videos",Spotify:"track episode",
     Threads:"post",Rumble:"",Vimeo:"",SoundCloud:""}[redeAtual.nome]||"";
-   let links=await buscarWeb("site:"+redeAtual.dominio+" "+termo+" "+palavras+" "+padrao);
-   links=links.filter(l=>l.url.includes(redeAtual.dominio));
-   if(!links.length)links=await buscarWeb(redeAtual.nome+" "+termo+" "+palavras+" "+padrao);
+   /* Várias tentativas de busca até achar resultado da rede */
+   const consultas=[
+    "site:"+redeAtual.dominio+" "+termo+" "+palavras+" "+padrao,
+    redeAtual.dominio+" "+termo+" "+palavras,
+    redeAtual.nome+" "+termo+" "+palavras,
+    termo+" "+redeAtual.nome];
+   let links=[],vistos=new Set();
+   for(const consulta of consultas){
+    const achados=await buscarWeb(consulta);
+    achados.forEach(l=>{
+     if(l.url.includes(redeAtual.dominio)&&!vistos.has(l.url)){
+      vistos.add(l.url);links.push(l)}});
+    if(links.length>=8)break}
    /* Quem tem embed oficial vai pra frente */
    links.sort((a,b)=>(embedDaUrl(b.url)?1:0)-(embedDaUrl(a.url)?1:0));
    renderNV(links.map(l=>({titulo:l.titulo,canal:redeAtual.nome,tipo:filtro,
     descricao:l.descricao,thumb:"",url:l.url})),false);
-   $("statusNV").textContent=links.length+" resultados do "+redeAtual.nome+" - toca em Assistir aqui";
+   $("statusNV").textContent=links.length
+    ?links.length+" resultados do "+redeAtual.nome+" - toca em Assistir aqui"
+    :"Nada achado no "+redeAtual.nome+" pra isso. Tenta outro termo.";
    $("btnMaisNV").classList.add("hidden")}
  }catch(erro){$("statusNV").textContent="Erro ao procurar. Tenta de novo."}}
 /* LIGAÇÃO DE TODOS OS BOTÕES */
 $("btnMenu").onclick=abrirMenu;
 $("btnFecharMenu").onclick=fecharMenu;
 $("overlay").onclick=fecharMenu;
-$("logoTopo").onclick=()=>{if(appGrafics){
-  pararFala();irInicio();
+$("logoTopo").onclick=()=>{
+ if(modoAtual==="navevideo"){pesquisarNaveVideo();return}
+ if(appGrafics){pararFala();irInicio();
   setTimeout(()=>$("painelGrafics").scrollIntoView({behavior:"smooth"}),80);
  }else irInicio()};
-$("logoMenu").onclick=()=>{fecharMenu();irInicio()};
+$("logoMenu").onclick=()=>{fecharMenu();
+ if(modoAtual==="navevideo")abrirNaveVideo();else irInicio()};
 $("btnSom").onclick=()=>{
  somLigado=!somLigado;sal("nav_som",somLigado);atualizarSom();
  if(!somLigado)pararFala();else destravarVoz()};
@@ -1272,7 +1390,10 @@ $("btnSair").onclick=()=>{
 $("btnNova").onclick=novaConversa;
 $("btnGrafics").onclick=async()=>{
  fecharMenu();destravarVoz();
- if(appGrafics){appGrafics=false;graficsPendente=false;atualizarGrafics();irInicio();return}
+ if(appGrafics&&modoAtual!=="navevideo"){
+  appGrafics=false;graficsPendente=false;atualizarGrafics();irInicio();return}
+ if(appGrafics){irInicio();
+  setTimeout(()=>$("painelGrafics").scrollIntoView({behavior:"smooth"}),80);return}
  $("carregandoGrafics").classList.add("show");
  const inicio=Date.now();
  const rel=setInterval(()=>{
@@ -1359,13 +1480,42 @@ $("resultadosNV").addEventListener("keydown",e=>{
  card.querySelector(".comentarios-nv").innerHTML=
   todos[item.url].map(c=>`<div><b>${esc(c.nome)}:</b> ${esc(c.texto)}</div>`).join("");
  e.target.value=""});
+/* ANEXOS NOS 3: foto, arquivo ou câmera, com mensagem abaixo */
+let destinoAnexo="chat";
+const caixaAnexo=destino=>destino==="grafics"?$("areaAnexoGrafics")
+ :destino==="navevideo"?$("areaAnexoNV"):$("areaAnexo");
+function mostrarAnexo(){
+ const caixa=caixaAnexo(destinoAnexo);if(!caixa||!anexoAtual)return;
+ caixa.innerHTML=`<div class="card">Carregado: ${esc(anexoAtual.nome)}
+ ${anexoAtual.isImage?`<img class="prev" src="${anexoAtual.dataUrl}">`:""}
+ <input class="campo" id="msgAnexo" placeholder="Mensagem sobre isso (opcional)">
+ <button type="button" class="principal" id="btnEnviarAnexo">Enviar e pesquisar</button></div>`;
+ caixa.scrollIntoView({behavior:"smooth",block:"center"})}
+async function analisarAnexo(anexo,mensagem){
+ if(anexo.isImage){
+  const parteImagem={inlineData:{mimeType:anexo.tipo||"image/jpeg",
+   data:anexo.dataUrl.split(",")[1]}};
+  const corpo={contents:[{role:"user",parts:[
+   {text:"Responda em portugues, curto e direto. Se houver nome de pessoa, canal, perfil, marca ou texto na imagem, diga qual e. Pedido: "+mensagem},
+   parteImagem]}]};
+  const r=await fetchTempo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",{
+   method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
+   body:JSON.stringify(corpo)},30000);
+  const d=await r.json();
+  return d.candidates[0].content.parts.map(p=>p.text||"").join("").trim()}
+ return conversar("Analise "+anexo.nome+". "+mensagem+"\n"+anexo.conteudo)}
 document.addEventListener("click",async e=>{
  const arquivo=e.target.closest("[data-arquivo]");
- if(arquivo){
+ const camera=e.target.closest("[data-camera]");
+ if(arquivo||camera){
   $("menuGrande").classList.remove("show");
   $("menuBaixo").classList.remove("show");
+  destinoAnexo=(arquivo||camera).dataset.destino||"chat";
   const f=$("fileInput");
-  f.accept=arquivo.dataset.arquivo;f.value="";
+  f.accept=camera?"image/*":arquivo.dataset.arquivo;
+  if(camera)f.setAttribute("capture","environment");
+  else f.removeAttribute("capture");
+  f.value="";
   setTimeout(()=>f.click(),50);return}
  const video=e.target.closest("[data-video]");
  if(video){abrirVideo(video.dataset.video);return}
@@ -1413,11 +1563,30 @@ document.addEventListener("click",async e=>{
   input.value="";mostrarMeusComentarios();
   return}
  if(e.target.id==="btnEnviarAnexo"&&anexoAtual){
-  const texto=$("msgAnexo").value.trim()||("Analise: "+anexoAtual.nome);
-  $("inputGrande").value=texto;
-  const anexo=anexoAtual;anexoAtual=null;
-  $("areaAnexo").innerHTML="";
-  enviar(null,anexo);
+  const mensagem=($("msgAnexo").value||"").trim();
+  const anexo=anexoAtual,destino=destinoAnexo;
+  anexoAtual=null;
+  caixaAnexo(destino).innerHTML="";
+  if(destino==="chat"){
+   $("inputGrande").value=mensagem||("Analise: "+anexo.nome);
+   enviar(null,anexo);return}
+  const status=destino==="grafics"?$("statusGrafics"):$("statusNV");
+  status.textContent="[ANALISANDO O ANEXO]";
+  let analise="";
+  try{analise=await analisarAnexo(anexo,mensagem||"O que e isso? Qual o nome principal?")}
+  catch(err){analise=""}
+  const termo=(mensagem||analise.split("\n")[0]||anexo.nome).slice(0,120);
+  if(destino==="grafics"){
+   $("perguntaComparar").value=termo;
+   status.textContent=analise?"[ANEXO: "+analise.slice(0,200)+"]":"";
+   const linhaVazia=[...$("listaComparar").children]
+    .find(d=>!d.querySelector("input").value.trim());
+   if(linhaVazia&&analise){
+    linhaVazia.querySelector("input").value=analise.split("\n")[0].slice(0,80);
+    carregarItem(linhaVazia)}
+  }else{
+   $("inputNV").value=termo;
+   pesquisarNaveVideo()}
   return}});
 $("fileInput").addEventListener("change",e=>{
  const f=e.target.files[0];if(!f)return;
@@ -1425,19 +1594,15 @@ $("fileInput").addEventListener("change",e=>{
  if(f.type.startsWith("image")){
   r.onload=ev=>{
    anexoAtual={nome:f.name,dataUrl:ev.target.result,isImage:true,tipo:f.type};
-   $("areaAnexo").innerHTML=`<div class="card">Carregado: ${esc(f.name)}
-   <img class="prev" src="${ev.target.result}">
-   <input class="campo" id="msgAnexo" placeholder="Pergunta sobre isso">
-   <button type="button" class="principal" id="btnEnviarAnexo">Enviar</button></div>`};
+   mostrarAnexo()};
   r.readAsDataURL(f);
  }else{
   r.onload=ev=>{
    anexoAtual={nome:f.name,conteudo:String(ev.target.result).slice(0,20000),isImage:false};
-   $("areaAnexo").innerHTML=`<div class="card">Carregado: ${esc(f.name)}
-   <input class="campo" id="msgAnexo" placeholder="Pergunta sobre isso">
-   <button type="button" class="principal" id="btnEnviarAnexo">Enviar</button></div>`};
+   mostrarAnexo()};
   r.readAsText(f)}});
 document.addEventListener("pointerdown",destravarVoz,{once:true});
-atualizarTopo();renderConversas();atualizarSom();montarRedes();
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+atualizarTopo();renderConversas();atualizarSom();montarRedes();atualizarLogo();
 if(usuario){$("telaLogin").classList.add("hidden");irInicio()}
 </script></body></html>
