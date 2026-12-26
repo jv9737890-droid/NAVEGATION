@@ -123,6 +123,9 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .logo-nv-grande{width:96px;height:96px;border-radius:26px;background:#ef4444;display:flex;align-items:center;justify-content:center;box-shadow:0 0 34px #ef444488}
 .anuncio-baixo{position:fixed;left:0;right:0;bottom:0;z-index:14;background:#121212;border-top:1px solid #222;display:flex;justify-content:center;align-items:center;min-height:60px;max-height:100px;overflow:hidden}
 .anuncio-baixo ins{width:100%;max-width:728px;height:90px}
+.erro-toast{position:fixed;left:16px;right:16px;bottom:116px;z-index:120;background:#7f1d1d;border:1px solid #ef4444;border-radius:16px;padding:14px 16px;display:none;box-shadow:0 8px 30px #000a}
+.erro-toast.show{display:block}
+.erro-toast b{color:#fca5a5}
 </style></head><body>
 <div class="carregando" id="carregandoGrafics">
 <div class="mini" style="height:120px"><span style="height:50px;background:#2563eb"></span><span style="height:80px;background:#0ea5e9"></span><span style="height:105px;background:#22d3ee"></span><span style="height:120px;background:#a5f3fc"></span></div>
@@ -133,6 +136,18 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div class="logo-nv-grande"><svg width="48" height="48" viewBox="0 0 24 24" fill="#fff"><polygon points="7,4 20,12 7,20"/></svg></div>
 <div style="font-weight:900;font-size:22px">NAVE<span style="color:#ef4444">VIDEO</span></div>
 <div class="spinner"></div><div class="small" id="textoCarregandoNV"></div></div>
+<div class="modal" id="modalFoto"><div class="modal-box" style="max-width:420px;text-align:center">
+<b>FOTO DE PERFIL</b>
+<div style="display:flex;gap:8px;margin:14px 0">
+<button type="button" class="principal" id="btnFotoGaleria" style="margin:0">Galeria</button>
+<button type="button" class="principal" id="btnFotoCamera" style="margin:0">Tirar agora</button></div>
+<div id="areaCorte" style="position:relative;width:280px;height:280px;margin:auto;overflow:hidden;border-radius:50%;border:3px solid #22d3ee;background:#000;touch-action:none;display:none">
+<img id="imgCorte" style="position:absolute;max-width:none;cursor:grab;user-select:none" draggable="false"></div>
+<input type="range" id="zoomFoto" min="1" max="3" step="0.01" value="1" style="width:100%;margin:14px 0;display:none">
+<p class="small" id="dicaFoto">Escolhe da galeria ou tira uma agora.</p>
+<button type="button" class="principal hidden" id="btnSalvarFoto">Salvar foto</button>
+<button type="button" class="ghost" id="btnFecharFoto">Cancelar</button>
+</div></div>
 <div class="modal" id="modalPlayer"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>NAVEGATION PLAYER</b>
 <button type="button" class="icon-btn" id="btnFecharPlayer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
@@ -161,7 +176,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div class="logo" style="font-size:27px;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="#22d3ee"/></svg><span>NAVEGATION<b>.</b></span></div>
 <h2>Entrar na conta</h2>
 <img id="fotoLogin" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #22d3ee;cursor:pointer">
-<p class="small">Toca na foto pra escolher a tua. Se não escolher, eu gero uma pelo teu nome.</p>
+<p class="small">Toca na foto pra escolher da galeria ou tirar agora. Se não escolher, eu gero uma pelo teu nome.</p>
 <p class="small">Nome, email e senha obrigatórios. Na primeira vez a conta é criada com essa senha.</p>
 <div class="input-wrap"><input id="inputNome" placeholder="Teu nome"></div>
 <div class="input-wrap"><input id="inputEmail" type="email" placeholder="Teu email"></div>
@@ -245,6 +260,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <option value="tempo">Tempo</option></select>
 <button type="button" class="icon-btn" id="btnVozBaixo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
 <button class="icon-btn send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button></form></div>
+<div class="erro-toast" id="erroToast"><b id="erroTitulo"></b><div id="erroTexto"></div></div>
 <input type="file" id="fileInput" style="display:none">
 <div class="anuncio-baixo" id="anuncioBaixo">
 <ins class="adsbygoogle"
@@ -288,18 +304,51 @@ let cid=null,anexoAtual=null,audioAtual=null,falaToken=0;
 let somLigado=ler("nav_som",true),historico=[];
 let appGrafics=false,graficsPendente=false,itens=[],ultimaExplicacao="";
 let playerAtual=null,modoAtual="ai";
+/* ===== ERROS ===== */
+let erroTimer=null,pedidosRecentes=[];
+function mostrarErro(codigo,texto,segundos){
+ $("erroTitulo").textContent="ERRO "+codigo;
+ $("erroTexto").textContent=texto;
+ $("erroToast").classList.add("show");
+ clearTimeout(erroTimer);
+ erroTimer=setTimeout(()=>$("erroToast").classList.remove("show"),
+  (segundos||5)*1000);
+ console.warn("NAVEGATION ERRO "+codigo+": "+texto)}
+function semInternet(){return !navigator.onLine}
+function checarInternet(){
+ if(semInternet())
+  mostrarErro(404,"Sem internet. Verifique sua conexão com a rede WI-FI.",8)}
+window.addEventListener("offline",checarInternet);
+window.addEventListener("online",()=>{
+ $("erroToast").classList.remove("show")});
+function registrarPedido(){
+ const agora=Date.now();
+ pedidosRecentes=pedidosRecentes.filter(t=>agora-t<60000);
+ pedidosRecentes.push(agora);
+ if(pedidosRecentes.length>=40){
+  mostrarErro(531,"[INSTABILIDADE NOS SERVIDORES] Muita gente usando ao mesmo tempo. Espera um pouco.",5);
+  pedidosRecentes=[]}}
 /* ===== CONEXÃO ===== */
 async function fetchTempo(url,opcoes,ms){
  let ultimoErro=null;
+ if(semInternet()){
+  mostrarErro(404,"Sem internet. Verifique sua conexão com a rede WI-FI.",8);
+  throw new Error("ERRO 404: sem internet")}
+ registrarPedido();
  for(let tent=0;tent<4;tent++){
   const ctrl=new AbortController();
   const rel=setTimeout(()=>ctrl.abort(),ms||30000);
   try{
    const r=await fetch(url,Object.assign({},opcoes,{signal:ctrl.signal}));
    clearTimeout(rel);
+   if(r.status===429||r.status>=500)
+    mostrarErro(531,"[INSTABILIDADE NOS SERVIDORES] O servidor tá sobrecarregado agora.",5);
    if((r.status>=500||r.status===429)&&tent<3){await esperar(900*(tent+1));continue}
    return r;
-  }catch(e){clearTimeout(rel);ultimoErro=e;await esperar(900*(tent+1))}}
+  }catch(e){clearTimeout(rel);ultimoErro=e;
+   if(semInternet())
+    mostrarErro(404,"Sem internet. Verifique sua conexão com a rede WI-FI.",8);
+   await esperar(900*(tent+1))}}
  throw ultimoErro}
 function statusCarregando(t){
  const el=document.querySelector("#loadingMsg .procurando");
@@ -458,14 +507,17 @@ function atualizarLogo(){
  else{icone=ICO.bussola;texto="NAVEGATION<b>.</b>"}
  $("logoIcone").innerHTML=icone;$("logoTexto").innerHTML=texto;
  $("logoMenuIcone").innerHTML=icone;$("logoMenuTexto").innerHTML=texto}
+function esconderTelas(){
+ $("telaLogin").classList.add("hidden");
+ $("telaPrincipal").classList.add("hidden");
+ $("wrap").classList.add("hidden");
+ $("telaNaveVideo").classList.add("hidden");
+ $("barra").classList.remove("show")}
 function irInicio(){modoAtual=appGrafics?"grafics":"ai";atualizarLogo();
- $("telaLogin").classList.add("hidden");$("telaPrincipal").classList.remove("hidden");
- $("wrap").classList.add("hidden");$("telaNaveVideo").classList.add("hidden");
- $("barra").classList.remove("show");atualizarVoltar()}
+ esconderTelas();$("telaPrincipal").classList.remove("hidden");atualizarVoltar()}
 function abrirLogin(){modoAtual="ai";atualizarLogo();
- $("telaPrincipal").classList.add("hidden");$("wrap").classList.add("hidden");
- $("telaNaveVideo").classList.add("hidden");$("barra").classList.remove("show");
- $("telaLogin").classList.remove("hidden");atualizarVoltar();atualizarTopo()}
+ esconderTelas();$("telaLogin").classList.remove("hidden");
+ atualizarVoltar();atualizarTopo()}
 /* ===== FOTO DE PERFIL ===== */
 let fotoEscolhida=null;
 function fotoGerada(nome){
@@ -481,7 +533,17 @@ function atualizarTopo(){
  if(usuario){img.src=fotoUsuario();img.style.display="block"}
  else img.style.display="none";
  $("fotoLogin").src=fotoUsuario()}
-$("fotoLogin").onclick=()=>$("fileFoto").click();
+let corte={x:0,y:0,escala:1,base:1,img:null};
+$("fotoLogin").onclick=()=>$("modalFoto").classList.add("show");
+$("btnFecharFoto").onclick=()=>$("modalFoto").classList.remove("show");
+$("btnFotoGaleria").onclick=()=>{
+ const f=$("fileFoto");f.removeAttribute("capture");f.value="";f.click()};
+$("btnFotoCamera").onclick=()=>{
+ const f=$("fileFoto");f.setAttribute("capture","environment");f.value="";f.click()};
+function desenharCorte(){
+ const img=$("imgCorte");
+ img.style.width=(corte.img.width*corte.base*corte.escala)+"px";
+ img.style.left=corte.x+"px";img.style.top=corte.y+"px"}
 $("inputNome").addEventListener("input",()=>{
  if(!fotoEscolhida)$("fotoLogin").src=fotoGerada($("inputNome").value.trim())});
 $("fileFoto").addEventListener("change",e=>{
@@ -490,17 +552,49 @@ $("fileFoto").addEventListener("change",e=>{
  r.onload=ev=>{
   const im=new Image();
   im.onload=()=>{
-   const c=document.createElement("canvas");
-   c.width=c.height=256;
-   const lado=Math.min(im.width,im.height);
-   c.getContext("2d").drawImage(im,(im.width-lado)/2,(im.height-lado)/2,lado,lado,0,0,256,256);
-   fotoEscolhida=c.toDataURL("image/jpeg",.85);
-   if(usuario){usuario.foto=fotoEscolhida;sal("nav_usuario",usuario);
-    const contas=ler("nav_contas",{});
-    if(contas[usuario.email]){contas[usuario.email].foto=fotoEscolhida;sal("nav_contas",contas)}}
-   atualizarTopo()};
+   corte.img=im;corte.escala=1;$("zoomFoto").value=1;
+   corte.base=280/Math.min(im.width,im.height);
+   corte.x=(280-im.width*corte.base)/2;
+   corte.y=(280-im.height*corte.base)/2;
+   $("imgCorte").src=ev.target.result;
+   $("areaCorte").style.display="block";
+   $("zoomFoto").style.display="block";
+   $("btnSalvarFoto").classList.remove("hidden");
+   $("dicaFoto").textContent="Arrasta a foto pra posicionar e usa a barrinha pro zoom.";
+   desenharCorte()};
   im.src=ev.target.result};
  r.readAsDataURL(f)});
+$("zoomFoto").addEventListener("input",e=>{
+ const nova=Number(e.target.value);
+ const centroX=140-corte.x,centroY=140-corte.y;
+ corte.x=140-centroX*(nova/corte.escala);
+ corte.y=140-centroY*(nova/corte.escala);
+ corte.escala=nova;desenharCorte()});
+(function(){
+ let arrastando=false,ultimoX=0,ultimoY=0;
+ const area=$("areaCorte");
+ area.addEventListener("pointerdown",e=>{
+  arrastando=true;ultimoX=e.clientX;ultimoY=e.clientY;
+  area.setPointerCapture(e.pointerId)});
+ area.addEventListener("pointermove",e=>{
+  if(!arrastando)return;
+  corte.x+=e.clientX-ultimoX;corte.y+=e.clientY-ultimoY;
+  ultimoX=e.clientX;ultimoY=e.clientY;desenharCorte()});
+ area.addEventListener("pointerup",()=>arrastando=false);
+ area.addEventListener("pointercancel",()=>arrastando=false)})();
+$("btnSalvarFoto").onclick=()=>{
+ if(!corte.img)return;
+ const c=document.createElement("canvas");
+ c.width=c.height=256;
+ const total=corte.base*corte.escala;
+ c.getContext("2d").drawImage(corte.img,
+  -corte.x/total,-corte.y/total,280/total,280/total,0,0,256,256);
+ fotoEscolhida=c.toDataURL("image/jpeg",.85);
+ if(usuario){usuario.foto=fotoEscolhida;sal("nav_usuario",usuario);
+  const contas=ler("nav_contas",{});
+  if(contas[usuario.email]){contas[usuario.email].foto=fotoEscolhida;sal("nav_contas",contas)}}
+ $("modalFoto").classList.remove("show");
+ atualizarTopo()};
 function depoisLogin(){if(graficsPendente)ativarGrafics();else irInicio()}
 function renderConversas(){
  $("listaConversas").innerHTML=conversas.length
@@ -511,7 +605,7 @@ function novaConversa(){cid="c"+Date.now();historico=[];
  sal("nav_conversas",conversas);$("areaChat").innerHTML="";fecharMenu();irInicio()}
 function abrirConversa(id){const c=conversas.find(x=>x.id===id);if(!c)return;cid=id;fecharMenu();
  modoAtual=appGrafics?"grafics":"ai";atualizarLogo();
- $("telaPrincipal").classList.add("hidden");$("telaNaveVideo").classList.add("hidden");
+ esconderTelas();
  $("wrap").classList.remove("hidden");$("barra").classList.add("show");atualizarVoltar();
  $("areaChat").innerHTML=c.msgs.map(m=>m.role==="user"
   ?`<div class="msg user"><div class="autor">Você</div>${esc(m.texto)}</div>`
@@ -579,7 +673,8 @@ async function conversar(prompt,imagem){
     if(!erros.includes(e.message))erros.push(e.message);
     statusCarregando("[TENTANDO OUTRO MODELO]")}}
   await esperar(1200)}
- return "Nenhum modelo respondeu. Erros que voltaram:\n"+erros.join("\n")}
+ mostrarErro(500,"A IA não respondeu. "+(erros[0]||""),6);
+ return "ERRO 500: nenhum modelo respondeu.\n"+erros.join("\n")}
 const ehWikipedia=url=>/wikipedia\.org|wikimedia\.org/i.test(String(url||""));
 async function buscarWeb(termo){
  try{
@@ -678,7 +773,7 @@ async function abrirVideo(videoId){
   <h3 id="playerTitulo">Carregando...</h3><div class="small" id="playerStats"></div>
   <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
   <img class="foto" id="playerFoto" style="display:none">
-  <div style="flex:1"><b id="playerCanal"></b><div class="small" id="playerInscritos"></div></div>
+  <div style="flex:1"><b id="playerCanal" style="color:#22d3ee;cursor:pointer"></b><div class="small" id="playerInscritos"></div></div>
   <button type="button" class="acao ativo" id="btnSeguirPlayer">Inscrever-se / Seguir</button></div>
   <div class="acoes">
   <button type="button" class="acao ${likes[videoId]?"ativo":""}" id="btnLike">${ICO.like}${likes[videoId]?"Curtido":"Like"}</button>
@@ -703,6 +798,9 @@ async function abrirVideo(videoId){
    playerAtual.likes=Number(video.statistics.likeCount||0);
    $("playerTitulo").textContent=playerAtual.titulo;
    $("playerCanal").textContent=playerAtual.canal;
+   $("playerCanal").onclick=()=>abrirCanalYouTube(playerAtual.canalId);
+   $("playerFoto").style.cursor="pointer";
+   $("playerFoto").onclick=()=>abrirCanalYouTube(playerAtual.canalId);
    $("playerStats").textContent=numeroExato(playerAtual.views)+" visualizações - "+numeroExato(playerAtual.likes)+" likes";
    if(inscritos[playerAtual.canalId]){
     $("btnSeguirPlayer").textContent="Inscrito";
@@ -717,6 +815,50 @@ async function abrirVideo(videoId){
    $("relacionadosPlayer").innerHTML=htmlRelacionados(rel.filter(v=>v.videoId!==videoId).slice(0,6))}
  }catch(e){}
  carregarComentarios(videoId)}
+async function abrirCanalYouTube(canalId){
+ destravarVoz();
+ $("playerConteudo").innerHTML="<div class='spinner'></div>";
+ $("modalPlayer").classList.add("show");
+ try{
+  const d=await(await fetchTempo("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,brandingSettings&id="
+   +canalId+"&key="+YOUTUBE_KEY,{},20000)).json();
+  const c=d.items&&d.items[0];
+  if(!c)throw new Error("canal não achado");
+  const banner=c.brandingSettings&&c.brandingSettings.image
+   ?c.brandingSettings.image.bannerExternalUrl:"";
+  playerAtual={videoId:"canal:"+canalId,canalId,
+   url:"https://www.youtube.com/channel/"+canalId,
+   titulo:c.snippet.title,canal:c.snippet.title};
+  const seguindo=ler("nav_inscritos",{})[canalId];
+  $("playerConteudo").innerHTML=
+   `${banner?`<img src="${banner}=w1200" style="width:100%;border-radius:14px">`:""}
+   <div style="text-align:center;margin-top:${banner?"-46px":"8px"}">
+   <img src="${c.snippet.thumbnails.high.url}" style="width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #ef4444;background:#000">
+   <h3 style="margin:8px 0 2px">${esc(c.snippet.title)}</h3>
+   <div class="small">${esc(c.snippet.customUrl||"")} - ${numeroExato(c.statistics.subscriberCount)} inscritos - ${numeroExato(c.statistics.videoCount)} vídeos - ${numeroExato(c.statistics.viewCount)} views</div>
+   ${c.snippet.description?`<p class="small" style="white-space:pre-wrap">${esc(c.snippet.description.slice(0,500))}</p>`:""}
+   <div class="acoes" style="justify-content:center">
+   <button type="button" class="acao ${seguindo?"":"ativo"}" id="btnSeguirPlayer">${seguindo?"Inscrito":"Inscrever-se"}</button>
+   <button type="button" class="acao" id="btnCompartilhar">Compartilhar</button>
+   <button type="button" class="acao" id="btnCopiar">Copiar link</button>
+   <a class="acao" target="_blank" href="${playerAtual.url}">Abrir no YouTube</a></div></div>
+   <h4>Vídeos do canal</h4><div id="videosDoCanal"><div class="spinner"></div></div>
+   <h4>Comentários</h4>
+   <div style="display:flex;gap:8px"><input id="inputComentario" class="campo" placeholder="Comentar">
+   <button type="button" class="acao ativo" id="btnComentar">Comentar</button></div>
+   <div id="meusComentarios"></div>`;
+  mostrarMeusComentarios();
+  const v=await(await fetchTempo("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=date&maxResults=24&channelId="
+   +canalId+"&key="+YOUTUBE_KEY,{},20000)).json();
+  const videos=(v.items||[]).map(x=>({titulo:x.snippet.title,
+   videoId:x.id.videoId,canal:x.snippet.channelTitle,
+   thumb:x.snippet.thumbnails.high.url}));
+  $("videosDoCanal").innerHTML=videos.length
+   ?"<div class='rel-grid'>"+htmlVideos(videos)+"</div>"
+   :"<p class='small'>Sem vídeos públicos.</p>";
+ }catch(e){
+  mostrarErro(502,"Erro ao carregar o canal: "+e.message,6);
+  $("playerConteudo").innerHTML="<p>ERRO 502: não consegui carregar o canal: "+esc(e.message)+"</p>"}}
 function embedDaUrl(url){
  let u;try{u=new URL(url)}catch(e){return null}
  const host=u.hostname.replace(/^www\.|^m\./,""),caminho=u.pathname;
@@ -1043,7 +1185,9 @@ async function carregarItem(div){
    item=canal||await itemGenerico(entrada,plataforma)}
   else item=await itemGenerico(entrada,plataforma);
   if(!item)item=await itemGenerico(entrada,plataforma);
- }catch(e){item=await itemGenerico(entrada,plataforma)}
+ }catch(e){
+  mostrarErro(502,"Erro no GRAFICS ao carregar: "+e.message,6);
+  item=await itemGenerico(entrada,plataforma)}
  const faltam=4000-(Date.now()-inicio);
  if(faltam>0)await esperar(faltam);
  div._item=item;atualizarItens();
@@ -1237,7 +1381,8 @@ async function comparar(){
  let videoUrl=null;
  try{videoUrl=await videoGrafico(itens,vencedor,pergunta)}
  catch(e){console.warn("NAVEGATION video:",e);
-  $("statusGrafics").textContent="[ERRO NO VÍDEO: "+e.message+"]"}
+  mostrarErro(502,"Erro no vídeo do GRAFICS: "+e.message,6);
+  $("statusGrafics").textContent="[ERRO 502 NO VÍDEO: "+e.message+"]"}
  if(videoUrl){
   $("slotGrafico").innerHTML=`<video class="gv" controls autoplay loop src="${videoUrl}"></video>
   <p class="small">Vídeo de 1 minuto com narração dentro.</p>`;
@@ -1248,6 +1393,7 @@ async function enviar(e,anexoPassado){
  let texto=$("inputGrande").value.trim()||$("inputBaixo").value.trim();
  const anexo=anexoPassado||anexoAtual;anexoAtual=null;
  if(!texto&&!anexo)return;if(!texto)texto="Analise: "+anexo.nome;
+ if(semInternet())checarInternet();
  if(!cid||!conversas.some(c=>c.id===cid))novaConversa();
  const conv=conversas.find(c=>c.id===cid);
  let modo=($("barra").classList.contains("show")?$("modoBaixo"):$("modoGrande")).value;
@@ -1261,8 +1407,7 @@ async function enviar(e,anexoPassado){
   else if(/noticia|hoje|site|link|pesquisa|busca|quem e|o que e|como|porque|quando|onde/.test(low))modo="web";
   else modo="conversa"}
  modoAtual=appGrafics?"grafics":"ai";atualizarLogo();
- $("telaPrincipal").classList.add("hidden");$("telaLogin").classList.add("hidden");
- $("telaNaveVideo").classList.add("hidden");
+ esconderTelas();
  $("wrap").classList.remove("hidden");$("barra").classList.add("show");atualizarVoltar();
  $("inputGrande").value="";$("inputBaixo").value="";
  $("areaChat").innerHTML+=`<div class="msg user"><div class="autor">Você</div>${esc(texto)}`
@@ -1284,7 +1429,7 @@ async function enviar(e,anexoPassado){
    const canais=await canaisBusca(nome);
    res="Achei **"+canais.length+" canais** parecidos com **"+nome+"**, do mais certo pro menos certo.";
    extra="<div class='nv-perfis'>"+canais.slice(0,20).map(c=>
-    `<button type="button" class="nv-perfil" data-embed="https://www.youtube.com/channel/${c.id}" data-titulo="${esc(c.snippet.title)}">
+    `<button type="button" class="nv-perfil" data-canal-chat="${c.id}">
     <img src="${c.snippet.thumbnails.high.url}">
     <b>${esc(c.snippet.title)}</b>
     <span class="small">${esc(c.snippet.customUrl||"")} - ${numeroExato(c.statistics.subscriberCount)} inscritos</span>
@@ -1322,7 +1467,9 @@ async function enviar(e,anexoPassado){
    }else res=await conversar(texto);
   }
   else res=await conversar(texto);
- }catch(erro){res="Deu erro aqui: "+erro.message}
+ }catch(erro){
+  mostrarErro(500,"Erro na pesquisa: "+erro.message,6);
+  res="ERRO 500: deu erro aqui: "+erro.message}
  const loading=$("loadingMsg");if(loading)loading.remove();
  const idMsg="msg"+Date.now();
  $("areaChat").innerHTML+=`<div class="msg ia" id="${idMsg}">
@@ -1351,10 +1498,7 @@ function montarRedes(){
 function abrirNaveVideo(){
  destravarVoz();montarRedes();
  modoAtual="navevideo";atualizarLogo();
- $("telaLogin").classList.add("hidden");
- $("telaPrincipal").classList.add("hidden");
- $("wrap").classList.add("hidden");
- $("barra").classList.remove("show");
+ esconderTelas();
  $("telaNaveVideo").classList.remove("hidden");
  atualizarVoltar();
  if(!$("resultadosNV").children.length)selecionarRede(true)}
@@ -1400,7 +1544,7 @@ function renderNV(itens,acrescentar){
    <span class="small">${esc(item.canal||redeAtual.nome)}</span>
    </button>`).join("");
   if(acrescentar)caixa.innerHTML+=html;
-  else caixa.innerHTML=html||"<p class='small'>Nenhum perfil encontrado.</p>";
+  else caixa.innerHTML=html||"<p class='small'>ERRO 503: Sua pesquisa não foi encontrada.</p>";
   return}
  const likes=ler("nav_nv_likes",{}),seguindo=ler("nav_nv_seguindo",{});
  const html=itens.map((item,i)=>{
@@ -1408,7 +1552,7 @@ function renderNV(itens,acrescentar){
   return `<div class="nv-card" data-indice="${indice}">
   <img class="capa" src="${item.thumb}" alt="">
   <div class="corpo"><b>${esc(item.titulo)}</b>
-  <div class="small">${esc(item.canal||redeAtual.nome)} - ${esc(item.tipo||"")}</div>
+  <div class="small"><span data-canal-nv="${indice}" style="color:#22d3ee;font-weight:900;cursor:pointer">${esc(item.canal||redeAtual.nome)}</span> - ${esc(item.tipo||"")}</div>
   ${item.descricao?`<div class="small">${esc(item.descricao.slice(0,160))}</div>`:""}
   <div class="nv-acoes">
   <button type="button" data-acao="assistir">${ICO.play}Assistir aqui</button>
@@ -1420,7 +1564,7 @@ function renderNV(itens,acrescentar){
   <div class="small comentarios-nv"></div>
   </div></div>`}).join("");
  if(acrescentar)caixa.innerHTML+=html;
- else caixa.innerHTML=html||"<p class='small'>Nada encontrado nessa rede. Tenta outro termo.</p>"}
+ else caixa.innerHTML=html||"<p class='small'>ERRO 503: Sua pesquisa não foi encontrada.</p>"}
 async function buscarYouTubeNV(termo,filtro,pagina){
  const q=filtro==="shorts"?termo+" #shorts":termo;
  let url="https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=50&q="
@@ -1432,15 +1576,18 @@ async function buscarYouTubeNV(termo,filtro,pagina){
  nvTokenPagina=d.nextPageToken||"";
  const itens=(d.items||[]).map(v=>filtro==="perfis"
   ?{titulo:v.snippet.title,canal:v.snippet.title,tipo:"Perfil",perfil:true,
+    canalId:v.snippet.channelId,
     descricao:v.snippet.description,thumb:v.snippet.thumbnails.high.url,
     url:"https://www.youtube.com/channel/"+v.snippet.channelId}
   :{titulo:v.snippet.title,canal:v.snippet.channelTitle,
+    canalId:v.snippet.channelId,
     tipo:filtro==="lives"?"LIVE":filtro==="shorts"?"Shorts":"Vídeo",
     descricao:v.snippet.description,thumb:v.snippet.thumbnails.high.url,
     videoId:v.id.videoId,url:"https://www.youtube.com/watch?v="+v.id.videoId});
  return{itens,total:d.pageInfo?d.pageInfo.totalResults:0}}
 async function pesquisarNaveVideo(e,mais){
  if(e)e.preventDefault();
+ if(semInternet()){checarInternet();return}
  const original=$("inputNV").value.trim()||"em alta hoje";
  const termo=corrigirTermo(original);
  const filtro=$("filtroNV").value;
@@ -1455,8 +1602,11 @@ async function pesquisarNaveVideo(e,mais){
   if(redeAtual.nome==="YouTube"){
    const r=await buscarYouTubeNV(termo,filtro,mais?nvTokenPagina:"");
    renderNV(r.itens,mais);
+   if(!r.itens.length)
+    mostrarErro(503,"Sua pesquisa não foi encontrada.",5);
    $("statusNV").textContent=(termo!==original?"Você quis dizer: "+termo+" - ":"")
-    +numeroExato(r.total)+" resultados no YouTube";
+    +(r.itens.length?numeroExato(r.total)+" resultados no YouTube"
+     :"ERRO 503: Sua pesquisa não foi encontrada.");
    $("btnMaisNV").classList.toggle("hidden",!nvTokenPagina);
   }else{
    const palavras={todos:"video",videos:"video",shorts:"reels shorts",lives:"live ao vivo",
@@ -1482,11 +1632,16 @@ async function pesquisarNaveVideo(e,mais){
     perfil:filtro==="perfis",descricao:l.descricao,
     thumb:filtro==="perfis"?avatarDaRede(l.url,redeAtual):thumbDaUrl(l.url),
     url:l.url})),false);
+   if(!links.length)
+    mostrarErro(503,"Sua pesquisa não foi encontrada nessa rede.",5);
    $("statusNV").textContent=links.length
     ?links.length+" resultados do "+redeAtual.nome+" - toca pra abrir aqui"
-    :"Nada achado no "+redeAtual.nome+" pra isso. Tenta outro termo.";
+    :"ERRO 503: Sua pesquisa não foi encontrada nessa rede.";
    $("btnMaisNV").classList.add("hidden")}
- }catch(erro){$("statusNV").textContent="Erro ao procurar: "+erro.message}}
+ }catch(erro){
+  if(semInternet())checarInternet();
+  else mostrarErro(502,"Erro no NAVEVIDEO: "+erro.message,6);
+  $("statusNV").textContent="ERRO: "+erro.message}}
 /* ===== LOGIN COM SENHA E FOTO ===== */
 function hashSenha(s){let h=0;const t="nav_"+s;
  for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return String(h)}
@@ -1596,10 +1751,18 @@ $("historicoNV").addEventListener("click",e=>{
  if(filtro){$("filtroNV").value=filtro.dataset.filtro;pesquisarNaveVideo()}
  if(termo){$("inputNV").value=termo.dataset.termo;pesquisarNaveVideo()}});
 $("resultadosNV").addEventListener("click",e=>{
+ const canalClicado=e.target.closest("[data-canal-nv]");
+ if(canalClicado){
+  const item=nvResultados[Number(canalClicado.dataset.canalNv)];
+  if(item&&item.canalId)abrirCanalYouTube(item.canalId);
+  else if(item)abrirPerfil({titulo:item.canal,canal:item.canal,
+   thumb:avatarDaRede(item.url,redeAtual),url:item.url,descricao:""});
+  return}
  const perfil=e.target.closest(".nv-perfil");
  if(perfil){
   const item=nvResultados[Number(perfil.dataset.indice)];
-  if(item)abrirPerfil(item);
+  if(item&&item.canalId)abrirCanalYouTube(item.canalId);
+  else if(item)abrirPerfil(item);
   return}
  const card=e.target.closest(".nv-card");if(!card)return;
  const item=nvResultados[Number(card.dataset.indice)];if(!item)return;
@@ -1664,6 +1827,8 @@ document.addEventListener("click",async e=>{
   if(camera)f.setAttribute("capture","environment");
   else f.removeAttribute("capture");
   f.value="";setTimeout(()=>f.click(),50);return}
+ const canalChat=e.target.closest("[data-canal-chat]");
+ if(canalChat){abrirCanalYouTube(canalChat.dataset.canalChat);return}
  const verRespostas=e.target.closest("[data-ver-respostas]");
  if(verRespostas){
   const caixa=$("respostas-"+verRespostas.dataset.verRespostas);
@@ -1773,7 +1938,7 @@ $("fileInput").addEventListener("change",e=>{
   r.readAsText(f)}});
 document.addEventListener("pointerdown",destravarVoz,{once:true});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
-renderConversas();atualizarSom();montarRedes();atualizarLogo();
+renderConversas();atualizarSom();montarRedes();atualizarLogo();checarInternet();
 if(usuario&&usuario.email&&ler("nav_contas",{})[usuario.email]){
  if(!usuario.foto)usuario.foto=ler("nav_contas",{})[usuario.email].foto||fotoGerada(usuario.nome);
  atualizarTopo();
