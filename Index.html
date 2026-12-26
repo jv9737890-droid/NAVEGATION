@@ -194,7 +194,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <h2>Entrar na conta</h2>
 <img id="fotoLogin" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #22d3ee;cursor:pointer">
 <p class="small">Toca na foto pra escolher da galeria ou tirar agora. Se não escolher, eu gero uma pelo teu nome.</p>
-<p class="small">Nome, email e senha obrigatórios. Na primeira vez a conta é criada com essa senha e entra no Conheça melhor.</p>
+<p class="small">Nome, email e senha obrigatórios. Ao logar, tua conta aparece online no Conheça melhor dos outros.</p>
 <div class="input-wrap"><input id="inputNome" placeholder="Teu nome"></div>
 <div class="input-wrap"><input id="inputEmail" type="email" placeholder="Teu email"></div>
 <div class="input-wrap"><input id="inputSenha" type="password" placeholder="Tua senha (mínimo 4)">
@@ -729,10 +729,8 @@ function renderConheca(){
  const pessoas=todas.filter(([email,c])=>!termo
   ||normalizar(c.nome).includes(termo)||normalizar(email).includes(termo));
  $("statusConheca").textContent=todas.length
-  ?todas.length+" conta(s) que já logaram neste aparelho/endereço, da mais recente pra mais antiga."
-  :"Nenhuma outra conta logou aqui ainda. Emails salvos aqui: "
-   +(Object.keys(ler("nav_contas",{})).join(", ")||"nenhum")
-   +". Cria outra conta neste mesmo celular e neste mesmo link, com outro email, que ela aparece aqui.";
+  ?todas.length+" conta(s) encontrada(s) online, da mais recente pra mais antiga."
+  :"Procurando contas online... Se a outra pessoa acabou de logar, espera uns 10 segundos com esta tela aberta.";
  $("listaConheca").innerHTML=pessoas.length?pessoas.map(([email,c])=>{
   const online=c.visto&&Date.now()-c.visto<120000;
   return `<div class="pessoa-card">
@@ -742,7 +740,7 @@ function renderConheca(){
   <div class="small" style="margin:6px 0"><span class="${online?"online-dot":"offline-dot"}"></span>${textoVisto(email)}</div>
   <div class="acoes" style="justify-content:center">${botoesPessoa(email)}</div>
   </div>`}).join("")
-  :"<p class='small'>Ninguém pra conhecer com essa busca.</p>"}
+  :"<p class='small'>Ninguém pra conhecer com essa busca ainda.</p>"}
 function mostrarAbaMsg(conheca){
  $("abaConversas").classList.toggle("ativa",!conheca);
  $("abaConheca").classList.toggle("ativa",conheca);
@@ -756,7 +754,7 @@ function abrirMessengers(){
  modoAtual="messengers";atualizarLogo();
  esconderTelas();$("telaMessengers").classList.remove("hidden");
  atualizarVoltar();
- $("statusMsgOnline").textContent="Contas que já logaram neste aparelho/endereço ficam na aba Conheça melhor.";
+ $("statusMsgOnline").textContent="Buscando contas online de verdade... quem logar aparece no Conheça melhor.";
  mostrarAbaMsg(false)}
 function renderMessengers(){
  if(!usuario)return;
@@ -779,8 +777,7 @@ function buscarPessoas(){
  const termo=normalizar($("inputBuscaPessoa").value.trim());
  const todos=contasLogadas();
  if(!todos.length){
-  $("resultadoPessoas").innerHTML="<p class='small'>Só tem a tua conta neste aparelho/endereço. Emails salvos aqui: "
-   +(Object.keys(ler("nav_contas",{})).join(", ")||"nenhum")+"</p>";
+  $("resultadoPessoas").innerHTML="<p class='small'>Procurando pessoas online... espera uns segundos.</p>";
   renderConheca();return}
  const achados=todos
   .filter(([email,c])=>!termo
@@ -791,8 +788,7 @@ function buscarPessoas(){
    const bComeca=normalizar(b[1].nome).startsWith(termo)?0:1;
    return aComeca-bComeca||(b[1].visto||0)-(a[1].visto||0)});
  if(!achados.length){
-  mostrarErro(503,"Pessoa não encontrada.",5);
-  $("resultadoPessoas").innerHTML="<p class='small'>ERRO 503: ninguém com essa inicial/nome. No Conheça melhor tem: "
+  $("resultadoPessoas").innerHTML="<p class='small'>Ninguém com essa inicial/nome ainda. Encontradas: "
    +todos.map(([,c])=>esc(c.nome)).join(", ")+"</p>";
   renderConheca();return}
  $("resultadoPessoas").innerHTML="<p class='small'>"+achados.length+" pessoa(s) pra conhecer:</p>"
@@ -877,7 +873,7 @@ $("btnAudioMsg").onclick=async()=>{
   gravadorAudio.start();
   $("btnAudioMsg").classList.add("ouvindo");
  }catch(e){alert("Microfone negado pra gravar áudio.")}};
-/* ===== LIGAÇÃO (SÓ CÓDIGO, SEM SERVIDOR) ===== */
+/* ===== LIGAÇÃO (substituída pela online no fim) ===== */
 let ligacaoAtual=null,fluxoLocal=null;
 function encerrarLigacao(){
  if(fluxoLocal){fluxoLocal.getTracks().forEach(t=>t.stop());fluxoLocal=null}
@@ -893,12 +889,10 @@ $("btnLigarMsg").onclick=async()=>{
   fluxoLocal=await navigator.mediaDevices.getUserMedia({audio:true,video:true});
   $("videoLocal").srcObject=fluxoLocal;
   $("videoRemoto").srcObject=fluxoLocal;
-  setTimeout(()=>{
-   if(ligacaoAtual)$("statusLigacao").textContent="Sem servidor a ligação não chega no outro celular. Tua câmera tá aberta."},2500);
  }catch(e){
   mostrarErro(502,"Erro na ligação: "+e.message,6);
   encerrarLigacao()}};
-$("btnDesligar").onclick=encerrarLigacao;
+$("btnDesligar").onclick=()=>encerrarLigacao();
 $("btnMenuContato").onclick=()=>$("menuContato").classList.toggle("show");
 $("btnDenunciar").onclick=()=>{
  const d=dadosMsg();
@@ -1457,6 +1451,7 @@ async function atualizarAoVivo(div){
 async function carregarItem(div){
  const entrada=div.querySelector("input").value.trim();
  const plataforma=div.querySelector("select").value;
+ const slot=div.querySelector(".card-slot```javascript
  const slot=div.querySelector(".card-slot");
  if(!entrada)return alert("Coloca link, @ ou nome exato");
  div._item=null;if(div._timer)clearInterval(div._timer);
@@ -2256,4 +2251,154 @@ if(usuario&&usuario.email){
 }else{
  usuario=null;localStorage.removeItem("nav_usuario");
  atualizarTopo();abrirLogin()}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
+<script>
+/* ===== MESSENGERS ONLINE DE VERDADE (GUN) ===== */
+const gun=Gun({peers:[
+ "https://gun-manhattan.herokuapp.com/gun",
+ "https://peer.wallie.io/gun",
+ "https://relay.peer.ooo/gun"]});
+const chaveEmail=e=>encodeURIComponent(e).replace(/\./g,"%2E");
+let ultimoPublish=0,ouvindoChats={},chamadaTratada="",pc=null,fluxoChamada=null;
+function publicarGlobal(){
+ if(!usuario||Date.now()-ultimoPublish<8000)return;
+ ultimoPublish=Date.now();
+ const foto=(usuario.foto&&usuario.foto.length<30000)?usuario.foto:fotoGerada(usuario.nome);
+ gun.get("navigation_messengers_v2_profiles").get(chaveEmail(usuario.email))
+  .put({nome:usuario.nome,email:usuario.email,foto,visto:Date.now()})}
+const publicarOriginal=publicarPerfil;
+publicarPerfil=function(){publicarOriginal();publicarGlobal()};
+gun.get("navigation_messengers_v2_profiles").map().on(p=>{
+ if(!p||!p.email||!p.nome)return;
+ const contas=ler("nav_contas",{});
+ const antes=JSON.stringify(contas[p.email]||{});
+ contas[p.email]=Object.assign({},contas[p.email],
+  {nome:p.nome,foto:p.foto||fotoGerada(p.nome),visto:p.visto||Date.now(),logado:true});
+ if(JSON.stringify(contas[p.email])!==antes){
+  sal("nav_contas",contas);
+  if(usuario&&p.email!==usuario.email&&modoAtual==="messengers")buscarPessoas()}});
+document.addEventListener("click",e=>{
+ const pedir=e.target.closest("[data-pedir]");
+ const aceitar=e.target.closest("[data-aceitar]");
+ if(pedir&&usuario)
+  gun.get("navigation_messengers_v2_requests")
+   .get(chaveEmail(pedir.dataset.pedir)+"_"+chaveEmail(usuario.email))
+   .put({de:usuario.email,para:pedir.dataset.pedir,tipo:"pedido",quando:Date.now()});
+ if(aceitar&&usuario)
+  gun.get("navigation_messengers_v2_requests")
+   .get(chaveEmail(aceitar.dataset.aceitar)+"_"+chaveEmail(usuario.email))
+   .put({de:usuario.email,para:aceitar.dataset.aceitar,tipo:"aceito",quando:Date.now()});
+},true);
+let ouvindoPedidos=false;
+function ouvirPedidos(){
+ if(!usuario||ouvindoPedidos)return;ouvindoPedidos=true;
+ gun.get("navigation_messengers_v2_requests").map().on(r=>{
+  if(!r||!usuario||r.para!==usuario.email||!r.de)return;
+  const d=dadosMsg();let mudou=false;
+  if(r.tipo==="pedido"&&!d.pedidos.some(p=>p.de===r.de&&p.para===usuario.email)){
+   d.pedidos.push({de:r.de,para:usuario.email});mudou=true}
+  if(r.tipo==="aceito"){
+   [usuario.email,r.de].forEach((a,i)=>{
+    const b=i===0?r.de:usuario.email;
+    if(!d.amigos[a])d.amigos[a]=[];
+    if(!d.amigos[a].includes(b)){d.amigos[a].push(b);mudou=true}})}
+  if(mudou){salvarMsg(d);
+   if(modoAtual==="messengers"){renderMessengers();buscarPessoas()}}})}
+const enviarOriginal=enviarMensagemMsg;
+enviarMensagemMsg=function(texto,audio){
+ const destino=contatoAtual;
+ enviarOriginal(texto,audio);
+ if(!destino||!usuario)return;
+ const id="m"+Date.now()+Math.random().toString(36).slice(2,7);
+ gun.get("navigation_messengers_v2_chats")
+  .get(chaveChat(usuario.email,destino)).get(id)
+  .put({id,de:usuario.email,texto:texto||"",
+   audio:(audio&&audio.length<400000)?audio:"",quando:Date.now()})};
+function ouvirChat(outro){
+ const chave=chaveChat(usuario.email,outro);
+ if(ouvindoChats[chave])return;ouvindoChats[chave]=true;
+ gun.get("navigation_messengers_v2_chats").get(chave).map().on(m=>{
+  if(!m||!m.de)return;
+  const d=dadosMsg();
+  if(!d.chats[chave])d.chats[chave]=[];
+  if(d.chats[chave].some(x=>x.id===m.id
+   ||(x.de===m.de&&x.quando===m.quando&&x.texto===m.texto)))return;
+  d.chats[chave].push({id:m.id,de:m.de,texto:m.texto||"",audio:m.audio||"",quando:m.quando});
+  d.chats[chave].sort((a,b)=>a.quando-b.quando);
+  if(!d.amigos[usuario.email])d.amigos[usuario.email]=[];
+  if(!d.amigos[usuario.email].includes(outro))d.amigos[usuario.email].push(outro);
+  salvarMsg(d);
+  if(contatoAtual===outro)renderMensagens();
+  if(modoAtual==="messengers")renderMessengers()})}
+const abrirConversaOriginal=abrirConversaMsg;
+abrirConversaMsg=function(email){abrirConversaOriginal(email);ouvirChat(email)};
+async function prepararPC(outro){
+ pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+ fluxoChamada=await navigator.mediaDevices.getUserMedia({audio:true,video:true});
+ $("videoLocal").srcObject=fluxoChamada;
+ fluxoChamada.getTracks().forEach(t=>pc.addTrack(t,fluxoChamada));
+ pc.ontrack=e=>{$("videoRemoto").srcObject=e.streams[0];
+  $("statusLigacao").textContent="Conectado"};
+ pc.onicecandidate=e=>{
+  if(e.candidate)
+   gun.get("navigation_messengers_v2_calls")
+    .get(chaveEmail(outro)+"_cand_"+chaveEmail(usuario.email))
+    .get("c"+Date.now()+Math.random().toString(36).slice(2,6))
+    .put({candidato:JSON.stringify(e.candidate)})};
+ gun.get("navigation_messengers_v2_calls")
+  .get(chaveEmail(usuario.email)+"_cand_"+chaveEmail(outro))
+  .map().on(async d=>{
+   if(d&&d.candidato&&pc&&pc.remoteDescription){
+    try{await pc.addIceCandidate(JSON.parse(d.candidato))}catch(e){}}});
+ return pc}
+$("btnLigarMsg").onclick=async()=>{
+ if(!contatoAtual||!usuario)return;
+ try{
+  $("modalLigacao").classList.add("show");
+  $("tituloLigacao").textContent="Ligando pra "+$("nomeContato").textContent;
+  $("statusLigacao").textContent="Chamando de verdade...";
+  ligacaoAtual={outro:contatoAtual};
+  await prepararPC(contatoAtual);
+  const oferta=await pc.createOffer();
+  await pc.setLocalDescription(oferta);
+  const id="call"+Date.now();chamadaTratada=id;
+  gun.get("navigation_messengers_v2_calls").get(chaveEmail(contatoAtual))
+   .put({id,de:usuario.email,nome:usuario.nome,oferta:JSON.stringify(oferta),quando:Date.now()});
+  gun.get("navigation_messengers_v2_calls")
+   .get(chaveEmail(usuario.email)+"_resposta").on(async d=>{
+    if(d&&d.id===id&&d.resposta&&pc&&!pc.remoteDescription){
+     await pc.setRemoteDescription(JSON.parse(d.resposta));
+     $("statusLigacao").textContent="Atendeu, conectando..."}});
+ }catch(e){mostrarErro(502,"Erro na ligação: "+e.message,6);encerrarLigacao()}};
+const encerrarOriginal=encerrarLigacao;
+encerrarLigacao=function(){
+ if(pc){pc.close();pc=null}
+ if(fluxoChamada){fluxoChamada.getTracks().forEach(t=>t.stop());fluxoChamada=null}
+ encerrarOriginal()};
+let ouvindoChamadas=false;
+function ouvirChamadas(){
+ if(!usuario||ouvindoChamadas)return;ouvindoChamadas=true;
+ gun.get("navigation_messengers_v2_calls").get(chaveEmail(usuario.email))
+  .on(async d=>{
+   if(!d||!d.oferta||!d.de||d.id===chamadaTratada)return;
+   if(Date.now()-d.quando>60000)return;
+   chamadaTratada=d.id;
+   if(!confirm((d.nome||d.de)+" está te ligando. Atender?"))return;
+   try{
+    contatoAtual=d.de;
+    $("modalLigacao").classList.add("show");
+    $("tituloLigacao").textContent="Ligação de "+(d.nome||d.de);
+    $("statusLigacao").textContent="Atendendo...";
+    ligacaoAtual={outro:d.de};
+    await prepararPC(d.de);
+    await pc.setRemoteDescription(JSON.parse(d.oferta));
+    const resposta=await pc.createAnswer();
+    await pc.setLocalDescription(resposta);
+    gun.get("navigation_messengers_v2_calls")
+     .get(chaveEmail(d.de)+"_resposta")
+     .put({id:d.id,resposta:JSON.stringify(resposta),quando:Date.now()});
+   }catch(e){mostrarErro(502,"Erro ao atender: "+e.message,6)}})}
+setInterval(()=>{publicarGlobal();ouvirPedidos();ouvirChamadas()},5000);
+publicarGlobal();ouvirPedidos();ouvirChamadas();
 </script></body></html>
