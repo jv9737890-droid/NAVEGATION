@@ -137,19 +137,6 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div style="display:flex;justify-content:space-between;align-items:center"><b>NAVEGATION PLAYER</b>
 <button type="button" class="icon-btn" id="btnFecharPlayer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
 <div id="playerConteudo"></div></div></div>
-<div class="modal" id="modalApis"><div class="modal-box">
-<div style="display:flex;justify-content:space-between;align-items:center"><b>CHAVES DAS APIs</b>
-<button type="button" class="icon-btn" id="btnFecharApis"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
-<p class="small">Já vêm preenchidas com as suas.</p>
-<input class="campo" id="keyGroq" placeholder="Groq">
-<input class="campo" id="keyGemini" placeholder="Gemini">
-<input class="campo" id="keyYoutube" placeholder="YouTube">
-<input class="campo" id="keyTavily" placeholder="Tavily">
-<input class="campo" id="keyWeather" placeholder="WeatherAPI">
-<button type="button" class="principal" id="btnSalvarApis">Salvar</button>
-<button type="button" class="ghost" id="btnTestarApis">Testar todas</button>
-<div id="statusApis" class="small" style="line-height:2"></div>
-</div></div>
 <div class="overlay" id="overlay"></div>
 <div class="sidebar" id="sidebar">
 <div style="display:flex;justify-content:space-between;align-items:center">
@@ -158,7 +145,6 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <button type="button" class="btn-grafics" id="btnGrafics"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" fill="currentColor" stroke="none"/><rect x="12" y="8" width="3" height="10" fill="currentColor" stroke="none"/><rect x="17" y="5" width="3" height="13" fill="#22d3ee" stroke="none"/></svg><span id="textoBtnGrafics">NAVEGATION GRAFICS</span></button>
 <button type="button" class="btn-navevideo" id="btnNaveVideo"><svg width="21" height="21" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ef4444"/><polygon points="10,9 16,12 10,15" fill="#fff"/></svg>NAVEVIDEO</button>
 <button type="button" class="ghost" id="btnNova">Nova conversa</button>
-<button type="button" class="ghost" id="btnApis">Chaves das APIs</button>
 <h3 class="small">Conversas</h3><div id="listaConversas"></div>
 <button type="button" class="ghost" id="btnSair">Sair da conta</button></div>
 <div class="topo">
@@ -167,10 +153,15 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div class="logo" id="logoTopo"><span id="logoIcone"></span><span id="logoTexto">NAVEGATION<b>.</b></span></div></div>
 <div style="display:flex;gap:8px;align-items:center">
 <button type="button" class="icon-btn" id="btnSom"><span id="iconeSom"></span></button>
-<button type="button" class="pill" id="btnEntrarTopo">Entrar</button></div></div>
+<button type="button" class="pill" id="btnEntrarTopo" style="display:flex;align-items:center;gap:8px">
+<img id="fotoTopo" style="width:28px;height:28px;border-radius:50%;object-fit:cover;display:none">
+<span id="nomeTopo">Entrar</span></button>
+<input type="file" id="fileFoto" accept="image/*" style="display:none"></div></div>
 <div class="center" id="telaLogin"><div class="login-box">
 <div class="logo" style="font-size:27px;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="#22d3ee"/></svg><span>NAVEGATION<b>.</b></span></div>
 <h2>Entrar na conta</h2>
+<img id="fotoLogin" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #22d3ee;cursor:pointer">
+<p class="small">Toca na foto pra escolher a tua. Se não escolher, eu gero uma pelo teu nome.</p>
 <p class="small">Nome, email e senha obrigatórios. Na primeira vez a conta é criada com essa senha.</p>
 <div class="input-wrap"><input id="inputNome" placeholder="Teu nome"></div>
 <div class="input-wrap"><input id="inputEmail" type="email" placeholder="Teu email"></div>
@@ -269,13 +260,12 @@ window.addEventListener("load",function(){
 });
 </script>
 <script>
-/* ===== SUAS APIs, JÁ COLOCADAS ===== */
-const chavesSalvas=(()=>{try{return JSON.parse(localStorage.getItem("nav_keys"))||{}}catch(e){return{}}})();
-let GROQ_KEY=chavesSalvas.groq||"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";
-let GEMINI_KEY=chavesSalvas.gemini||"AQ.Ab8RN6JtxEVBHLkZPS4o0sTzQ5quQcS7zmU9sMTQ7XD1Z45crQ";
-let YOUTUBE_KEY=chavesSalvas.youtube||"AIzaSyA4L_aw9pQuy4LCWAgxTwBY6XkC1hjIdfQ";
-let TAVILY_KEY=chavesSalvas.tavily||"tvly-3Jo6pm-a9H4WW49txbbQrx5mAvl6tmj4XN1I3jiKfiamGp2Za";
-let WEATHER_KEY=chavesSalvas.weather||"130af992d29a43dda05203824262312";
+/* ===== CHAVES ===== */
+let GROQ_KEY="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";
+let GEMINI_KEY="AQ.Ab8RN6JtxEVBHLkZPS4o0sTzQ5quQcS7zmU9sMTQ7XD1Z45crQ";
+let YOUTUBE_KEY="AIzaSyA4L_aw9pQuy4LCWAgxTwBY6XkC1hjIdfQ";
+let TAVILY_KEY="tvly-3Jo6pm-a9H4WW49txbbQrx5mAvl6tmj4XN1I3jiKfiamGp2Za";
+let WEATHER_KEY="130af992d29a43dda05203824262312";
 const $=id=>document.getElementById(id);
 const ler=(c,p)=>{try{const v=localStorage.getItem(c);return v?JSON.parse(v):p}catch(e){return p}};
 const sal=(c,v)=>{try{localStorage.setItem(c,JSON.stringify(v))}catch(e){}};
@@ -475,8 +465,42 @@ function irInicio(){modoAtual=appGrafics?"grafics":"ai";atualizarLogo();
 function abrirLogin(){modoAtual="ai";atualizarLogo();
  $("telaPrincipal").classList.add("hidden");$("wrap").classList.add("hidden");
  $("telaNaveVideo").classList.add("hidden");$("barra").classList.remove("show");
- $("telaLogin").classList.remove("hidden");atualizarVoltar()}
-function atualizarTopo(){$("btnEntrarTopo").textContent=usuario?usuario.nome:"Entrar"}
+ $("telaLogin").classList.remove("hidden");atualizarVoltar();atualizarTopo()}
+/* ===== FOTO DE PERFIL ===== */
+let fotoEscolhida=null;
+function fotoGerada(nome){
+ return "https://api.dicebear.com/9.x/initials/svg?seed="
+  +encodeURIComponent(nome||"N")+"&backgroundColor=1d4ed8,164e63,7f1d1d"}
+function fotoUsuario(){
+ if(usuario&&usuario.foto)return usuario.foto;
+ if(fotoEscolhida)return fotoEscolhida;
+ return fotoGerada(usuario?usuario.nome:$("inputNome").value.trim())}
+function atualizarTopo(){
+ $("nomeTopo").textContent=usuario?usuario.nome:"Entrar";
+ const img=$("fotoTopo");
+ if(usuario){img.src=fotoUsuario();img.style.display="block"}
+ else img.style.display="none";
+ $("fotoLogin").src=fotoUsuario()}
+$("fotoLogin").onclick=()=>$("fileFoto").click();
+$("inputNome").addEventListener("input",()=>{
+ if(!fotoEscolhida)$("fotoLogin").src=fotoGerada($("inputNome").value.trim())});
+$("fileFoto").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=ev=>{
+  const im=new Image();
+  im.onload=()=>{
+   const c=document.createElement("canvas");
+   c.width=c.height=256;
+   const lado=Math.min(im.width,im.height);
+   c.getContext("2d").drawImage(im,(im.width-lado)/2,(im.height-lado)/2,lado,lado,0,0,256,256);
+   fotoEscolhida=c.toDataURL("image/jpeg",.85);
+   if(usuario){usuario.foto=fotoEscolhida;sal("nav_usuario",usuario);
+    const contas=ler("nav_contas",{});
+    if(contas[usuario.email]){contas[usuario.email].foto=fotoEscolhida;sal("nav_contas",contas)}}
+   atualizarTopo()};
+  im.src=ev.target.result};
+ r.readAsDataURL(f)});
 function depoisLogin(){if(graficsPendente)ativarGrafics();else irInicio()}
 function renderConversas(){
  $("listaConversas").innerHTML=conversas.length
@@ -810,12 +834,12 @@ function mostrarMeusComentarios(){
  const lista=(ler("nav_comentarios",{})[playerAtual.videoId]||[]);
  const caixa=$("meusComentarios");if(!caixa)return;
  caixa.innerHTML=lista.map((c,i)=>
-  `<div class="comentario"><img src="https://ui-avatars.com/api/?name=${encodeURIComponent(c.nome)}&background=1d4ed8&color=fff">
+  `<div class="comentario"><img src="${c.foto||("https://ui-avatars.com/api/?name="+encodeURIComponent(c.nome)+"&background=1d4ed8&color=fff")}">
   <div style="flex:1"><b>${esc(c.nome)}</b> <span class="small">no NAVEGATION</span><div>${esc(c.texto)}</div>
   <button type="button" class="btn-respostas" data-responder="${i}">Responder</button>
   <div class="responder-caixa" id="responder-${i}"></div>
   ${(c.respostas||[]).length?`<div class="respostas">${c.respostas.map(r=>
-   `<div class="comentario"><img src="https://ui-avatars.com/api/?name=${encodeURIComponent(r.nome)}&background=7f1d1d&color=fff">
+   `<div class="comentario"><img src="${r.foto||("https://ui-avatars.com/api/?name="+encodeURIComponent(r.nome)+"&background=7f1d1d&color=fff")}">
    <div><b>${esc(r.nome)}</b><div>${esc(r.texto)}</div></div></div>`).join("")}</div>`:""}
   </div></div>`).join("")}
 async function carregarComentarios(videoId){
@@ -1463,7 +1487,7 @@ async function pesquisarNaveVideo(e,mais){
     :"Nada achado no "+redeAtual.nome+" pra isso. Tenta outro termo.";
    $("btnMaisNV").classList.add("hidden")}
  }catch(erro){$("statusNV").textContent="Erro ao procurar: "+erro.message}}
-/* ===== LOGIN COM SENHA ===== */
+/* ===== LOGIN COM SENHA E FOTO ===== */
 function hashSenha(s){let h=0;const t="nav_"+s;
  for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return String(h)}
 $("btnVerSenha").onclick=()=>{const c=$("inputSenha");
@@ -1483,50 +1507,15 @@ $("btnLogin").onclick=()=>{
   if(contas[email].senha!==hashSenha(senha))
    return $("statusLogin").textContent="Senha errada pra esse email.";
   contas[email].nome=nome;
- }else contas[email]={nome,senha:hashSenha(senha)};
+  if(fotoEscolhida)contas[email].foto=fotoEscolhida;
+ }else contas[email]={nome,senha:hashSenha(senha),foto:fotoEscolhida||fotoGerada(nome)};
  sal("nav_contas",contas);
- usuario={nome,email};sal("nav_usuario",usuario);
+ usuario={nome,email,foto:contas[email].foto||fotoGerada(nome)};
+ sal("nav_usuario",usuario);
  $("inputSenha").value="";atualizarTopo();depoisLogin()};
 ["inputNome","inputEmail","inputSenha"].forEach(id=>{
  $(id).addEventListener("keydown",e=>{
   if(e.key==="Enter")$("btnLogin").click()})});
-/* ===== PAINEL DAS APIS ===== */
-$("btnApis").onclick=()=>{fecharMenu();
- $("keyGroq").value=GROQ_KEY;$("keyGemini").value=GEMINI_KEY;
- $("keyYoutube").value=YOUTUBE_KEY;$("keyTavily").value=TAVILY_KEY;
- $("keyWeather").value=WEATHER_KEY;
- $("modalApis").classList.add("show")};
-$("btnFecharApis").onclick=()=>$("modalApis").classList.remove("show");
-$("btnSalvarApis").onclick=()=>{
- GROQ_KEY=$("keyGroq").value.trim();
- GEMINI_KEY=$("keyGemini").value.trim();
- YOUTUBE_KEY=$("keyYoutube").value.trim();
- TAVILY_KEY=$("keyTavily").value.trim();
- WEATHER_KEY=$("keyWeather").value.trim();
- ttsQuebrado=false;
- sal("nav_keys",{groq:GROQ_KEY,gemini:GEMINI_KEY,youtube:YOUTUBE_KEY,
-  tavily:TAVILY_KEY,weather:WEATHER_KEY});
- $("statusApis").innerHTML="Salvo. Agora toca em Testar todas."};
-$("btnTestarApis").onclick=async()=>{
- const testes=[
-  ["Groq",()=>fetchTempo("https://api.groq.com/openai/v1/models",
-   {headers:{"Authorization":"Bearer "+GROQ_KEY}},15000)],
-  ["Gemini",()=>fetchTempo("https://generativelanguage.googleapis.com/v1beta/models",
-   {headers:{"x-goog-api-key":GEMINI_KEY}},15000)],
-  ["YouTube",()=>fetchTempo("https://www.googleapis.com/youtube/v3/videos?part=id&chart=mostPopular&maxResults=1&key="+YOUTUBE_KEY,{},15000)],
-  ["Tavily",()=>fetchTempo("https://api.tavily.com/search",{method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({api_key:TAVILY_KEY,query:"teste",max_results:1})},15000)],
-  ["WeatherAPI",()=>fetchTempo("https://api.weatherapi.com/v1/current.json?key="+WEATHER_KEY+"&q=Ibia",{},15000)]];
- $("statusApis").innerHTML="Testando...";
- let html="";
- for(const[nome,teste]of testes){
-  try{
-   const r=await teste();
-   html+=nome+": "+(r.ok?"<b style='color:#22c55e'>FUNCIONANDO</b>"
-    :"<b style='color:#ef4444'>ERRO "+r.status+"</b>")+"<br>";
-  }catch(e){html+=nome+": <b style='color:#ef4444'>SEM CONEXÃO</b><br>"}
-  $("statusApis").innerHTML=html}};
 /* ===== BOTÕES ===== */
 $("btnMenu").onclick=abrirMenu;
 $("btnFecharMenu").onclick=fecharMenu;
@@ -1547,7 +1536,7 @@ $("btnEntrarTopo").onclick=()=>{
   $("inputEmail").value=usuario.email||""}
  abrirLogin()};
 $("btnSair").onclick=()=>{
- usuario=null;localStorage.removeItem("nav_usuario");
+ usuario=null;fotoEscolhida=null;localStorage.removeItem("nav_usuario");
  atualizarTopo();fecharMenu();abrirLogin()};
 $("btnNova").onclick=novaConversa;
 $("btnGrafics").onclick=async()=>{
@@ -1640,10 +1629,13 @@ $("resultadosNV").addEventListener("keydown",e=>{
  if(!item||!texto)return;
  const todos=ler("nav_nv_comentarios",{});
  if(!todos[item.url])todos[item.url]=[];
- todos[item.url].unshift({nome:usuario?usuario.nome:"Visitante",texto});
+ todos[item.url].unshift({nome:usuario?usuario.nome:"Visitante",
+  foto:usuario?fotoUsuario():"",texto});
  sal("nav_nv_comentarios",todos);
  card.querySelector(".comentarios-nv").innerHTML=
-  todos[item.url].map(c=>`<div><b>${esc(c.nome)}:</b> ${esc(c.texto)}</div>`).join("");
+  todos[item.url].map(c=>`<div style="display:flex;gap:7px;align-items:center;margin-top:6px">
+  ${c.foto?`<img src="${c.foto}" style="width:24px;height:24px;border-radius:50%;object-fit:cover">`:""}
+  <span><b>${esc(c.nome)}:</b> ${esc(c.texto)}</span></div>`).join("");
  e.target.value=""});
 /* ===== ANEXOS NOS 3 ===== */
 let destinoAnexo="chat";
@@ -1697,7 +1689,8 @@ document.addEventListener("click",async e=>{
   const lista=todos[playerAtual.videoId]||[];
   if(!lista[i])return;
   if(!lista[i].respostas)lista[i].respostas=[];
-  lista[i].respostas.push({nome:usuario?usuario.nome:"Visitante",texto});
+  lista[i].respostas.push({nome:usuario?usuario.nome:"Visitante",
+   foto:usuario?fotoUsuario():"",texto});
   todos[playerAtual.videoId]=lista;
   sal("nav_comentarios",todos);
   mostrarMeusComentarios();return}
@@ -1738,7 +1731,8 @@ document.addEventListener("click",async e=>{
   if(!texto)return;
   const todos=ler("nav_comentarios",{});
   if(!todos[playerAtual.videoId])todos[playerAtual.videoId]=[];
-  todos[playerAtual.videoId].unshift({nome:usuario?usuario.nome:"Visitante",texto});
+  todos[playerAtual.videoId].unshift({nome:usuario?usuario.nome:"Visitante",
+   foto:usuario?fotoUsuario():"",texto});
   sal("nav_comentarios",todos);
   input.value="";mostrarMeusComentarios();return}
  if(e.target.id==="btnEnviarAnexo"&&anexoAtual){
@@ -1779,8 +1773,10 @@ $("fileInput").addEventListener("change",e=>{
   r.readAsText(f)}});
 document.addEventListener("pointerdown",destravarVoz,{once:true});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
-atualizarTopo();renderConversas();atualizarSom();montarRedes();atualizarLogo();
+renderConversas();atualizarSom();montarRedes();atualizarLogo();
 if(usuario&&usuario.email&&ler("nav_contas",{})[usuario.email]){
+ if(!usuario.foto)usuario.foto=ler("nav_contas",{})[usuario.email].foto||fotoGerada(usuario.nome);
+ atualizarTopo();
  $("telaLogin").classList.add("hidden");irInicio();
 }else{
  usuario=null;localStorage.removeItem("nav_usuario");
