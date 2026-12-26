@@ -21,9 +21,10 @@ button{cursor:pointer}button:active{transform:scale(.96)}svg{display:block;flex-
 .overlay{position:fixed;inset:0;background:#000a;z-index:25;display:none}.overlay.show{display:block}
 .principal{width:100%;background:#fff;color:#000;border:0;padding:13px;border-radius:30px;font-weight:900;margin:8px 0}
 .ghost{width:100%;background:#222;color:#fff;border:1px solid #333;padding:11px;border-radius:30px;margin:6px 0}
-.btn-grafics,.btn-navevideo{width:100%;color:#fff;padding:13px;border-radius:30px;font-weight:900;margin:8px 0;display:flex;align-items:center;justify-content:center;gap:9px}
+.btn-grafics,.btn-navevideo,.btn-messengers{width:100%;color:#fff;padding:13px;border-radius:30px;font-weight:900;margin:8px 0;display:flex;align-items:center;justify-content:center;gap:9px}
 .btn-grafics{background:linear-gradient(90deg,#164e63,#1d4ed8);border:1px solid #22d3ee}
 .btn-navevideo{background:linear-gradient(90deg,#7f1d1d,#dc2626);border:1px solid #f87171}
+.btn-messengers{background:linear-gradient(90deg,#581c87,#9333ea);border:1px solid #c084fc}
 .item{background:#222;border-radius:12px;padding:10px;margin:8px 0;cursor:pointer}
 .center{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 16px 16px}
 .hidden{display:none!important}
@@ -126,6 +127,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .erro-toast{position:fixed;left:16px;right:16px;bottom:116px;z-index:120;background:#7f1d1d;border:1px solid #ef4444;border-radius:16px;padding:14px 16px;display:none;box-shadow:0 8px 30px #000a}
 .erro-toast.show{display:block}
 .erro-toast b{color:#fca5a5}
+.msg-tela{padding:76px 14px 40px;max-width:760px;margin:auto}
 </style></head><body>
 <div class="carregando" id="carregandoGrafics">
 <div class="mini" style="height:120px"><span style="height:50px;background:#2563eb"></span><span style="height:80px;background:#0ea5e9"></span><span style="height:105px;background:#22d3ee"></span><span style="height:120px;background:#a5f3fc"></span></div>
@@ -152,6 +154,13 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div style="display:flex;justify-content:space-between;align-items:center"><b>NAVEGATION PLAYER</b>
 <button type="button" class="icon-btn" id="btnFecharPlayer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
 <div id="playerConteudo"></div></div></div>
+<div class="modal" id="modalLigacao"><div class="modal-box" style="max-width:480px;text-align:center">
+<b id="tituloLigacao">Ligação</b>
+<video id="videoRemoto" autoplay playsinline style="width:100%;border-radius:18px;background:#000;margin-top:12px"></video>
+<video id="videoLocal" autoplay muted playsinline style="width:110px;border-radius:14px;background:#000;margin-top:-70px;position:relative"></video>
+<div class="acoes" style="justify-content:center">
+<button type="button" class="acao" id="btnDesligar" style="background:#ef4444;color:#fff">Desligar</button>
+</div><p class="small" id="statusLigacao"></p></div></div>
 <div class="overlay" id="overlay"></div>
 <div class="sidebar" id="sidebar">
 <div style="display:flex;justify-content:space-between;align-items:center">
@@ -159,6 +168,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <button type="button" class="icon-btn" id="btnFecharMenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
 <button type="button" class="btn-grafics" id="btnGrafics"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" fill="currentColor" stroke="none"/><rect x="12" y="8" width="3" height="10" fill="currentColor" stroke="none"/><rect x="17" y="5" width="3" height="13" fill="#22d3ee" stroke="none"/></svg><span id="textoBtnGrafics">NAVEGATION GRAFICS</span></button>
 <button type="button" class="btn-navevideo" id="btnNaveVideo"><svg width="21" height="21" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ef4444"/><polygon points="10,9 16,12 10,15" fill="#fff"/></svg>NAVEVIDEO</button>
+<button type="button" class="btn-messengers" id="btnMessengers"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>NAVEGATION MESSENGERS</button>
 <button type="button" class="ghost" id="btnNova">Nova conversa</button>
 <h3 class="small">Conversas</h3><div id="listaConversas"></div>
 <button type="button" class="ghost" id="btnSair">Sair da conta</button></div>
@@ -244,6 +254,35 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div class="procurando" id="statusNV"></div>
 <div class="nv-grid" id="resultadosNV"></div>
 <button type="button" class="ghost hidden" id="btnMaisNV">Carregar mais</button></div>
+<div class="msg-tela hidden" id="telaMessengers">
+<div style="display:flex;gap:10px;align-items:center">
+<h2 style="flex:1;margin:0">NAVEGATION <span style="color:#c084fc">MESSENGERS</span></h2>
+<button type="button" class="pill" id="btnSairMsg">Voltar</button></div>
+<p class="small" id="statusMsgOnline"></p>
+<div style="display:flex;gap:8px;margin:14px 0">
+<input id="inputBuscaPessoa" class="campo" style="flex:1;margin:0" placeholder="Pesquisar pessoa pelo nome ou email">
+<button type="button" class="principal" id="btnBuscarPessoa" style="width:auto;margin:0;padding:13px 18px">Buscar</button></div>
+<div id="resultadoPessoas"></div>
+<h3>Pedidos de amizade</h3><div id="listaPedidos"></div>
+<h3>Conversas</h3><div id="listaContatos"></div>
+<div id="areaConversaMsg" class="hidden">
+<div style="display:flex;gap:10px;align-items:center;background:#1a1a1a;border-radius:16px;padding:10px">
+<img id="fotoContato" style="width:46px;height:46px;border-radius:50%;object-fit:cover">
+<div style="flex:1"><b id="nomeContato"></b><div class="small" id="vistoContato"></div></div>
+<button type="button" class="icon-btn" id="btnLigarMsg" title="Ligar">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+<button type="button" class="icon-btn" id="btnMenuContato" style="font-size:24px;font-weight:900">⋮</button></div>
+<div class="menu" id="menuContato" style="position:relative;bottom:auto;left:auto;margin-top:8px;width:100%">
+<button type="button" id="btnDenunciar">Denunciar</button>
+<button type="button" id="btnBloquear">Bloquear</button>
+<button type="button" id="btnExcluirContato">Excluir contato</button></div>
+<div id="mensagensMsg" style="min-height:260px;padding:12px 0"></div>
+<div style="display:flex;gap:8px">
+<input id="inputMensagem" class="campo" style="flex:1;margin:0" placeholder="Mensagem">
+<button type="button" class="acao" id="btnAudioMsg">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
+<button type="button" class="acao ativo" id="btnEnviarMsg">Enviar</button></div>
+</div></div>
 <button type="button" class="voltar" id="btnVoltar">Voltar ao GRAFICS</button>
 <div class="barra" id="barra">
 <form class="buscador" id="formBaixo">
@@ -293,6 +332,7 @@ const ICO={
  bussola:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="#22d3ee"/></svg>',
  grafico:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" fill="currentColor" stroke="none"/><rect x="12" y="8" width="3" height="10" fill="currentColor" stroke="none"/><rect x="17" y="5" width="3" height="13" fill="#22d3ee" stroke="none"/></svg>',
  navevideo:'<svg width="26" height="26" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ef4444"/><polygon points="10,9 16,12 10,15" fill="#fff"/></svg>',
+ messengers:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
  som:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
  mudo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19" fill="currentColor" stroke="none"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg>',
  mic:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>',
@@ -498,11 +538,14 @@ async function ouvirVoz(botao,campo,aoTerminar){
 function abrirMenu(){$("sidebar").classList.add("open");$("overlay").classList.add("show");renderConversas()}
 function fecharMenu(){$("sidebar").classList.remove("open");$("overlay").classList.remove("show")}
 function atualizarVoltar(){$("btnVoltar").classList.toggle("show",
- appGrafics&&modoAtual!=="navevideo"&&!$("wrap").classList.contains("hidden"))}
+ appGrafics&&modoAtual!=="navevideo"&&modoAtual!=="messengers"
+ &&!$("wrap").classList.contains("hidden"))}
 function atualizarLogo(){
  let icone,texto;
  if(modoAtual==="navevideo"){icone=ICO.navevideo;
   texto="NAVE<span style='color:#ef4444'>VIDEO</span>"}
+ else if(modoAtual==="messengers"){icone=ICO.messengers;
+  texto="NAVEGATION <span style='color:#c084fc'>MESSENGERS</span>"}
  else if(appGrafics){icone=ICO.grafico;texto="NAVEGATION <b>GRAFICS</b>"}
  else{icone=ICO.bussola;texto="NAVEGATION<b>.</b>"}
  $("logoIcone").innerHTML=icone;$("logoTexto").innerHTML=texto;
@@ -512,6 +555,7 @@ function esconderTelas(){
  $("telaPrincipal").classList.add("hidden");
  $("wrap").classList.add("hidden");
  $("telaNaveVideo").classList.add("hidden");
+ $("telaMessengers").classList.add("hidden");
  $("barra").classList.remove("show")}
 function irInicio(){modoAtual=appGrafics?"grafics":"ai";atualizarLogo();
  esconderTelas();$("telaPrincipal").classList.remove("hidden");atualizarVoltar()}
@@ -592,7 +636,8 @@ $("btnSalvarFoto").onclick=()=>{
  fotoEscolhida=c.toDataURL("image/jpeg",.85);
  if(usuario){usuario.foto=fotoEscolhida;sal("nav_usuario",usuario);
   const contas=ler("nav_contas",{});
-  if(contas[usuario.email]){contas[usuario.email].foto=fotoEscolhida;sal("nav_contas",contas)}}
+  if(contas[usuario.email]){contas[usuario.email].foto=fotoEscolhida;sal("nav_contas",contas)}
+  publicarPerfil()}
  $("modalFoto").classList.remove("show");
  atualizarTopo()};
 function depoisLogin(){if(graficsPendente)ativarGrafics();else irInicio()}
@@ -619,6 +664,183 @@ function atualizarGrafics(){
  $("inputBaixo").placeholder=$("inputGrande").placeholder;
  $("textoBtnGrafics").textContent=appGrafics?"NAVEGATION A.I":"NAVEGATION GRAFICS";
  atualizarLogo();atualizarVoltar()}
+/* ===== NAVEGATION MESSENGERS (SÓ CÓDIGO E SALVAMENTO) ===== */
+let contatoAtual=null,gravadorAudio=null,pedacosAudio=[];
+const dadosMsg=()=>ler("nav_messengers",{pedidos:[],amigos:{},chats:{},bloqueados:{},denuncias:[]});
+const salvarMsg=d=>sal("nav_messengers",d);
+function publicarPerfil(){
+ if(!usuario)return;
+ const contas=ler("nav_contas",{});
+ if(contas[usuario.email]){
+  contas[usuario.email].nome=usuario.nome;
+  contas[usuario.email].foto=usuario.foto;
+  contas[usuario.email].visto=Date.now();
+  sal("nav_contas",contas)}}
+function marcarVisto(){publicarPerfil()}
+setInterval(()=>{if(usuario)publicarPerfil()},30000);
+function textoVisto(email){
+ const c=ler("nav_contas",{})[email];
+ if(!c||!c.visto)return "visto por último: nunca";
+ const min=Math.floor((Date.now()-c.visto)/60000);
+ if(min<2)return "online agora";
+ if(min<60)return "visto por último há "+min+" min";
+ const h=Math.floor(min/60);
+ if(h<24)return "visto por último há "+h+"h";
+ return "visto por último em "+new Date(c.visto).toLocaleDateString("pt-BR")}
+const destacarLinks=t=>esc(t).replace(/(https?:\/\/[^\s]+)/g,
+ '<a target="_blank" href="$1" style="background:#1d4ed8;color:#fff;padding:1px 7px;border-radius:6px;font-weight:700">$1</a>');
+function abrirMessengers(){
+ fecharMenu();publicarPerfil();
+ modoAtual="messengers";atualizarLogo();
+ esconderTelas();$("telaMessengers").classList.remove("hidden");
+ atualizarVoltar();
+ $("statusMsgOnline").textContent="Salvo neste aparelho: contas criadas aqui se encontram e conversam.";
+ renderMessengers()}
+function renderMessengers(){
+ if(!usuario)return;
+ const d=dadosMsg(),contas=ler("nav_contas",{});
+ const pedidos=d.pedidos.filter(p=>p.para===usuario.email);
+ $("listaPedidos").innerHTML=pedidos.length?pedidos.map(p=>
+  `<div class="item"><b>${esc((contas[p.de]||{}).nome||p.de)}</b>
+  <div class="small">${esc(p.de)}</div>
+  <div class="acoes"><button type="button" class="acao ativo" data-aceitar="${p.de}">Aceitar</button>
+  <button type="button" class="acao" data-recusar="${p.de}">Recusar</button></div></div>`).join("")
+  :"<p class='small'>Nenhum pedido.</p>";
+ const amigos=(d.amigos[usuario.email]||[]).filter(e=>!d.bloqueados[usuario.email+"|"+e]);
+ $("listaContatos").innerHTML=amigos.length?amigos.map(email=>{
+  const c=contas[email]||{nome:email};
+  return `<div class="item" data-contato="${email}" style="display:flex;gap:10px;align-items:center">
+  <img src="${c.foto||fotoGerada(c.nome)}" style="width:44px;height:44px;border-radius:50%;object-fit:cover">
+  <div><b>${esc(c.nome)}</b><div class="small">${textoVisto(email)}</div></div></div>`}).join("")
+  :"<p class='small'>Nenhuma conversa ainda. Pesquisa uma pessoa aí em cima.</p>"}
+$("btnBuscarPessoa").onclick=()=>{
+ const termo=$("inputBuscaPessoa").value.trim().toLowerCase();
+ const contas=ler("nav_contas",{}),d=dadosMsg();
+ const achados=Object.entries(contas).filter(([email,c])=>
+  email!==usuario.email&&(!termo||c.nome.toLowerCase().includes(termo)||email.includes(termo)));
+ if(!achados.length){
+  mostrarErro(503,"Pessoa não encontrada.",5);
+  $("resultadoPessoas").innerHTML="<p class='small'>ERRO 503: pessoa não encontrada.</p>";return}
+ $("resultadoPessoas").innerHTML=achados.map(([email,c])=>{
+  const jaAmigo=(d.amigos[usuario.email]||[]).includes(email);
+  const jaPediu=d.pedidos.some(p=>p.de===usuario.email&&p.para===email);
+  return `<div class="item" style="display:flex;gap:10px;align-items:center">
+  <img src="${c.foto||fotoGerada(c.nome)}" style="width:46px;height:46px;border-radius:50%;object-fit:cover">
+  <div style="flex:1"><b>${esc(c.nome)}</b><div class="small">${esc(email)} - ${textoVisto(email)}</div></div>
+  ${jaAmigo?`<button type="button" class="acao ativo" data-contato="${email}">Conversar</button>`
+   :jaPediu?"<span class='small'>Pedido enviado</span>"
+   :`<button type="button" class="acao" data-pedir="${email}">Pedir amizade</button>
+     <button type="button" class="acao ativo" data-contato="${email}">Conversar</button>`}
+  </div>`}).join("")};
+$("telaMessengers").addEventListener("click",e=>{
+ const d=dadosMsg();
+ const pedir=e.target.closest("[data-pedir]");
+ if(pedir){
+  d.pedidos.push({de:usuario.email,para:pedir.dataset.pedir});
+  salvarMsg(d);$("btnBuscarPessoa").click();return}
+ const aceitar=e.target.closest("[data-aceitar]");
+ if(aceitar){
+  const outro=aceitar.dataset.aceitar;
+  d.pedidos=d.pedidos.filter(p=>!(p.de===outro&&p.para===usuario.email));
+  [usuario.email,outro].forEach((a,i)=>{
+   const b=i===0?outro:usuario.email;
+   if(!d.amigos[a])d.amigos[a]=[];
+   if(!d.amigos[a].includes(b))d.amigos[a].push(b)});
+  salvarMsg(d);renderMessengers();return}
+ const recusar=e.target.closest("[data-recusar]");
+ if(recusar){
+  d.pedidos=d.pedidos.filter(p=>!(p.de===recusar.dataset.recusar&&p.para===usuario.email));
+  salvarMsg(d);renderMessengers();return}
+ const contato=e.target.closest("[data-contato]");
+ if(contato)abrirConversaMsg(contato.dataset.contato)});
+const chaveChat=(a,b)=>[a,b].sort().join("|");
+function abrirConversaMsg(email){
+ contatoAtual=email;
+ const c=ler("nav_contas",{})[email]||{nome:email};
+ $("areaConversaMsg").classList.remove("hidden");
+ $("fotoContato").src=c.foto||fotoGerada(c.nome);
+ $("nomeContato").textContent=c.nome;
+ $("vistoContato").textContent=textoVisto(email);
+ $("menuContato").classList.remove("show");
+ renderMensagens();
+ $("areaConversaMsg").scrollIntoView({behavior:"smooth"})}
+function renderMensagens(){
+ if(!contatoAtual)return;
+ const lista=dadosMsg().chats[chaveChat(usuario.email,contatoAtual)]||[];
+ $("mensagensMsg").innerHTML=lista.map(m=>
+  `<div class="msg ${m.de===usuario.email?"user":"ia"}" style="margin:8px 0">
+  ${m.audio?`<audio controls src="${m.audio}" style="width:100%"></audio>`:destacarLinks(m.texto)}
+  <div class="small">${new Date(m.quando).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</div></div>`).join("")
+  ||"<p class='small'>Nenhuma mensagem ainda. Manda a primeira.</p>"}
+function enviarMensagemMsg(texto,audio){
+ if(!contatoAtual)return;
+ const d=dadosMsg(),chave=chaveChat(usuario.email,contatoAtual);
+ if(!d.chats[chave])d.chats[chave]=[];
+ d.chats[chave].push({de:usuario.email,texto:texto||"",audio:audio||"",quando:Date.now()});
+ if(!d.amigos[usuario.email])d.amigos[usuario.email]=[];
+ if(!d.amigos[usuario.email].includes(contatoAtual))d.amigos[usuario.email].push(contatoAtual);
+ salvarMsg(d);publicarPerfil();renderMensagens();renderMessengers()}
+$("btnEnviarMsg").onclick=()=>{
+ const texto=$("inputMensagem").value.trim();
+ if(!texto)return;$("inputMensagem").value="";enviarMensagemMsg(texto)};
+$("inputMensagem").addEventListener("keydown",e=>{
+ if(e.key==="Enter")$("btnEnviarMsg").click()});
+$("btnAudioMsg").onclick=async()=>{
+ if(gravadorAudio){gravadorAudio.stop();return}
+ try{
+  const fluxo=await navigator.mediaDevices.getUserMedia({audio:true});
+  pedacosAudio=[];gravadorAudio=new MediaRecorder(fluxo);
+  gravadorAudio.ondataavailable=e=>pedacosAudio.push(e.data);
+  gravadorAudio.onstop=()=>{
+   fluxo.getTracks().forEach(t=>t.stop());
+   $("btnAudioMsg").classList.remove("ouvindo");
+   const r=new FileReader();
+   r.onload=()=>enviarMensagemMsg("",r.result);
+   r.readAsDataURL(new Blob(pedacosAudio,{type:"audio/webm"}));
+   gravadorAudio=null};
+  gravadorAudio.start();
+  $("btnAudioMsg").classList.add("ouvindo");
+ }catch(e){alert("Microfone negado pra gravar áudio.")}};
+/* ===== LIGAÇÃO (SÓ CÓDIGO, SEM SERVIDOR) ===== */
+let ligacaoAtual=null,fluxoLocal=null;
+function encerrarLigacao(){
+ if(fluxoLocal){fluxoLocal.getTracks().forEach(t=>t.stop());fluxoLocal=null}
+ ligacaoAtual=null;
+ $("modalLigacao").classList.remove("show")}
+$("btnLigarMsg").onclick=async()=>{
+ if(!contatoAtual)return;
+ try{
+  $("modalLigacao").classList.add("show");
+  $("tituloLigacao").textContent="Ligando pra "+$("nomeContato").textContent;
+  $("statusLigacao").textContent="Chamando...";
+  ligacaoAtual={outro:contatoAtual};
+  fluxoLocal=await navigator.mediaDevices.getUserMedia({audio:true,video:true});
+  $("videoLocal").srcObject=fluxoLocal;
+  $("videoRemoto").srcObject=fluxoLocal;
+  setTimeout(()=>{
+   if(ligacaoAtual)$("statusLigacao").textContent="Sem servidor a ligação não chega no outro celular. Tua câmera tá aberta."},2500);
+ }catch(e){
+  mostrarErro(502,"Erro na ligação: "+e.message,6);
+  encerrarLigacao()}};
+$("btnDesligar").onclick=encerrarLigacao;
+$("btnMenuContato").onclick=()=>$("menuContato").classList.toggle("show");
+$("btnDenunciar").onclick=()=>{
+ const d=dadosMsg();
+ d.denuncias.push({de:usuario.email,contra:contatoAtual,quando:Date.now()});
+ salvarMsg(d);$("menuContato").classList.remove("show");
+ alert("Denúncia registrada.")};
+$("btnBloquear").onclick=()=>{
+ const d=dadosMsg();
+ d.bloqueados[usuario.email+"|"+contatoAtual]=true;
+ salvarMsg(d);$("areaConversaMsg").classList.add("hidden");
+ contatoAtual=null;renderMessengers()};
+$("btnExcluirContato").onclick=()=>{
+ const d=dadosMsg();
+ d.amigos[usuario.email]=(d.amigos[usuario.email]||[]).filter(e=>e!==contatoAtual);
+ delete d.chats[chaveChat(usuario.email,contatoAtual)];
+ salvarMsg(d);$("areaConversaMsg").classList.add("hidden");
+ contatoAtual=null;renderMessengers()};
+$("btnSairMsg").onclick=irInicio;
 /* ===== IA PELO GROQ ===== */
 async function chamarGroq(modelo,mensagens){
  const r=await fetchTempo("https://api.groq.com/openai/v1/chat/completions",{
@@ -1247,6 +1469,7 @@ async function videoGrafico(lista,vencedor,pergunta){
   palavras.forEach(palavra=>{
    if(ctx.measureText(linha+" "+palavra).width>largura&&linha){linhas.push(linha);linha=palavra}
    else linha=linha?linha+" "+palavra:palavra});
+  if(linha)linhas.push(linha```html
   if(linha)linhas.push(linha);return linhas};
  function desenhar(tempo){
   const indice=Math.min(cenas.length-1,Math.floor(tempo/duracaoCena));
@@ -1667,7 +1890,8 @@ $("btnLogin").onclick=()=>{
  sal("nav_contas",contas);
  usuario={nome,email,foto:contas[email].foto||fotoGerada(nome)};
  sal("nav_usuario",usuario);
- $("inputSenha").value="";atualizarTopo();depoisLogin()};
+ $("inputSenha").value="";atualizarTopo();
+ publicarPerfil();depoisLogin()};
 ["inputNome","inputEmail","inputSenha"].forEach(id=>{
  $(id).addEventListener("keydown",e=>{
   if(e.key==="Enter")$("btnLogin").click()})});
@@ -1677,11 +1901,14 @@ $("btnFecharMenu").onclick=fecharMenu;
 $("overlay").onclick=fecharMenu;
 $("logoTopo").onclick=()=>{
  if(modoAtual==="navevideo"){pesquisarNaveVideo();return}
+ if(modoAtual==="messengers"){abrirMessengers();return}
  if(appGrafics){pararFala();irInicio();
   setTimeout(()=>$("painelGrafics").scrollIntoView({behavior:"smooth"}),80);
  }else irInicio()};
 $("logoMenu").onclick=()=>{fecharMenu();
- if(modoAtual==="navevideo")abrirNaveVideo();else irInicio()};
+ if(modoAtual==="navevideo")abrirNaveVideo();
+ else if(modoAtual==="messengers")abrirMessengers();
+ else irInicio()};
 $("btnSom").onclick=()=>{
  somLigado=!somLigado;sal("nav_som",somLigado);atualizarSom();
  if(!somLigado)pararFala();else destravarVoz()};
@@ -1696,7 +1923,7 @@ $("btnSair").onclick=()=>{
 $("btnNova").onclick=novaConversa;
 $("btnGrafics").onclick=async()=>{
  fecharMenu();destravarVoz();
- if(appGrafics&&modoAtual!=="navevideo"){
+ if(appGrafics&&modoAtual!=="navevideo"&&modoAtual!=="messengers"){
   appGrafics=false;graficsPendente=false;atualizarGrafics();irInicio();return}
  if(appGrafics){irInicio();
   setTimeout(()=>$("painelGrafics").scrollIntoView({behavior:"smooth"}),80);return}
@@ -1713,6 +1940,9 @@ $("btnGrafics").onclick=async()=>{
 $("btnNaveVideo").onclick=()=>{fecharMenu();
  if(!usuario){abrirLogin();return}
  abrirNaveVideo()};
+$("btnMessengers").onclick=()=>{fecharMenu();
+ if(!usuario){abrirLogin();return}
+ abrirMessengers()};
 $("btnSairNV").onclick=irInicio;
 $("btnVoltar").onclick=()=>{
  pararFala();irInicio();
@@ -1941,7 +2171,7 @@ if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>speechSynthesis.ge
 renderConversas();atualizarSom();montarRedes();atualizarLogo();checarInternet();
 if(usuario&&usuario.email&&ler("nav_contas",{})[usuario.email]){
  if(!usuario.foto)usuario.foto=ler("nav_contas",{})[usuario.email].foto||fotoGerada(usuario.nome);
- atualizarTopo();
+ atualizarTopo();publicarPerfil();
  $("telaLogin").classList.add("hidden");irInicio();
 }else{
  usuario=null;localStorage.removeItem("nav_usuario");
