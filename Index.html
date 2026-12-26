@@ -164,7 +164,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div class="overlay" id="overlay"></div>
 <div class="sidebar" id="sidebar">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<div class="logo" id="logoMenu"><span id="logoMenuIcone"></span><span id="logoMenuTexto">NAVEGATION</span></div>
+<div class="logo" id="logoMenu"><span id="logoMenuIcone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="#22d3ee"/></svg></span><span id="logoMenuTexto">NAVEGATION</span></div>
 <button type="button" class="icon-btn" id="btnFecharMenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
 <button type="button" class="btn-grafics" id="btnGrafics"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" fill="currentColor" stroke="none"/><rect x="12" y="8" width="3" height="10" fill="currentColor" stroke="none"/><rect x="17" y="5" width="3" height="13" fill="#22d3ee" stroke="none"/></svg><span id="textoBtnGrafics">NAVEGATION GRAFICS</span></button>
 <button type="button" class="btn-navevideo" id="btnNaveVideo"><svg width="21" height="21" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ef4444"/><polygon points="10,9 16,12 10,15" fill="#fff"/></svg>NAVEVIDEO</button>
@@ -175,9 +175,9 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div class="topo">
 <div style="display:flex;align-items:center;gap:8px">
 <button type="button" class="icon-btn" id="btnMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<div class="logo" id="logoTopo"><span id="logoIcone"></span><span id="logoTexto">NAVEGATION<b>.</b></span></div></div>
+<div class="logo" id="logoTopo"><span id="logoIcone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="#22d3ee"/></svg></span><span id="logoTexto">NAVEGATION<b>.</b></span></div></div>
 <div style="display:flex;gap:8px;align-items:center">
-<button type="button" class="icon-btn" id="btnSom"><span id="iconeSom"></span></button>
+<button type="button" class="icon-btn" id="btnSom"><span id="iconeSom"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span></button>
 <button type="button" class="pill" id="btnEntrarTopo" style="display:flex;align-items:center;gap:8px">
 <img id="fotoTopo" style="width:28px;height:28px;border-radius:50%;object-fit:cover;display:none">
 <span id="nomeTopo">Entrar</span></button>
@@ -1469,7 +1469,6 @@ async function videoGrafico(lista,vencedor,pergunta){
   palavras.forEach(palavra=>{
    if(ctx.measureText(linha+" "+palavra).width>largura&&linha){linhas.push(linha);linha=palavra}
    else linha=linha?linha+" "+palavra:palavra});
-  if(linha)linhas.push(linha```html
   if(linha)linhas.push(linha);return linhas};
  function desenhar(tempo){
   const indice=Math.min(cenas.length-1,Math.floor(tempo/duracaoCena));
