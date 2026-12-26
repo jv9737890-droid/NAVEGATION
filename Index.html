@@ -2,8 +2,11 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NAVEGATION</title>
+<meta name="google-adsense-account" content="ca-pub-1370096072454308">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1370096072454308"
+     crossorigin="anonymous"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#121212;color:#fff;font-family:Arial}
+*{box-sizing:border-box}body{margin:0;background:#121212;color:#fff;font-family:Arial;padding-bottom:100px}
 button{cursor:pointer}button:active{transform:scale(.96)}svg{display:block;flex-shrink:0}
 @keyframes girar{to{transform:rotate(360deg)}}
 @keyframes barra{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
@@ -34,7 +37,7 @@ button{cursor:pointer}button:active{transform:scale(.96)}svg{display:block;flex-
 .select-modo{background:#2a2a2a;color:#fff;border:1px solid #3a3a3a;border-radius:20px;font-size:12px;padding:7px 6px;max-width:130px}
 .menu{position:absolute;bottom:58px;left:10px;background:#222;border:1px solid #333;border-radius:14px;padding:8px;width:210px;display:none;z-index:50}
 .menu.show{display:block}.menu button{width:100%;background:transparent;border:0;color:#fff;padding:11px;text-align:left}
-.barra{position:fixed;inset:auto 0 0;background:#121212;padding:14px 16px;display:none;justify-content:center;border-top:1px solid #222;z-index:15}
+.barra{position:fixed;left:0;right:0;bottom:100px;background:#121212;padding:14px 16px;display:none;justify-content:center;border-top:1px solid #222;z-index:15}
 .barra.show{display:flex}.send{background:#fff!important;color:#000!important}
 .wrap{max-width:720px;margin:auto;padding:80px 16px 150px}
 .msg{border-radius:14px;padding:12px 14px;margin:10px 0;white-space:pre-wrap;line-height:1.6}
@@ -70,7 +73,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .mini{height:74px;display:flex;align-items:flex-end;gap:7px;justify-content:center}
 .mini span{width:18px;border-radius:5px 5px 0 0;transform-origin:bottom;animation:barra 1s ease-in-out infinite}
 .gerando{background:#2b2b2b;border-radius:12px;margin-top:10px;padding:26px;text-align:center}
-.voltar{position:fixed;left:16px;bottom:104px;z-index:36;display:none;background:linear-gradient(90deg,#164e63,#1d4ed8);color:#fff;border:1px solid #22d3ee;border-radius:30px;padding:12px 16px;font-weight:900}
+.voltar{position:fixed;left:16px;bottom:204px;z-index:36;display:none;background:linear-gradient(90deg,#164e63,#1d4ed8);color:#fff;border:1px solid #22d3ee;border-radius:30px;padding:12px 16px;font-weight:900}
 .voltar.show{display:flex}
 .player-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
 .player-frame.vertical{aspect-ratio:9/16;max-height:72vh}
@@ -79,9 +82,15 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .acao.ativo{background:#fff;color:#000}
 .comentario{display:flex;gap:10px;background:#1b1b1b;border-radius:12px;padding:10px;margin-top:8px}
 .comentario img{width:38px;height:38px;border-radius:50%}
-.link-item{display:block;background:#111;border:1px solid #222;border-radius:12px;padding:10px;color:#fff;text-decoration:none;margin-top:8px}
+.respostas{margin-left:48px;border-left:2px solid #333;padding-left:10px}
+.btn-respostas{background:transparent;border:0;color:#22d3ee;font-weight:900;padding:6px 0;cursor:pointer}
+.link-item{display:flex;gap:11px;align-items:flex-start;background:#111;border:1px solid #222;border-radius:12px;padding:10px;color:#fff;text-decoration:none;margin-top:8px}
+.link-item img{width:34px;height:34px;border-radius:9px;background:#fff;flex-shrink:0}
 .video-card{background:#111;border:1px solid #222;border-radius:16px;padding:14px;margin-top:12px;cursor:pointer}
 .video-card img{width:100%;border-radius:12px;margin-top:10px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.rel-grid .video-card{padding:8px;margin-top:0;border-radius:12px;font-size:13px}
+.rel-grid .video-card img{height:84px;object-fit:cover;margin:6px 0;border-radius:8px}
 .carregando{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(circle at 50% 38%,#164e63,#0b1220 55%,#121212)}
 .carregando.show{display:flex}
 .progresso{width:min(300px,78vw);height:9px;background:#1e293b;border-radius:20px;overflow:hidden}
@@ -89,7 +98,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .nv-tela{padding:76px 14px 40px;max-width:1200px;margin:auto}
 .nv-topo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .nv-logo{display:flex;align-items:center;gap:9px;background:#1f1f1f;border:2px solid #ef4444;border-radius:16px;padding:7px 12px 7px 7px;box-shadow:0 0 18px #ef444455}
-.nv-logo img{width:38px;height:38px;border-radius:10px;background:#fff}
+.nv-logo-icone{width:42px;height:42px;border-radius:12px;background:#ef4444;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px #ef444488;flex-shrink:0}
 .nv-busca{flex:1;min-width:220px;display:flex}
 .nv-busca input{flex:1;background:#121212;border:1px solid #333;border-radius:24px 0 0 24px;color:#fff;padding:13px 16px;outline:0}
 .nv-busca button{background:#222;border:1px solid #333;border-left:0;color:#fff;padding:0 16px;display:flex;align-items:center;justify-content:center}
@@ -105,9 +114,15 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .nv-acoes button,.nv-acoes a{background:#262626;color:#fff;border:0;border-radius:20px;padding:8px 12px;font-weight:700;text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:6px}
 .nv-acoes button.ativo{background:#fff;color:#000}
 .nv-comentario{width:100%;background:#111;border:1px solid #333;color:#fff;border-radius:12px;padding:10px;margin-top:9px;outline:0}
+.nv-perfis{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px}
+.nv-perfil{background:transparent;border:0;color:#fff;text-align:center;cursor:pointer;padding:6px}
+.nv-perfil img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #ef4444;background:#222;display:block;margin:0 auto 8px}
+.nv-perfil b{display:block;font-size:14px;word-break:break-word}
 .carregando-nv{position:fixed;inset:0;z-index:110;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0f0f0f}
 .carregando-nv.show{display:flex}
-.carregando-nv img{width:92px;height:92px;border-radius:24px;background:#fff;border:3px solid #ef4444}
+.logo-nv-grande{width:96px;height:96px;border-radius:26px;background:#ef4444;display:flex;align-items:center;justify-content:center;box-shadow:0 0 34px #ef444488}
+.anuncio-baixo{position:fixed;left:0;right:0;bottom:0;z-index:14;background:#121212;border-top:1px solid #222;display:flex;justify-content:center;align-items:center;min-height:60px;max-height:100px;overflow:hidden}
+.anuncio-baixo ins{width:100%;max-width:728px;height:90px}
 </style></head><body>
 <div class="carregando" id="carregandoGrafics">
 <div class="mini" style="height:120px"><span style="height:50px;background:#2563eb"></span><span style="height:80px;background:#0ea5e9"></span><span style="height:105px;background:#22d3ee"></span><span style="height:120px;background:#a5f3fc"></span></div>
@@ -115,7 +130,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div class="progresso"><div id="progressoGrafics"></div></div>
 <div class="small" id="porcentagemGrafics">0%</div></div>
 <div class="carregando-nv" id="carregandoNV">
-<img id="logoCarregandoNV" alt="">
+<div class="logo-nv-grande"><svg width="48" height="48" viewBox="0 0 24 24" fill="#fff"><polygon points="7,4 20,12 7,20"/></svg></div>
 <div style="font-weight:900;font-size:22px">NAVE<span style="color:#ef4444">VIDEO</span></div>
 <div class="spinner"></div><div class="small" id="textoCarregandoNV"></div></div>
 <div class="modal" id="modalPlayer"><div class="modal-box">
@@ -199,7 +214,8 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div class="wrap hidden" id="wrap"><div id="areaChat"></div></div>
 <div class="nv-tela hidden" id="telaNaveVideo">
 <div class="nv-topo">
-<div class="nv-logo"><img id="logoRedeNV" alt="">
+<div class="nv-logo">
+<div class="nv-logo-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><polygon points="7,4 20,12 7,20"/></svg></div>
 <div><b>NAVE<span style="color:#ef4444">VIDEO</span></b>
 <div class="small" id="nomeRedeNV">YouTube</div></div></div>
 <form class="nv-busca" id="formNV">
@@ -239,6 +255,19 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <button type="button" class="icon-btn" id="btnVozBaixo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
 <button class="icon-btn send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button></form></div>
 <input type="file" id="fileInput" style="display:none">
+<div class="anuncio-baixo" id="anuncioBaixo">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-1370096072454308"
+     data-ad-slot="COLOCA_O_NUMERO_DO_BLOCO_AQUI"
+     data-ad-format="horizontal"
+     data-full-width-responsive="true"></ins>
+</div>
+<script>
+window.addEventListener("load",function(){
+ try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
+});
+</script>
 <script>
 /* ===== SUAS APIs, JÁ COLOCADAS ===== */
 const chavesSalvas=(()=>{try{return JSON.parse(localStorage.getItem("nav_keys"))||{}}catch(e){return{}}})();
@@ -536,9 +565,14 @@ async function buscarWeb(termo){
   return (t.results||[]).filter(x=>!ehWikipedia(x.url))
    .map(x=>({titulo:x.title,url:x.url,descricao:x.content||""}));
  }catch(e){return[]}}
+function faviconDe(url){
+ try{return "https://www.google.com/s2/favicons?domain="+new URL(url).hostname+"&sz=64"}
+ catch(e){return ""}}
 const htmlLinks=links=>links.slice(0,30).map(l=>
- `<a class="link-item" target="_blank" href="${l.url}"><b>${esc(l.titulo)}</b>
- <div class="small">${esc((l.descricao||"").slice(0,200))}</div></a>`).join("");
+ `<a class="link-item" target="_blank" href="${l.url}">
+ <img src="${faviconDe(l.url)}" alt="">
+ <div><b>${esc(l.titulo)}</b>
+ <div class="small">${esc((l.descricao||"").slice(0,200))}</div></div></a>`).join("");
 const normalizar=t=>String(t||"").toLowerCase().normalize("NFD")
  .replace(/[\u0300-\u036f]/g,"").replace(/^@/,"").replace(/[^a-z0-9]/g,"");
 function similaridade(a,b){a=normalizar(a);b=normalizar(b);
@@ -589,7 +623,27 @@ const htmlVideos=videos=>videos.map(v=>
  <img src="${v.thumb}"><b>${esc(v.titulo)}</b>
  <div class="small" style="display:flex;align-items:center;gap:6px">${ICO.play}Toca pra assistir aqui</div></div>`).join("");
 const htmlRelacionados=videos=>videos.length
- ?"<h3 style='margin-top:18px'>Vídeos relacionados</h3>"+htmlVideos(videos):"";
+ ?"<h3 style='margin-top:18px'>Vídeos relacionados</h3><div class='rel-grid'>"+htmlVideos(videos)+"</div>":"";
+/* ===== THUMBNAIL E FOTO DE PERFIL DAS OUTRAS REDES ===== */
+function usuarioDaUrl(url){
+ try{
+  const partes=new URL(url).pathname.split("/").filter(Boolean);
+  const pular=["p","reel","reels","tv","video","videos","watch","status","comments","pin","post","channel","user","profile.php"];
+  for(const parte of partes){
+   const limpo=parte.replace(/^@/,"");
+   if(!pular.includes(limpo.toLowerCase())&&!/^\d+$/.test(limpo))return limpo}
+  return "";
+ }catch(e){return ""}}
+function avatarDaRede(url,rede){
+ const user=usuarioDaUrl(url);
+ const servico={"Instagram":"instagram","TikTok":"tiktok","Facebook":"facebook",
+  "X Twitter":"twitter","GitHub":"github","Twitch":"twitch",
+  "Reddit":"reddit","Telegram":"telegram"}[rede.nome];
+ if(servico&&user)
+  return "https://unavatar.io/"+servico+"/"+encodeURIComponent(user);
+ return "https://ui-avatars.com/api/?name="+encodeURIComponent(user||rede.nome)
+  +"&background=7f1d1d&color=fff&size=256"}
+const thumbDaUrl=url=>"https://image.thum.io/get/width/640/crop/360/noanimate/"+url;
 /* ===== PLAYER ===== */
 async function abrirVideo(videoId){
  destravarVoz();
@@ -724,23 +778,66 @@ function abrirEmbed(item){
   <button type="button" class="acao ativo" id="btnComentar">Comentar</button></div>
   <div id="meusComentarios"></div>`;
  $("modalPlayer").classList.add("show");mostrarMeusComentarios()}
+function abrirPerfil(item){
+ destravarVoz();
+ const embed=embedDaUrl(item.url);
+ const user=usuarioDaUrl(item.url);
+ playerAtual={videoId:item.url,url:item.url,titulo:item.titulo||"",canal:item.canal||redeAtual.nome};
+ const seguindo=ler("nav_inscritos",{})[playerAtual.canal];
+ $("playerConteudo").innerHTML=
+  `<div style="text-align:center;padding:8px 0">
+  <img src="${item.thumb}" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #ef4444">
+  <h3 style="margin:10px 0 2px">${esc(item.titulo||user||"Perfil")}</h3>
+  <div class="small">${user?"@"+esc(user)+" - ":""}${esc(redeAtual.nome)}</div>
+  ${item.descricao?`<p class="small">${esc(item.descricao.slice(0,300))}</p>`:""}
+  <div class="acoes" style="justify-content:center">
+  <button type="button" class="acao ${seguindo?"":"ativo"}" id="btnSeguirPlayer">${seguindo?"Seguindo":"Seguir"}</button>
+  <button type="button" class="acao" id="btnCompartilhar">Compartilhar</button>
+  <button type="button" class="acao" id="btnCopiar">Copiar link</button>
+  <a class="acao" target="_blank" href="${esc(item.url)}">Abrir no ${esc(redeAtual.nome)}</a></div></div>
+  ${embed?`<iframe class="player-frame ${embed.vertical?"vertical":""}" src="${esc(embed.src)}"
+   allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
+   referrerpolicy="no-referrer-when-downgrade"></iframe>`
+  :`<img class="prev" src="${thumbDaUrl(item.url)}">
+    <p class="small">Essa rede não deixa mostrar o perfil incorporado, mas a prévia tá aí em cima. Toca em Abrir no ${esc(redeAtual.nome)} pra ver tudo.</p>`}
+  <h4>Comentários</h4>
+  <div style="display:flex;gap:8px"><input id="inputComentario" class="campo" placeholder="Comentar">
+  <button type="button" class="acao ativo" id="btnComentar">Comentar</button></div>
+  <div id="meusComentarios"></div>`;
+ $("modalPlayer").classList.add("show");mostrarMeusComentarios()}
 function mostrarMeusComentarios(){
  if(!playerAtual)return;
  const lista=(ler("nav_comentarios",{})[playerAtual.videoId]||[]);
  const caixa=$("meusComentarios");if(!caixa)return;
- caixa.innerHTML=lista.map(c=>
+ caixa.innerHTML=lista.map((c,i)=>
   `<div class="comentario"><img src="https://ui-avatars.com/api/?name=${encodeURIComponent(c.nome)}&background=1d4ed8&color=fff">
-  <div><b>${esc(c.nome)}</b> <span class="small">no NAVEGATION</span><div>${esc(c.texto)}</div></div></div>`).join("")}
+  <div style="flex:1"><b>${esc(c.nome)}</b> <span class="small">no NAVEGATION</span><div>${esc(c.texto)}</div>
+  <button type="button" class="btn-respostas" data-responder="${i}">Responder</button>
+  <div class="responder-caixa" id="responder-${i}"></div>
+  ${(c.respostas||[]).length?`<div class="respostas">${c.respostas.map(r=>
+   `<div class="comentario"><img src="https://ui-avatars.com/api/?name=${encodeURIComponent(r.nome)}&background=7f1d1d&color=fff">
+   <div><b>${esc(r.nome)}</b><div>${esc(r.texto)}</div></div></div>`).join("")}</div>`:""}
+  </div></div>`).join("")}
 async function carregarComentarios(videoId){
  try{
-  const d=await(await fetchTempo("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&order=relevance&maxResults=20&videoId="
+  const d=await(await fetchTempo("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&order=relevance&maxResults=20&videoId="
    +videoId+"&key="+YOUTUBE_KEY,{},20000)).json();
   const itens=d.items||[];
-  $("listaComentarios").innerHTML=itens.length?itens.map(item=>{
+  $("listaComentarios").innerHTML=itens.length?itens.map((item,idx)=>{
    const c=item.snippet.topLevelComment.snippet;
+   const respostas=(item.replies&&item.replies.comments)||[];
+   const total=item.snippet.totalReplyCount||respostas.length;
    return `<div class="comentario"><img src="${c.authorProfileImageUrl}">
-   <div><b>${esc(c.authorDisplayName)}</b><div>${esc(c.textDisplay)}</div>
-   <div class="small">Likes: ${numeroExato(c.likeCount)}</div></div></div>`}).join("")
+   <div style="flex:1"><b>${esc(c.authorDisplayName)}</b><div>${esc(c.textDisplay)}</div>
+   <div class="small">Likes: ${numeroExato(c.likeCount)}</div>
+   ${total?`<button type="button" class="btn-respostas" data-ver-respostas="${idx}">Ver ${numeroExato(total)} respostas</button>
+   <div class="respostas hidden" id="respostas-${idx}">${respostas.map(r=>{
+    const rc=r.snippet;
+    return `<div class="comentario"><img src="${rc.authorProfileImageUrl}">
+    <div><b>${esc(rc.authorDisplayName)}</b><div>${esc(rc.textDisplay)}</div>
+    <div class="small">Likes: ${numeroExato(rc.likeCount)}</div></div></div>`}).join("")
+    ||"<p class='small'>Respostas não carregadas pela API.</p>"}</div>`:""}
+   </div></div>`}).join("")
    :"<p class='small'>Sem comentários públicos.</p>";
  }catch(e){const el=$("listaComentarios");if(el)el.innerHTML="<p class='small'>Comentários desativados.</p>"}}
 /* ===== GRAFICS ===== */
@@ -831,8 +928,7 @@ async function itemGenerico(entrada,plataforma){
  links.forEach(l=>Object.entries(dominios).forEach(([p,dom])=>{
   if(l.url.includes(dom)&&pontuar(nome,l.titulo,"")>=300&&!achado){
    achado=l;if(plat==="Web")plat=p;
-   try{user=new URL(l.url).pathname.split("/").filter(Boolean)[0]||""}catch(e){}
-   user=user.replace(/^@/,"")}}));
+   user=usuarioDaUrl(l.url)}}));
  const certos=links.filter(l=>pontuar(nome,l.titulo,"")>=220);
  const texto=certos.map(l=>l.titulo+" "+l.descricao).join(" ");
  const achar=palavras=>{const valores=[];
@@ -850,7 +946,7 @@ async function itemGenerico(entrada,plataforma){
   seguidores:achar(["seguidores","followers","inscritos"]),views,
   likes:achar(["curtidas","likes"]),posts:0,monetizacao:"Verificando",
   faturamento:views?Math.round(views/1000*12):0,
-  top:certos.slice(0,3).map(l=>({titulo:l.titulo,thumb:"",url:l.url,views:0,likes:0})),
+  top:certos.slice(0,3).map(l=>({titulo:l.titulo,thumb:thumbDaUrl(l.url),url:l.url,views:0,likes:0})),
   links:certos,reputacao:"Pelo nome mais parecido. Sem Wikipedia."})}
 function htmlCard(item){
  const caixa=(rotulo,campo,valor)=>`<div class="numero"><span>${rotulo}</span>
@@ -873,7 +969,7 @@ function htmlCard(item){
   v.videoId
   ?`<button type="button" class="top-viral" data-video="${v.videoId}">${v.thumb?`<img src="${v.thumb}">`:""}
     <div><b>${i+1}. ${esc(v.titulo)}</b><div class="small" style="display:flex;align-items:center;gap:6px">${numeroExato(v.views)} views - ${numeroExato(v.likes)} likes - ${ICO.play}assistir</div></div></button>`
-  :`<button type="button" class="top-viral" data-embed="${esc(v.url)}" data-titulo="${esc(v.titulo)}"><div><b>${i+1}. ${esc(v.titulo)}</b><div class="small" style="display:flex;align-items:center;gap:6px">${ICO.play}assistir aqui</div></div></button>`).join(""):""}
+  :`<button type="button" class="top-viral" data-embed="${esc(v.url)}" data-titulo="${esc(v.titulo)}">${v.thumb?`<img src="${v.thumb}">`:""}<div><b>${i+1}. ${esc(v.titulo)}</b><div class="small" style="display:flex;align-items:center;gap:6px">${ICO.play}assistir aqui</div></div></button>`).join(""):""}
  ${item.links&&item.links.length?"<div style='margin-top:10px'><b>Fontes</b>"+htmlLinks(item.links)+"</div>":""}
  </div>`}
 async function atualizarAoVivo(div){
@@ -1163,18 +1259,18 @@ async function enviar(e,anexoPassado){
    const nome=texto.replace(/perfil|canal|conta|do|da|de/gi,"").trim();
    const canais=await canaisBusca(nome);
    res="Achei **"+canais.length+" canais** parecidos com **"+nome+"**, do mais certo pro menos certo.";
-   extra=canais.slice(0,20).map(c=>
-    `<div class="card"><div class="topo-card"><img class="foto" src="${c.snippet.thumbnails.high.url}">
-    <div><b>${esc(c.snippet.title)}</b>
-    <div class="small">${esc(c.snippet.customUrl||"")} - ${numeroExato(c.statistics.subscriberCount)} inscritos</div>
-    <a class="btn-ver" target="_blank" href="https://www.youtube.com/channel/${c.id}">Ver canal</a>
-    </div></div></div>`).join("");
+   extra="<div class='nv-perfis'>"+canais.slice(0,20).map(c=>
+    `<button type="button" class="nv-perfil" data-embed="https://www.youtube.com/channel/${c.id}" data-titulo="${esc(c.snippet.title)}">
+    <img src="${c.snippet.thumbnails.high.url}">
+    <b>${esc(c.snippet.title)}</b>
+    <span class="small">${esc(c.snippet.customUrl||"")} - ${numeroExato(c.statistics.subscriberCount)} inscritos</span>
+    </button>`).join("")+"</div>";
   }
   else if(modo==="videos"){
    const assunto=texto.replace(/videos?|vídeos?|sobre|pesquisa|busca|mostra/gi,"").trim()||texto;
    const vids=await buscarVideos(assunto);
    res="Achei **"+vids.length+" vídeos** sobre **"+assunto+"**. Toca pra assistir aqui.";
-   extra=htmlVideos(vids);
+   extra="<div class='rel-grid'>"+htmlVideos(vids)+"</div>";
   }
   else if(modo==="tempo"){
    const m=texto.match(/em\s+([^,]+)/i);
@@ -1222,7 +1318,6 @@ async function enviar(e,anexoPassado){
 const REDES=("YouTube|youtube.com,Instagram|instagram.com,TikTok|tiktok.com,Facebook|facebook.com,X Twitter|x.com,WhatsApp|whatsapp.com,Telegram|telegram.org,Snapchat|snapchat.com,Pinterest|pinterest.com,Reddit|reddit.com,LinkedIn|linkedin.com,Threads|threads.net,Twitch|twitch.tv,Discord|discord.com,Kwai|kwai.com,Dailymotion|dailymotion.com,Vimeo|vimeo.com,Rumble|rumble.com,Kick|kick.com,Bilibili|bilibili.com,Weibo|weibo.com,QQ|qq.com,WeChat|wechat.com,VK|vk.com,Odnoklassniki|ok.ru,Tumblr|tumblr.com,Flickr|flickr.com,SoundCloud|soundcloud.com,Spotify|spotify.com,Deezer|deezer.com,Medium|medium.com,Quora|quora.com,GitHub|github.com,GitLab|gitlab.com,Stack Overflow|stackoverflow.com,Behance|behance.net,Dribbble|dribbble.com,DevianArt|deviantart.com,ArtStation|artstation.com,500px|500px.com,VSCO|vsco.co,Likee|likee.video,Triller|triller.co,Clapper|clapper.com,Lemon8|lemon8-app.com,RedNote|xiaohongshu.com,Kuaishou|kuaishou.com,Douyin|douyin.com,Line|line.me,KakaoTalk|kakaotalk.com,Viber|viber.com,Signal|signal.org,Skype|skype.com,Zoom|zoom.us,Google Meet|meet.google.com,Microsoft Teams|teams.microsoft.com,Slack|slack.com,Clubhouse|clubhouse.com,YouNow|younow.com,Bigo Live|bigo.tv,LiveMe|liveme.com,Tango|tango.me,Azar|azarlive.com,MeWe|mewe.com,Minds|minds.com,Gab|gab.com,Gettr|gettr.com,Truth Social|truthsocial.com,Parler|parler.com,Bluesky|bsky.app,Mastodon|mastodon.social,Pixelfed|pixelfed.org,PeerTube|joinpeertube.org,Odysee|odysee.com,BitChute|bitchute.com,Brighteon|brighteon.com,Locals|locals.com,Patreon|patreon.com,OnlyFans|onlyfans.com,Fansly|fansly.com,Substack|substack.com,Blogger|blogger.com,WordPress|wordpress.com,Wattpad|wattpad.com,Goodreads|goodreads.com,Letterboxd|letterboxd.com,IMDb|imdb.com,MyAnimeList|myanimelist.net,AniList|anilist.co,Crunchyroll|crunchyroll.com,Netflix|netflix.com,Prime Video|primevideo.com,Disney+|disneyplus.com,HBO Max|max.com,Globoplay|globoplay.globo.com,Pluto TV|pluto.tv,Tubi|tubitv.com,Plex|plex.tv,Steam|steamcommunity.com,Epic Games|epicgames.com,Roblox|roblox.com,Minecraft|minecraft.net,Fortnite|fortnite.com,EA|ea.com,Ubisoft|ubisoft.com,Riot Games|riotgames.com,Battle.net|battle.net,PlayStation|playstation.com,Xbox|xbox.com,Nintendo|nintendo.com,Strava|strava.com,Duolingo|duolingo.com,Khan Academy|khanacademy.org,Coursera|coursera.org,Udemy|udemy.com,Skillshare|skillshare.com,Canva|canva.com,Figma|figma.com,Notion|notion.so,Trello|trello.com,Asana|asana.com,Airbnb|airbnb.com,Booking|booking.com,TripAdvisor|tripadvisor.com,Yelp|yelp.com,Foursquare|foursquare.com,Nextdoor|nextdoor.com,Meetup|meetup.com,Eventbrite|eventbrite.com,Shopee|shopee.com.br,Mercado Livre|mercadolivre.com.br,Amazon|amazon.com.br,AliExpress|aliexpress.com,Shein|shein.com,Temu|temu.com,Etsy|etsy.com,eBay|ebay.com,OLX|olx.com.br,Enjoei|enjoei.com.br,iFood|ifood.com.br,Rappi|rappi.com.br,Uber|uber.com,99|99app.com")
  .split(",").map(x=>{const p=x.split("|");return{nome:p[0],dominio:p[1]}});
 let redeAtual=REDES[0],nvTokenPagina="",nvResultados=[];
-const logoRede=rede=>"https://www.google.com/s2/favicons?domain="+rede.dominio+"&sz=128";
 function montarRedes(){
  const select=$("selectRedeNV");
  if(select.options.length)return;
@@ -1241,11 +1336,9 @@ function abrirNaveVideo(){
  if(!$("resultadosNV").children.length)selecionarRede(true)}
 async function selecionarRede(comEspera){
  redeAtual=REDES[Number($("selectRedeNV").value||0)];
- $("logoRedeNV").src=logoRede(redeAtual);
  $("nomeRedeNV").textContent=redeAtual.nome;
  mostrarHistoricoNV();
  if(comEspera){
-  $("logoCarregandoNV").src=logoRede(redeAtual);
   $("textoCarregandoNV").textContent="Carregando "+redeAtual.nome+"...";
   $("carregandoNV").classList.add("show");
   await esperar(5000);
@@ -1272,11 +1365,24 @@ function renderNV(itens,acrescentar){
  if(!acrescentar)nvResultados=[];
  const inicio=nvResultados.length;
  nvResultados=nvResultados.concat(itens);
+ const caixa=$("resultadosNV");
+ const ehPerfis=itens.length&&itens.every(i=>i.perfil);
+ caixa.className=ehPerfis?"nv-perfis":"nv-grid";
+ if(ehPerfis){
+  const html=itens.map((item,i)=>
+   `<button type="button" class="nv-perfil" data-indice="${inicio+i}">
+   <img src="${item.thumb}" alt="">
+   <b>${esc(item.titulo)}</b>
+   <span class="small">${esc(item.canal||redeAtual.nome)}</span>
+   </button>`).join("");
+  if(acrescentar)caixa.innerHTML+=html;
+  else caixa.innerHTML=html||"<p class='small'>Nenhum perfil encontrado.</p>";
+  return}
  const likes=ler("nav_nv_likes",{}),seguindo=ler("nav_nv_seguindo",{});
  const html=itens.map((item,i)=>{
   const indice=inicio+i;
   return `<div class="nv-card" data-indice="${indice}">
-  <img class="capa" src="${item.thumb||logoRede(redeAtual)}">
+  <img class="capa" src="${item.thumb}" alt="">
   <div class="corpo"><b>${esc(item.titulo)}</b>
   <div class="small">${esc(item.canal||redeAtual.nome)} - ${esc(item.tipo||"")}</div>
   ${item.descricao?`<div class="small">${esc(item.descricao.slice(0,160))}</div>`:""}
@@ -1289,8 +1395,8 @@ function renderNV(itens,acrescentar){
   <input class="nv-comentario" placeholder="Comentar e apertar Enter">
   <div class="small comentarios-nv"></div>
   </div></div>`}).join("");
- if(acrescentar)$("resultadosNV").innerHTML+=html;
- else $("resultadosNV").innerHTML=html||"<p class='small'>Nada encontrado nessa rede. Tenta outro termo.</p>"}
+ if(acrescentar)caixa.innerHTML+=html;
+ else caixa.innerHTML=html||"<p class='small'>Nada encontrado nessa rede. Tenta outro termo.</p>"}
 async function buscarYouTubeNV(termo,filtro,pagina){
  const q=filtro==="shorts"?termo+" #shorts":termo;
  let url="https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=50&q="
@@ -1301,7 +1407,7 @@ async function buscarYouTubeNV(termo,filtro,pagina){
  const d=await(await fetchTempo(url,{},20000)).json();
  nvTokenPagina=d.nextPageToken||"";
  const itens=(d.items||[]).map(v=>filtro==="perfis"
-  ?{titulo:v.snippet.title,canal:v.snippet.title,tipo:"Perfil",
+  ?{titulo:v.snippet.title,canal:v.snippet.title,tipo:"Perfil",perfil:true,
     descricao:v.snippet.description,thumb:v.snippet.thumbnails.high.url,
     url:"https://www.youtube.com/channel/"+v.snippet.channelId}
   :{titulo:v.snippet.title,canal:v.snippet.channelTitle,
@@ -1316,6 +1422,7 @@ async function pesquisarNaveVideo(e,mais){
  const filtro=$("filtroNV").value;
  if(!mais){
   nvTokenPagina="";
+  $("resultadosNV").className="nv-grid";
   $("resultadosNV").innerHTML="<div style='grid-column:1/-1'><div class='spinner'></div></div>";
   salvarBuscaNV(termo)}
  $("statusNV").textContent=(termo!==original?"Você quis dizer: "+termo+" - ":"")
@@ -1348,9 +1455,11 @@ async function pesquisarNaveVideo(e,mais){
     if(links.length>=8)break}
    links.sort((a,b)=>(embedDaUrl(b.url)?1:0)-(embedDaUrl(a.url)?1:0));
    renderNV(links.map(l=>({titulo:l.titulo,canal:redeAtual.nome,tipo:filtro,
-    descricao:l.descricao,thumb:"",url:l.url})),false);
+    perfil:filtro==="perfis",descricao:l.descricao,
+    thumb:filtro==="perfis"?avatarDaRede(l.url,redeAtual):thumbDaUrl(l.url),
+    url:l.url})),false);
    $("statusNV").textContent=links.length
-    ?links.length+" resultados do "+redeAtual.nome+" - toca em Assistir aqui"
+    ?links.length+" resultados do "+redeAtual.nome+" - toca pra abrir aqui"
     :"Nada achado no "+redeAtual.nome+" pra isso. Tenta outro termo.";
    $("btnMaisNV").classList.add("hidden")}
  }catch(erro){$("statusNV").textContent="Erro ao procurar: "+erro.message}}
@@ -1498,6 +1607,11 @@ $("historicoNV").addEventListener("click",e=>{
  if(filtro){$("filtroNV").value=filtro.dataset.filtro;pesquisarNaveVideo()}
  if(termo){$("inputNV").value=termo.dataset.termo;pesquisarNaveVideo()}});
 $("resultadosNV").addEventListener("click",e=>{
+ const perfil=e.target.closest(".nv-perfil");
+ if(perfil){
+  const item=nvResultados[Number(perfil.dataset.indice)];
+  if(item)abrirPerfil(item);
+  return}
  const card=e.target.closest(".nv-card");if(!card)return;
  const item=nvResultados[Number(card.dataset.indice)];if(!item)return;
  const botao=e.target.closest("[data-acao]");
@@ -1558,6 +1672,35 @@ document.addEventListener("click",async e=>{
   if(camera)f.setAttribute("capture","environment");
   else f.removeAttribute("capture");
   f.value="";setTimeout(()=>f.click(),50);return}
+ const verRespostas=e.target.closest("[data-ver-respostas]");
+ if(verRespostas){
+  const caixa=$("respostas-"+verRespostas.dataset.verRespostas);
+  if(caixa){caixa.classList.toggle("hidden");
+   verRespostas.textContent=caixa.classList.contains("hidden")
+    ?verRespostas.textContent.replace("Esconder","Ver")
+    :verRespostas.textContent.replace("Ver","Esconder")}
+  return}
+ const responder=e.target.closest("[data-responder]");
+ if(responder){
+  const i=responder.dataset.responder;
+  const caixa=$("responder-"+i);
+  caixa.innerHTML=`<div style="display:flex;gap:8px;margin-top:8px">
+  <input class="campo" id="inputResposta-${i}" placeholder="Sua resposta">
+  <button type="button" class="acao ativo" data-enviar-resposta="${i}">Responder</button></div>`;
+  $("inputResposta-"+i).focus();return}
+ const enviarResposta=e.target.closest("[data-enviar-resposta]");
+ if(enviarResposta&&playerAtual){
+  const i=Number(enviarResposta.dataset.enviarResposta);
+  const texto=$("inputResposta-"+i).value.trim();
+  if(!texto)return;
+  const todos=ler("nav_comentarios",{});
+  const lista=todos[playerAtual.videoId]||[];
+  if(!lista[i])return;
+  if(!lista[i].respostas)lista[i].respostas=[];
+  lista[i].respostas.push({nome:usuario?usuario.nome:"Visitante",texto});
+  todos[playerAtual.videoId]=lista;
+  sal("nav_comentarios",todos);
+  mostrarMeusComentarios();return}
  const video=e.target.closest("[data-video]");
  if(video){abrirVideo(video.dataset.video);return}
  const embed=e.target.closest("[data-embed]");
