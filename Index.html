@@ -312,7 +312,7 @@ function limparFala(t){
    +limpo.substring(limpo.indexOf(".")+1).split("").map(x=>numeroExtenso(Number(x))).join(" ");
   return numeroExtenso(v)})
  .replace(/[^A-Za-zÀ-ÖØ-öø-ÿ\s.,!?;:]/g," ").replace(/\s+/g," ").trim()}
-/* ===== VOZ ===== */
+/* ===== VOZ PELO GROQ ===== */
 function destravarVoz(){try{
  if(!window._ctx)window._ctx=new(window.AudioContext||window.webkitAudioContext)();
  if(window._ctx.state==="suspended")window._ctx.resume();
@@ -329,32 +329,22 @@ function dividirFala(texto){
   if((atual+" "+f).length>120&&atual){partes.push(atual);atual=f}
   else atual=atual?atual+" "+f:f});
  if(atual)partes.push(atual);return partes}
-function pcmWav(b64){const bin=atob(b64),bytes=new Uint8Array(bin.length);
- for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
- const cab=new ArrayBuffer(44),v=new DataView(cab);
- const e=(p,t)=>{for(let i=0;i<t.length;i++)v.setUint8(p+i,t.charCodeAt(i))};
- e(0,"RIFF");v.setUint32(4,36+bytes.length,true);e(8,"WAVEfmt ");v.setUint32(16,16,true);
- v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,24000,true);v.setUint32(28,48000,true);
- v.setUint16(32,2,true);v.setUint16(34,16,true);e(36,"data");v.setUint32(40,bytes.length,true);
- return new Blob([cab,bytes],{type:"audio/wav"})}
 let ttsQuebrado=false;
 async function audioGemini(trecho){
  if(ttsQuebrado)throw new Error("tts fora");
- for(const modelo of["gemini-2.5-flash-preview-tts","gemini-2.5-pro-preview-tts"]){
-  try{
-   const r=await fetchTempo("https://generativelanguage.googleapis.com/v1beta/models/"+modelo+":generateContent",{
-    method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
-    body:JSON.stringify({contents:[{parts:[{text:"Fale como um jovem brasileiro conversando naturalmente, voz clara, ritmo normal, pausas naturais, sem soar robo. Diga exatamente isto: "+trecho}]}],
-    generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Charon"}}}}})},25000);
-   const d=await r.json().catch(()=>({}));
-   if(!r.ok)throw new Error("tts "+r.status);
-   const partes=(d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[];
-   const comAudio=partes.find(p=>p.inlineData&&p.inlineData.data);
-   if(!comAudio)throw new Error("tts sem audio");
-   return new Audio(URL.createObjectURL(pcmWav(comAudio.inlineData.data)));
-  }catch(e){console.warn("NAVEGATION audio:",modelo,e.message)}}
- ttsQuebrado=true;setTimeout(()=>ttsQuebrado=false,120000);
- throw new Error("tts fora")}
+ try{
+  const r=await fetchTempo("https://api.groq.com/openai/v1/audio/speech",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY},
+   body:JSON.stringify({model:"canopylabs/orpheus-v1-english",
+    voice:"troy",response_format:"wav",input:trecho})},25000);
+  if(!r.ok)throw new Error("tts groq "+r.status);
+  const blob=await r.blob();
+  return new Audio(URL.createObjectURL(blob));
+ }catch(e){
+  console.warn("NAVEGATION audio groq:",e.message);
+  ttsQuebrado=true;setTimeout(()=>ttsQuebrado=false,120000);
+  throw e}}
 async function gerarAudios(texto,meuToken){
  const trechos=[];
  String(texto).split("\n").forEach(l=>{const limpa=limparFala(l);
@@ -482,7 +472,7 @@ function atualizarGrafics(){
  $("inputBaixo").placeholder=$("inputGrande").placeholder;
  $("textoBtnGrafics").textContent=appGrafics?"NAVEGATION A.I":"NAVEGATION GRAFICS";
  atualizarLogo();atualizarVoltar()}
-/* ===== IA ===== */
+/* ===== IA PELO GROQ ===== */
 async function chamarGroq(modelo,mensagens){
  const r=await fetchTempo("https://api.groq.com/openai/v1/chat/completions",{
   method:"POST",
@@ -490,6 +480,17 @@ async function chamarGroq(modelo,mensagens){
   body:JSON.stringify({model:modelo,max_tokens:2000,messages:mensagens})},45000);
  const d=await r.json().catch(()=>({}));
  if(!r.ok)throw new Error("Groq "+modelo+" erro "+r.status+": "+((d.error&&d.error.message)||""));
+ return d.choices[0].message.content.trim()}
+async function chamarGroqVisao(modelo,texto,imagem){
+ const r=await fetchTempo("https://api.groq.com/openai/v1/chat/completions",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY},
+  body:JSON.stringify({model:modelo,max_tokens:2000,
+   messages:[{role:"user",content:[
+    {type:"text",text:texto},
+    {type:"image_url",image_url:{url:imagem.dataUrl}}]}]})},45000);
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error("Groq visao "+modelo+" erro "+r.status+": "+((d.error&&d.error.message)||""));
  return d.choices[0].message.content.trim()}
 async function chamarGemini(modelo,texto,imagem){
  const partes=[{text:texto}];
@@ -511,12 +512,12 @@ async function conversar(prompt,imagem){
  const mensagens=[{role:"system",content:sistema}]
   .concat(historico.slice(-10)).concat([{role:"user",content:prompt}]);
  const tentativas=imagem
-  ?[()=>chamarGemini("gemini-2.5-flash",sistema+"\nUsuário: "+prompt,imagem),
-    ()=>chamarGemini("gemini-2.5-flash-lite",sistema+"\nUsuário: "+prompt,imagem)]
-  :[()=>chamarGroq("llama-3.3-70b-versatile",mensagens),
-    ()=>chamarGroq("llama-3.1-8b-instant",mensagens),
-    ()=>chamarGemini("gemini-2.5-flash",sistema+"\nUsuário: "+prompt),
-    ()=>chamarGemini("gemini-2.5-flash-lite",sistema+"\nUsuário: "+prompt)];
+  ?[()=>chamarGroqVisao("qwen/qwen3.8-27b",sistema+"\nUsuário: "+prompt,imagem),
+    ()=>chamarGemini("gemini-2.5-flash",sistema+"\nUsuário: "+prompt,imagem)]
+  :[()=>chamarGroq("openai/gpt-oss-120b",mensagens),
+    ()=>chamarGroq("openai/gpt-oss-20b",mensagens),
+    ()=>chamarGroq("qwen/qwen3.8-27b",mensagens),
+    ()=>chamarGemini("gemini-2.5-flash",sistema+"\nUsuário: "+prompt)];
  const erros=[];
  for(let volta=0;volta<2;volta++){
   for(const tentativa of tentativas){
