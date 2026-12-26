@@ -128,6 +128,13 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .erro-toast.show{display:block}
 .erro-toast b{color:#fca5a5}
 .msg-tela{padding:76px 14px 40px;max-width:760px;margin:auto}
+.abas-msg{display:flex;gap:8px;margin:14px 0}
+.aba-msg{flex:1;background:#222;color:#fff;border:1px solid #333;border-radius:24px;padding:12px;font-weight:900}
+.aba-msg.ativa{background:linear-gradient(90deg,#581c87,#9333ea);border-color:#c084fc}
+.pessoa-card{background:#181818;border:1px solid #3b0764;border-radius:20px;padding:16px;margin-top:12px;text-align:center}
+.pessoa-card img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #c084fc}
+.online-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;margin-right:5px}
+.offline-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#666;margin-right:5px}
 </style></head><body>
 <div class="carregando" id="carregandoGrafics">
 <div class="mini" style="height:120px"><span style="height:50px;background:#2563eb"></span><span style="height:80px;background:#0ea5e9"></span><span style="height:105px;background:#22d3ee"></span><span style="height:120px;background:#a5f3fc"></span></div>
@@ -187,7 +194,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <h2>Entrar na conta</h2>
 <img id="fotoLogin" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #22d3ee;cursor:pointer">
 <p class="small">Toca na foto pra escolher da galeria ou tirar agora. Se não escolher, eu gero uma pelo teu nome.</p>
-<p class="small">Nome, email e senha obrigatórios. Na primeira vez a conta é criada com essa senha.</p>
+<p class="small">Nome, email e senha obrigatórios. Na primeira vez a conta é criada com essa senha e entra no Conheça melhor.</p>
 <div class="input-wrap"><input id="inputNome" placeholder="Teu nome"></div>
 <div class="input-wrap"><input id="inputEmail" type="email" placeholder="Teu email"></div>
 <div class="input-wrap"><input id="inputSenha" type="password" placeholder="Tua senha (mínimo 4)">
@@ -259,12 +266,20 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <h2 style="flex:1;margin:0">NAVEGATION <span style="color:#c084fc">MESSENGERS</span></h2>
 <button type="button" class="pill" id="btnSairMsg">Voltar</button></div>
 <p class="small" id="statusMsgOnline"></p>
+<div class="abas-msg">
+<button type="button" class="aba-msg ativa" id="abaConversas">Conversas</button>
+<button type="button" class="aba-msg" id="abaConheca">Conheça melhor</button></div>
 <div style="display:flex;gap:8px;margin:14px 0">
 <input id="inputBuscaPessoa" class="campo" style="flex:1;margin:0" placeholder="Pesquisar pessoa pelo nome ou email">
 <button type="button" class="principal" id="btnBuscarPessoa" style="width:auto;margin:0;padding:13px 18px">Buscar</button></div>
+<div id="areaConversasMsg">
 <div id="resultadoPessoas"></div>
 <h3>Pedidos de amizade</h3><div id="listaPedidos"></div>
-<h3>Conversas</h3><div id="listaContatos"></div>
+<h3>Conversas</h3><div id="listaContatos"></div></div>
+<div id="areaConheca" class="hidden">
+<h3 style="margin:6px 0">Pessoas pra conhecer</h3>
+<p class="small" id="statusConheca"></p>
+<div id="listaConheca"></div></div>
 <div id="areaConversaMsg" class="hidden">
 <div style="display:flex;gap:10px;align-items:center;background:#1a1a1a;border-radius:16px;padding:10px">
 <img id="fotoContato" style="width:46px;height:46px;border-radius:50%;object-fit:cover">
@@ -664,7 +679,7 @@ function atualizarGrafics(){
  $("inputBaixo").placeholder=$("inputGrande").placeholder;
  $("textoBtnGrafics").textContent=appGrafics?"NAVEGATION A.I":"NAVEGATION GRAFICS";
  atualizarLogo();atualizarVoltar()}
-/* ===== NAVEGATION MESSENGERS (SÓ CÓDIGO E SALVAMENTO) ===== */
+/* ===== NAVEGATION MESSENGERS + CONHEÇA MELHOR ===== */
 let contatoAtual=null,gravadorAudio=null,pedacosAudio=[];
 const dadosMsg=()=>ler("nav_messengers",{pedidos:[],amigos:{},chats:{},bloqueados:{},denuncias:[]});
 const salvarMsg=d=>sal("nav_messengers",d);
@@ -675,6 +690,7 @@ function publicarPerfil(){
  contas[usuario.email].nome=usuario.nome;
  contas[usuario.email].foto=usuario.foto||fotoGerada(usuario.nome);
  contas[usuario.email].visto=Date.now();
+ contas[usuario.email].logado=true;
  sal("nav_contas",contas)}
 function marcarVisto(){publicarPerfil()}
 setInterval(()=>{if(usuario)publicarPerfil()},30000);
@@ -689,13 +705,59 @@ function textoVisto(email){
  return "visto por último em "+new Date(c.visto).toLocaleDateString("pt-BR")}
 const destacarLinks=t=>esc(t).replace(/(https?:\/\/[^\s]+)/g,
  '<a target="_blank" href="$1" style="background:#1d4ed8;color:#fff;padding:1px 7px;border-radius:6px;font-weight:700">$1</a>');
+function contasLogadas(){
+ publicarPerfil();
+ return Object.entries(ler("nav_contas",{}))
+  .filter(([email,c])=>email!==usuario.email&&c.nome)
+  .sort((a,b)=>(b[1].visto||0)-(a[1].visto||0))}
+function botoesPessoa(email){
+ const d=dadosMsg();
+ const jaAmigo=(d.amigos[usuario.email]||[]).includes(email);
+ const jaPediu=d.pedidos.some(p=>p.de===usuario.email&&p.para===email);
+ const pediuPraMim=d.pedidos.some(p=>p.de===email&&p.para===usuario.email);
+ if(jaAmigo)return `<button type="button" class="acao ativo" data-contato="${email}">Conversar</button>`;
+ if(pediuPraMim)return `<button type="button" class="acao ativo" data-aceitar="${email}">Aceitar amizade</button>
+  <button type="button" class="acao" data-contato="${email}">Conversar</button>`;
+ if(jaPediu)return `<span class="small">Pedido enviado</span>
+  <button type="button" class="acao ativo" data-contato="${email}">Conversar</button>`;
+ return `<button type="button" class="acao" data-pedir="${email}">Pedir amizade</button>
+  <button type="button" class="acao ativo" data-contato="${email}">Conversar</button>`}
+function renderConheca(){
+ if(!usuario)return;
+ const termo=normalizar($("inputBuscaPessoa").value.trim());
+ const todas=contasLogadas();
+ const pessoas=todas.filter(([email,c])=>!termo
+  ||normalizar(c.nome).includes(termo)||normalizar(email).includes(termo));
+ $("statusConheca").textContent=todas.length
+  ?todas.length+" conta(s) que já logaram neste aparelho/endereço, da mais recente pra mais antiga."
+  :"Nenhuma outra conta logou aqui ainda. Emails salvos aqui: "
+   +(Object.keys(ler("nav_contas",{})).join(", ")||"nenhum")
+   +". Cria outra conta neste mesmo celular e neste mesmo link, com outro email, que ela aparece aqui.";
+ $("listaConheca").innerHTML=pessoas.length?pessoas.map(([email,c])=>{
+  const online=c.visto&&Date.now()-c.visto<120000;
+  return `<div class="pessoa-card">
+  <img src="${c.foto||fotoGerada(c.nome)}">
+  <h3 style="margin:10px 0 2px">${esc(c.nome)}</h3>
+  <div class="small">${esc(email)}</div>
+  <div class="small" style="margin:6px 0"><span class="${online?"online-dot":"offline-dot"}"></span>${textoVisto(email)}</div>
+  <div class="acoes" style="justify-content:center">${botoesPessoa(email)}</div>
+  </div>`}).join("")
+  :"<p class='small'>Ninguém pra conhecer com essa busca.</p>"}
+function mostrarAbaMsg(conheca){
+ $("abaConversas").classList.toggle("ativa",!conheca);
+ $("abaConheca").classList.toggle("ativa",conheca);
+ $("areaConversasMsg").classList.toggle("hidden",conheca);
+ $("areaConheca").classList.toggle("hidden",!conheca);
+ if(conheca)renderConheca();else{renderMessengers();buscarPessoas()}}
+$("abaConversas").onclick=()=>mostrarAbaMsg(false);
+$("abaConheca").onclick=()=>mostrarAbaMsg(true);
 function abrirMessengers(){
  fecharMenu();publicarPerfil();
  modoAtual="messengers";atualizarLogo();
  esconderTelas();$("telaMessengers").classList.remove("hidden");
  atualizarVoltar();
- $("statusMsgOnline").textContent="Salvo neste aparelho: contas criadas aqui se encontram e conversam.";
- renderMessengers();buscarPessoas()}
+ $("statusMsgOnline").textContent="Contas que já logaram neste aparelho/endereço ficam na aba Conheça melhor.";
+ mostrarAbaMsg(false)}
 function renderMessengers(){
  if(!usuario)return;
  const d=dadosMsg(),contas=ler("nav_contas",{});
@@ -712,14 +774,14 @@ function renderMessengers(){
   return `<div class="item" data-contato="${email}" style="display:flex;gap:10px;align-items:center">
   <img src="${c.foto||fotoGerada(c.nome)}" style="width:44px;height:44px;border-radius:50%;object-fit:cover">
   <div><b>${esc(c.nome)}</b><div class="small">${textoVisto(email)}</div></div></div>`}).join("")
-  :"<p class='small'>Nenhuma conversa ainda. Pesquisa uma pessoa aí em cima.</p>"}
+  :"<p class='small'>Nenhuma conversa ainda. Vai na aba Conheça melhor.</p>"}
 function buscarPessoas(){
  const termo=normalizar($("inputBuscaPessoa").value.trim());
- const contas=ler("nav_contas",{}),d=dadosMsg();
- const todos=Object.entries(contas).filter(([email])=>email!==usuario.email);
+ const todos=contasLogadas();
  if(!todos.length){
-  $("resultadoPessoas").innerHTML="<p class='small'>Só tem a tua conta cadastrada neste aparelho. Sai da conta, cria outra com outro email, depois volta pra tua e pesquisa.</p>";
-  return}
+  $("resultadoPessoas").innerHTML="<p class='small'>Só tem a tua conta neste aparelho/endereço. Emails salvos aqui: "
+   +(Object.keys(ler("nav_contas",{})).join(", ")||"nenhum")+"</p>";
+  renderConheca();return}
  const achados=todos
   .filter(([email,c])=>!termo
    ||normalizar(c.nome).includes(termo)
@@ -727,23 +789,20 @@ function buscarPessoas(){
   .sort((a,b)=>{
    const aComeca=normalizar(a[1].nome).startsWith(termo)?0:1;
    const bComeca=normalizar(b[1].nome).startsWith(termo)?0:1;
-   return aComeca-bComeca||a[1].nome.localeCompare(b[1].nome)});
+   return aComeca-bComeca||(b[1].visto||0)-(a[1].visto||0)});
  if(!achados.length){
   mostrarErro(503,"Pessoa não encontrada.",5);
-  $("resultadoPessoas").innerHTML="<p class='small'>ERRO 503: ninguém cadastrado com essa inicial/nome. Cadastrados aqui: "
-   +todos.map(([,c])=>esc(c.nome)).join(", ")+"</p>";return}
- $("resultadoPessoas").innerHTML="<p class='small'>"+achados.length+" pessoa(s) cadastrada(s):</p>"
-  +achados.map(([email,c])=>{
-  const jaAmigo=(d.amigos[usuario.email]||[]).includes(email);
-  const jaPediu=d.pedidos.some(p=>p.de===usuario.email&&p.para===email);
-  return `<div class="item" style="display:flex;gap:10px;align-items:center">
+  $("resultadoPessoas").innerHTML="<p class='small'>ERRO 503: ninguém com essa inicial/nome. No Conheça melhor tem: "
+   +todos.map(([,c])=>esc(c.nome)).join(", ")+"</p>";
+  renderConheca();return}
+ $("resultadoPessoas").innerHTML="<p class='small'>"+achados.length+" pessoa(s) pra conhecer:</p>"
+  +achados.map(([email,c])=>
+  `<div class="item" style="display:flex;gap:10px;align-items:center">
   <img src="${c.foto||fotoGerada(c.nome)}" style="width:46px;height:46px;border-radius:50%;object-fit:cover">
   <div style="flex:1"><b>${esc(c.nome)}</b><div class="small">${esc(email)} - ${textoVisto(email)}</div></div>
-  ${jaAmigo?`<button type="button" class="acao ativo" data-contato="${email}">Conversar</button>`
-   :jaPediu?"<span class='small'>Pedido enviado</span>"
-   :`<button type="button" class="acao" data-pedir="${email}">Pedir amizade</button>
-     <button type="button" class="acao ativo" data-contato="${email}">Conversar</button>`}
-  </div>`}).join("")}
+  ${botoesPessoa(email)}
+  </div>`).join("");
+ renderConheca()}
 $("btnBuscarPessoa").onclick=buscarPessoas;
 $("inputBuscaPessoa").addEventListener("input",buscarPessoas);
 $("inputBuscaPessoa").addEventListener("keydown",e=>{
@@ -752,8 +811,9 @@ $("telaMessengers").addEventListener("click",e=>{
  const d=dadosMsg();
  const pedir=e.target.closest("[data-pedir]");
  if(pedir){
-  d.pedidos.push({de:usuario.email,para:pedir.dataset.pedir});
-  salvarMsg(d);buscarPessoas();return}
+  if(!d.pedidos.some(p=>p.de===usuario.email&&p.para===pedir.dataset.pedir))
+   d.pedidos.push({de:usuario.email,para:pedir.dataset.pedir});
+  salvarMsg(d);buscarPessoas();renderMessengers();return}
  const aceitar=e.target.closest("[data-aceitar]");
  if(aceitar){
   const outro=aceitar.dataset.aceitar;
@@ -762,11 +822,11 @@ $("telaMessengers").addEventListener("click",e=>{
    const b=i===0?outro:usuario.email;
    if(!d.amigos[a])d.amigos[a]=[];
    if(!d.amigos[a].includes(b))d.amigos[a].push(b)});
-  salvarMsg(d);renderMessengers();return}
+  salvarMsg(d);renderMessengers();buscarPessoas();return}
  const recusar=e.target.closest("[data-recusar]");
  if(recusar){
   d.pedidos=d.pedidos.filter(p=>!(p.de===recusar.dataset.recusar&&p.para===usuario.email));
-  salvarMsg(d);renderMessengers();return}
+  salvarMsg(d);renderMessengers();buscarPessoas();return}
  const contato=e.target.closest("[data-contato]");
  if(contato)abrirConversaMsg(contato.dataset.contato)});
 const chaveChat=(a,b)=>[a,b].sort().join("|");
@@ -849,13 +909,13 @@ $("btnBloquear").onclick=()=>{
  const d=dadosMsg();
  d.bloqueados[usuario.email+"|"+contatoAtual]=true;
  salvarMsg(d);$("areaConversaMsg").classList.add("hidden");
- contatoAtual=null;renderMessengers()};
+ contatoAtual=null;renderMessengers();buscarPessoas()};
 $("btnExcluirContato").onclick=()=>{
  const d=dadosMsg();
  d.amigos[usuario.email]=(d.amigos[usuario.email]||[]).filter(e=>e!==contatoAtual);
  delete d.chats[chaveChat(usuario.email,contatoAtual)];
  salvarMsg(d);$("areaConversaMsg").classList.add("hidden");
- contatoAtual=null;renderMessengers()};
+ contatoAtual=null;renderMessengers();buscarPessoas()};
 $("btnSairMsg").onclick=irInicio;
 /* ===== IA PELO GROQ ===== */
 async function chamarGroq(modelo,mensagens){
@@ -1902,6 +1962,7 @@ $("btnLogin").onclick=()=>{
   contas[email].nome=nome;
   if(fotoEscolhida)contas[email].foto=fotoEscolhida;
  }else contas[email]={nome,senha:hashSenha(senha),foto:fotoEscolhida||fotoGerada(nome)};
+ contas[email].visto=Date.now();contas[email].logado=true;
  sal("nav_contas",contas);
  usuario={nome,email,foto:contas[email].foto||fotoGerada(nome)};
  sal("nav_usuario",usuario);
@@ -1933,6 +1994,9 @@ $("btnEntrarTopo").onclick=()=>{
   $("inputEmail").value=usuario.email||""}
  abrirLogin()};
 $("btnSair").onclick=()=>{
+ if(usuario){const contas=ler("nav_contas",{});
+  if(contas[usuario.email]){contas[usuario.email].logado=false;
+   contas[usuario.email].visto=Date.now();sal("nav_contas",contas)}}
  usuario=null;fotoEscolhida=null;localStorage.removeItem("nav_usuario");
  atualizarTopo();fecharMenu();abrirLogin()};
 $("btnNova").onclick=novaConversa;
