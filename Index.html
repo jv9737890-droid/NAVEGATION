@@ -57,7 +57,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .progresso{width:min(300px,78vw);height:9px;background:#1e293b;border-radius:20px;overflow:hidden}.progresso div{height:100%;width:0;background:#22d3ee}
 .nv-tela{padding:72px 12px 30px;max-width:1200px;margin:auto}.nv-topo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .nv-logo{display:flex;align-items:center;gap:9px;background:#1f1f1f;border:2px solid #ef4444;border-radius:16px;padding:7px 12px 7px 7px}
-.nv-logo-icone{width:42px;height:42px;border-radius:12px;background:#ef4444;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.nv-logo-icone{width:42px;height:42px;border-radius:12px;background:#ef4444;display:flex;align-items:center;justify-content:center;color:#fff}
 .nv-busca{flex:1;min-width:190px;display:flex}.nv-busca input{flex:1;min-width:0;background:#121212;border:1px solid #333;border-radius:24px 0 0 24px;color:#fff;padding:13px;outline:0}
 .nv-busca button{background:#222;border:1px solid #333;border-left:0;color:#fff;padding:0 13px}.nv-busca button:last-child{border-radius:0 24px 24px 0}
 .nv-select{background:#222;color:#fff;border:1px solid #333;border-radius:24px;padding:12px;max-width:190px}
@@ -101,7 +101,6 @@ body:has(#anuncioNV.ativo) .nv-tela{margin-left:124px}
 <div class="progresso"><div id="progGrafics"></div></div><div class="small" id="pctGrafics">0%</div></div>
 <div class="carregando" id="loadNV" style="background:#0f0f0f"><div style="font-weight:900;font-size:22px">NAVE<span style="color:#ef4444">VIDEO</span></div>
 <div class="spinner"></div><div class="small" id="txtLoadNV"></div></div>
-
 <div class="modal" id="modalFoto"><div class="modal-box" style="max-width:420px;text-align:center"><b>FOTO DE PERFIL</b>
 <div style="display:flex;gap:8px;margin:14px 0"><button class="principal" id="btnFotoGaleria" style="margin:0">Galeria</button>
 <button class="principal" id="btnFotoCamera" style="margin:0">Tirar agora</button></div>
@@ -110,11 +109,9 @@ body:has(#anuncioNV.ativo) .nv-tela{margin-left:124px}
 <input type="range" id="zoomFoto" min="1" max="3" step="0.01" value="1" style="width:100%;margin:14px 0;display:none">
 <p class="small">Arrasta pra posicionar, barrinha pro zoom.</p>
 <button class="principal hidden" id="btnSalvarFoto">Salvar foto</button><button class="ghost" id="btnFecharFoto">Cancelar</button></div></div>
-
 <div class="modal" id="modalPlayer"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>NAVEGATION PLAYER</b>
 <button class="icon-btn" id="btnFecharPlayer">X</button></div><div id="playerConteudo"></div></div></div>
-
 <div class="modal" id="modalLigacao"><div class="modal-box" style="max-width:520px;text-align:center">
 <b id="tituloLigacao">Ligação</b>
 <div style="position:relative;margin-top:12px">
@@ -129,9 +126,7 @@ body:has(#anuncioNV.ativo) .nv-tela{margin-left:124px}
 <button class="call-btn" id="btnVivaVoz">Viva-voz</button>
 <button class="call-btn" id="btnEfeito">Efeito: Normal</button>
 <button class="call-btn desligar" id="btnDesligar">Desligar</button>
-</div>
-<p class="small" id="statusLigacao"></p></div></div>
-
+</div><p class="small" id="statusLigacao"></p></div></div>
 <div class="overlay" id="overlay"></div>
 <div class="sidebar" id="sidebar">
 <div style="display:flex;justify-content:space-between;align-items:center">
@@ -143,7 +138,6 @@ body:has(#anuncioNV.ativo) .nv-tela{margin-left:124px}
 <button class="ghost" id="btnNova">Nova conversa</button>
 <h3 class="small">Conversas</h3><div id="listaConversas"></div>
 <button class="ghost" id="btnSair">Sair da conta</button></div>
-
 <div class="topo"><div style="display:flex;align-items:center;gap:6px">
 <button class="icon-btn" id="btnMenu">☰</button>
 <div class="logo" id="logoTopo"><span id="logoTexto">NAVEGATION<b>.</b></span></div></div>
@@ -151,17 +145,18 @@ body:has(#anuncioNV.ativo) .nv-tela{margin-left:124px}
 <button class="icon-btn" id="btnSom">Som</button>
 <button class="pill" id="btnEntrarTopo"><img id="fotoTopo" style="width:28px;height:28px;border-radius:50%;object-fit:cover;display:none"><span id="nomeTopo">Entrar</span></button>
 <input type="file" id="fileFoto" accept="image/*" style="display:none"></div></div>
-
 <div class="center" id="telaLogin"><div class="login-box">
-<div class="logo" style="font-size:26px;justify-content:center"><span>NAVEGATION<b>.</b></span></div><h2>Entrar na conta</h2>
+<div class="logo" style="font-size:26px;justify-content:center"><span>NAVEGATION<b>.</b></span></div><h2 id="tituloLogin">Entrar na conta</h2>
 <img id="fotoLogin" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #22d3ee;cursor:pointer">
-<p class="small">Toca na foto: galeria ou tirar agora. Ao logar, tu aparece no Conheça melhor dos outros, online e depois offline.</p>
+<p class="small">Toca na foto: galeria ou tirar agora. Ao logar, tu já aparece pra conversar e ligar, sem precisar sair e entrar de novo.</p>
+<div style="display:flex;gap:8px;margin:12px 0">
+<button class="aba ativa" id="abaEntrar">Entrar na conta</button>
+<button class="aba" id="abaCriar">Criar conta</button></div>
 <input class="campo" id="inputNome" placeholder="Teu nome">
 <input class="campo" id="inputEmail" type="email" placeholder="Teu email">
-<div style="display:flex;gap:6px;align-items:center"><input class="campo" id="inputSenha" type="password" placeholder="Tua senha (mínimo 4)" style="flex:1">
+<div style="display:flex;gap:6px;align-items:center"><input class="campo" id="inputSenha" type="password" placeholder="Tua senha" style="flex:1">
 <button class="icon-btn" id="btnVerSenha">Ver</button></div>
 <button class="principal" id="btnLogin">Entrar</button><p class="small" id="statusLogin"></p></div></div>
-
 <div class="center hidden" id="telaPrincipal"><h1 style="font-weight:400" id="tituloPrincipal">Como posso ajudar?</h1>
 <form class="buscador" id="formGrande"><div class="menu" id="menuGrande">
 <button type="button" data-arquivo="image/*" data-destino="chat">Enviar Foto</button>
@@ -185,9 +180,7 @@ body:has(#anuncioNV.ativo) .nv-tela{margin-left:124px}
 <button class="acao" data-camera="1" data-destino="grafics">Fazer Foto Agora</button></div>
 <div id="areaAnexoGrafics"></div><button class="principal" id="btnComparar">Comparar</button>
 <div class="small" id="statusGrafics" style="color:#22d3ee;font-weight:900"></div><div id="resultadoGrafics"></div></div></div>
-
 <div class="wrap hidden" id="wrap"><div id="areaChat"></div></div>
-
 <div class="nv-tela hidden" id="telaNaveVideo"><div class="nv-topo">
 <div class="nv-logo"><div class="nv-logo-icone">▶</div>
 <div><b>NAVE<span style="color:#ef4444">VIDEO</span></b><div class="small" id="nomeRedeNV">YouTube</div></div></div>
@@ -204,7 +197,6 @@ body:has(#anuncioNV.ativo) .nv-tela{margin-left:124px}
 <div class="small" id="statusNV" style="color:#22d3ee;font-weight:900"></div>
 <div class="nv-grid" id="resultadosNV"></div>
 <button class="ghost hidden" id="btnMaisNV">Carregar mais</button></div>
-
 <div class="msg-tela hidden" id="telaMessengers">
 <div style="display:flex;gap:10px;align-items:center"><h2 style="flex:1;margin:0">NAVEGATION <span style="color:#c084fc">MESSENGERS</span></h2>
 <button class="pill" id="btnSairMsg">Voltar</button></div><p class="small" id="statusMsgOnline"></p>
@@ -227,7 +219,6 @@ body:has(#anuncioNV.ativo) .nv-tela{margin-left:124px}
 <div style="display:flex;gap:8px"><input id="inputMensagem" class="campo" style="flex:1" placeholder="Mensagem">
 <button class="acao" id="btnAudioMsg">Áudio</button>
 <button class="acao ativo" id="btnEnviarMsg">Enviar</button></div></div></div>
-
 <div class="barra" id="barra"><form class="buscador" id="formBaixo"><div class="menu" id="menuBaixo">
 <button type="button" data-arquivo="image/*" data-destino="chat">Enviar Foto</button>
 <button type="button" data-arquivo="*/*" data-destino="chat">Enviar Arquivo</button>
@@ -239,17 +230,15 @@ body:has(#anuncioNV.ativo) .nv-tela{margin-left:124px}
 <option value="web">WEB / Google</option><option value="tempo">Tempo</option></select>
 <button type="button" class="icon-btn" id="btnVozBaixo">Mic</button>
 <button class="icon-btn send">↑</button></form></div>
-
 <div class="erro" id="erroToast"><b id="erroTitulo"></b><div id="erroTexto"></div></div>
 <input type="file" id="fileInput" style="display:none">
 <div id="anunciosBaixo"><div class="anuncio-app ativo" id="anuncioAI"></div>
 <div class="anuncio-app" id="anuncioGrafics"></div><div class="anuncio-app" id="anuncioNV"></div></div>
-
 <script>
 function montarAnuncios(){
- function frame(codigo){var f=document.createElement("iframe");f.setAttribute("scrolling","no");
+ function frame(c){var f=document.createElement("iframe");f.setAttribute("scrolling","no");
   f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
-  f.srcdoc="<!DOCTYPE html><html><head><meta charset='utf-8'><style>html,body{margin:0;overflow:hidden;background:#1a1a1a;display:flex;justify-content:center}</style></head><body>"+codigo+"</body></html>";return f}
+  f.srcdoc="<!DOCTYPE html><html><head><meta charset='utf-8'><style>html,body{margin:0;overflow:hidden;background:#1a1a1a;display:flex;justify-content:center}</style></head><body>"+c+"</body></html>";return f}
  var ai=document.getElementById("anuncioAI"),gr=document.getElementById("anuncioGrafics"),nv=document.getElementById("anuncioNV");
  if(ai&&!ai.children.length)ai.appendChild(frame('<script data-cfasync="false" src="https://afders.org/1/2d6426ddc9d3d2e23fe6067ed0ef26bc"><\/script>'));
  if(gr&&!gr.children.length)gr.appendChild(frame('<script>atOptions={"key":"7b796c9d51841cd596fb29681c3f11c2","format":"iframe","height":90,"width":728,"params":{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/7b796c9d51841cd596fb29681c3f11c2"><\/script>'));
@@ -269,7 +258,7 @@ function formatar(t){return esc(semEmoji(t)).replace(/\*\*([^*]+)\*\*/g,"<span c
 function norm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/^@/,"").replace(/[^a-z0-9]/g,"")}
 function fotoGerada(n){return "https://api.dicebear.com/9.x/initials/svg?seed="+encodeURIComponent(n||"N")+"&backgroundColor=1d4ed8,164e63,7f1d1d"}
 var usuario=ler("nav_usuario",null),conversas=ler("nav_conversas",[]),cid=null,anexoAtual=null,destinoAnexo="chat",
-som=ler("nav_som",true),appGrafics=false,modoAtual="ai",contato=null,playerAtual=null,historico=[],ultimaExplicacao="";
+som=ler("nav_som",true),appGrafics=false,modoAtual="ai",contato=null,playerAtual=null,historico=[],ultimaExplicacao="",modoLogin="entrar";
 var gun=null;
 try{gun=Gun({peers:["https://peer.wallie.io/gun","https://relay.peer.ooo/gun","https://gun-manhattan.herokuapp.com/gun","https://gun.defucc.me/gun","https://shogun-relay.scobrudot.dev/gun"],localStorage:false})}catch(e){}
 var NS=["navigation_messengers_v3","navigation_messengers_v2"];
@@ -400,17 +389,42 @@ $("btnSalvarFoto").onclick=function(){if(!corte.img)return;
  $("modalFoto").classList.remove("show");topo()};
 function hash(s){var h=0,t="nav_"+s;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return String(h)}
 $("btnVerSenha").onclick=function(){var c=$("inputSenha");c.type=c.type==="password"?"text":"password"};
+function trocarLogin(modo){
+ modoLogin=modo;
+ $("abaEntrar").classList.toggle("ativa",modo==="entrar");
+ $("abaCriar").classList.toggle("ativa",modo==="criar");
+ $("tituloLogin").textContent=modo==="entrar"?"Entrar na conta":"Criar conta";
+ $("btnLogin").textContent=modo==="entrar"?"Entrar":"Criar conta e entrar";
+ $("inputNome").placeholder=modo==="entrar"?"Teu nome":"Cria um nome pra tua conta";
+ $("inputSenha").placeholder=modo==="entrar"?"Tua senha":"Cria uma senha (mínimo 4)";
+ $("statusLogin").textContent=modo==="entrar"
+  ?"Coloca nome, e-mail e senha da conta que tu já criou."
+  :"Preenche tudo e toca em Criar conta. Depois é só entrar com o mesmo e-mail e senha."}
+$("abaEntrar").onclick=function(){trocarLogin("entrar")};
+$("abaCriar").onclick=function(){trocarLogin("criar")};
 $("btnLogin").onclick=function(){destravar();
- var nome=$("inputNome").value.trim(),email=$("inputEmail").value.trim().toLowerCase(),senha=$("inputSenha").value;
+ var nome=$("inputNome").value.trim(),email=$("inputEmail").value.trim().toLowerCase(),
+ senha=$("inputSenha").value,contas=ler("nav_contas",{});
  if(!nome)return $("statusLogin").textContent="Coloca teu nome.";
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return $("statusLogin").textContent="Coloca um email válido.";
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return $("statusLogin").textContent="Coloca um e-mail válido.";
  if(senha.length<4)return $("statusLogin").textContent="Senha mínimo 4 caracteres.";
- var contas=ler("nav_contas",{});
- if(contas[email]&&contas[email].senha&&contas[email].senha!==hash(senha))
-  return $("statusLogin").textContent="Senha errada pra esse email.";
- contas[email]={nome:nome,senha:hash(senha),foto:fotoEscolhida||(contas[email]&&contas[email].foto)||fotoGerada(nome),visto:Date.now(),logado:true};
- sal("nav_contas",contas);usuario={nome:nome,email:email,foto:contas[email].foto};sal("nav_usuario",usuario);
- $("inputSenha").value="";topo();publicarPerfil(true);ouvirTudo();ouvirChamadas();irInicio()};
+ if(modoLogin==="criar"&&contas[email]&&contas[email].senha)
+  return $("statusLogin").textContent="Já existe conta com esse e-mail. Toca em Entrar na conta.";
+ if(modoLogin==="entrar"&&(!contas[email]||!contas[email].senha))
+  return $("statusLogin").textContent="Conta não achada neste aparelho. Toca em Criar conta primeiro.";
+ if(modoLogin==="entrar"&&contas[email].senha!==hash(senha))
+  return $("statusLogin").textContent="Senha errada pra esse e-mail.";
+ contas[email]={nome:nome,senha:hash(senha),
+  foto:fotoEscolhida||(contas[email]&&contas[email].foto)||fotoGerada(nome),
+  visto:Date.now(),logado:true};
+ sal("nav_contas",contas);
+ usuario={nome:nome,email:email,foto:contas[email].foto};sal("nav_usuario",usuario);
+ $("inputSenha").value="";topo();
+ publicarPerfil(true);ouvirTudo();ouvirChamadas();irInicio();
+ setTimeout(function(){publicarPerfil(true);ouvirTudo();ouvirChamadas()},800);
+ setTimeout(function(){publicarPerfil(true)},2500);
+ if(modoLogin==="criar")setTimeout(function(){
+  alert("Conta criada, "+nome+". Tu já aparece pra conversar e ligar, sem sair e entrar de novo.")},300)};
 ["inputNome","inputEmail","inputSenha"].forEach(function(id){
  $(id).addEventListener("keydown",function(e){if(e.key==="Enter")$("btnLogin").click()})});
 $("btnSair").onclick=function(){usuario=null;fotoEscolhida=null;localStorage.removeItem("nav_usuario");
@@ -1194,7 +1208,7 @@ $("resultadosNV").addEventListener("keydown",function(e){
  sal("nav_nv_comentarios",todos);
  card.querySelector(".comentarios-nv").innerHTML=todos[item.url].map(function(c){
   return "<div style='display:flex;gap:7px;align-items:center;margin-top:6px'>"
-  +(c.foto?"<img src='"+c.foto+"' style='width:24px;height:24px;border-radius:50%;object-fit:cover'>":"")
+  +(c.foto?"<img src='"+c.foto+"'style='width:24px;height:24px;border-radius:50%;object-fit:cover'>":"")
   +"<span><b>"+esc(c.nome)+":</b> "+esc(semEmoji(c.texto))+"</span></div>"}).join("");
  e.target.value=""});
 document.addEventListener("click",async function(e){
@@ -1277,17 +1291,31 @@ function salvarMsg(d){sal("nav_messengers",d)}
 function chaveEmail(e){return encodeURIComponent(e).replace(/\./g,"%2E")}
 function chaveChat(a,b){return [a,b].sort().join("|")}
 var ultimoPublish=0,pessoasOnline={},buscaMsgTimer=null;
+var PERFIS_OFICIAIS=[
+ {nome:"NAVEGATION Oficial",email:"oficial@navigation.app",oficial:true,
+  foto:"https://ui-avatars.com/api/?name=N&background=164e63&color=22d3ee&size=256&bold=true",
+  resposta:"Oi, eu sou o NAVEGATION Oficial. Me pergunta qualquer coisa ou pede ajuda com o app."},
+ {nome:"NAVEGATION GRAFICS",email:"grafics@navigation.app",oficial:true,
+  foto:"https://ui-avatars.com/api/?name=G&background=1d4ed8&color=fff&size=256&bold=true",
+  resposta:"Oi, aqui é o GRAFICS. Quer comparar quem? Abre o menu e toca em NAVEGATION GRAFICS."},
+ {nome:"NAVEVIDEO Oficial",email:"navevideo@navigation.app",oficial:true,
+  foto:"https://ui-avatars.com/api/?name=NV&background=dc2626&color=fff&size=256&bold=true",
+  resposta:"Oi, aqui é o NAVEVIDEO. Quer ver vídeo de quem? Abre o menu e toca em NAVEVIDEO."},
+ {nome:"Suporte NAVEGATION",email:"suporte@navigation.app",oficial:true,
+  foto:"https://ui-avatars.com/api/?name=S&background=581c87&color=fff&size=256&bold=true",
+  resposta:"Oi, suporte do NAVEGATION aqui. Me conta o que deu errado que eu te ajudo."}];
 function registroPessoas(){return ler("nav_pessoas_conhecidas",{})}
 function registrarPessoa(p){
  if(!p||!p.email||!p.nome)return;
  var email=String(p.email).toLowerCase(),reg=registroPessoas(),atual=reg[email];
  if(!atual||(p.visto||0)>=(atual.visto||0)){
-  reg[email]={nome:p.nome,email:email,foto:p.foto||fotoGerada(p.nome),visto:p.visto||Date.now()};
+  reg[email]={nome:p.nome,email:email,foto:p.foto||fotoGerada(p.nome),visto:p.visto||Date.now(),oficial:!!p.oficial};
   sal("nav_pessoas_conhecidas",reg)}}
 function sincronizarRegistro(){
  Object.entries(ler("nav_contas",{})).forEach(function(par){
   if(par[1]&&par[1].nome)registrarPessoa({nome:par[1].nome,email:par[0],foto:par[1].foto,visto:par[1].visto})});
- Object.values(pessoasOnline).forEach(registrarPessoa)}
+ Object.values(pessoasOnline).forEach(registrarPessoa);
+ PERFIS_OFICIAIS.forEach(function(p){p.visto=Date.now();pessoasOnline[p.email]=p;registrarPessoa(p)})}
 setInterval(sincronizarRegistro,3000);
 function publicarPerfil(forcar){
  if(!usuario)return;
@@ -1299,13 +1327,17 @@ function publicarPerfil(forcar){
  sal("nav_contas",contas);
  pessoasOnline[usuario.email]={nome:usuario.nome,email:usuario.email,foto:contas[usuario.email].foto,visto:Date.now()};
  registrarPessoa(pessoasOnline[usuario.email]);
- if(gun&&(forcar||Date.now()-ultimoPublish>4000)){
+ if(gun&&(forcar||Date.now()-ultimoPublish>2500)){
   ultimoPublish=Date.now();
   var dados={nome:usuario.nome,email:usuario.email,
    foto:usuario.foto&&usuario.foto.length<30000?usuario.foto:fotoGerada(usuario.nome),visto:Date.now()};
   gunGet("profiles").forEach(function(no){no.get(chaveEmail(usuario.email)).put(dados)})}}
-setInterval(function(){if(usuario)publicarPerfil(false)},5000);
+setInterval(function(){if(usuario)publicarPerfil(false)},4000);
+document.addEventListener("visibilitychange",function(){
+ if(!document.hidden&&usuario){publicarPerfil(true);ouvirTudo();ouvirChamadas()}});
 function textoVisto(email){
+ var oficial=PERFIS_OFICIAIS.some(function(p){return p.email===email});
+ if(oficial)return "online agora - perfil oficial";
  var c=pessoasOnline[email]||registroPessoas()[email]||ler("nav_contas",{})[email];
  if(!c||!c.visto)return "ainda não entrou / offline";
  var min=Math.floor((Date.now()-c.visto)/60000);
@@ -1317,7 +1349,8 @@ function textoVisto(email){
 function contasLogadas(){
  publicarPerfil(false);sincronizarRegistro();
  var mapa={};
- Object.values(registroPessoas()).forEach(function(p){mapa[p.email]=p});
+ PERFIS_OFICIAIS.forEach(function(p){mapa[p.email]=p});
+ Object.values(registroPessoas()).forEach(function(p){if(!mapa[p.email])mapa[p.email]=p});
  Object.entries(ler("nav_contas",{})).forEach(function(par){
   if(par[1]&&par[1].nome&&(!mapa[par[0]]||(par[1].visto||0)>=(mapa[par[0]].visto||0)))
    mapa[par[0]]={nome:par[1].nome,email:par[0],foto:par[1].foto,visto:par[1].visto||0}});
@@ -1326,8 +1359,9 @@ function contasLogadas(){
  return Object.values(mapa)
   .filter(function(p){return usuario&&p.email!==usuario.email})
   .sort(function(a,b){
-   var ao=Date.now()-(a.visto||0)<120000?0:1,bo=Date.now()-(b.visto||0)<120000?0:1;
-   return ao-bo||(b.visto||0)-(a.visto||0)})
+   var ao=a.oficial?0:1,bo=b.oficial?0:1;
+   var aOn=Date.now()-(a.visto||0)<120000?0:1,bOn=Date.now()-(b.visto||0)<120000?0:1;
+   return ao-bo||aOn-bOn||(b.visto||0)-(a.visto||0)})
   .map(function(p){return[p.email,p]})}
 function botoesPessoa(email){
  var d=dadosMsg();
@@ -1339,8 +1373,9 @@ function botoesPessoa(email){
  if(jaPediu)return "<span class='small'>Pedido enviado</span><button class='acao ativo' data-contato='"+email+"'>Conversar</button>";
  return "<button class='acao' data-pedir='"+email+"'>Pedir amizade</button><button class='acao ativo' data-contato='"+email+"'>Conversar</button>"}
 function cardPessoa(email,c){
- var online=c.visto&&Date.now()-c.visto<120000;
+ var online=c.oficial||(c.visto&&Date.now()-c.visto<120000);
  return "<div class='pessoa'><img src='"+(c.foto||fotoGerada(c.nome))+"'>"
+ +(c.oficial?"<div class='small' style='color:#22d3ee;font-weight:900;margin-top:8px'>PERFIL OFICIAL DO NAVEGATION</div>":"")
  +"<h3 style='margin:10px 0 2px'>"+esc(c.nome)+"</h3><div class='small'>"+esc(email)+"</div>"
  +"<div class='small' style='margin:6px 0'><span class='dot' style='background:"+(online?"#22c55e":"#666")+"'></span>"
  +(online?"online agora":textoVisto(email))+"</div>"
@@ -1350,15 +1385,17 @@ function renderConheca(){
  var termo=norm($("inputBuscaPessoa").value),todas=contasLogadas();
  var pessoas=todas.filter(function(par){
   return !termo||norm(par[1].nome).includes(termo)||norm(par[0]).includes(termo)});
- var online=pessoas.filter(function(par){return Date.now()-(par[1].visto||0)<120000});
- var offline=pessoas.filter(function(par){return Date.now()-(par[1].visto||0)>=120000});
+ var oficiais=pessoas.filter(function(par){return par[1].oficial});
+ var online=pessoas.filter(function(par){return !par[1].oficial&&Date.now()-(par[1].visto||0)<120000});
+ var offline=pessoas.filter(function(par){return !par[1].oficial&&Date.now()-(par[1].visto||0)>=120000});
  $("statusConheca").textContent=todas.length
-  ?todas.length+" pessoa(s) já entraram na plataforma. Recomendadas pra ti, online primeiro:"
-  :"Procurando quem já entrou na plataforma... deixa aberto, atualiza sozinho.";
+  ?todas.length+" perfil(is) recomendados pra ti: oficiais primeiro, depois quem entrou, online e offline."
+  :"Procurando quem já entrou na plataforma...";
  $("listaConheca").innerHTML=
-  (online.length?"<h3>Online agora</h3>"+online.map(function(par){return cardPessoa(par[0],par[1])}).join(""):"")
+  (oficiais.length?"<h3>Perfis oficiais do NAVEGATION</h3>"+oficiais.map(function(par){return cardPessoa(par[0],par[1])}).join(""):"")
+  +(online.length?"<h3>Online agora</h3>"+online.map(function(par){return cardPessoa(par[0],par[1])}).join(""):"")
   +(offline.length?"<h3>Offline, mas já entraram</h3>"+offline.map(function(par){return cardPessoa(par[0],par[1])}).join(""):"")
-  +(!pessoas.length?"<p class='small'>Ninguém com essa busca. Digita o e-mail completo da pessoa pra achar ela.</p>":"")}
+  +(!pessoas.length?"<p class='small'>Ninguém com essa busca. Digita o e-mail completo.</p>":"")}
 function buscarPessoas(){
  if(!usuario)return;
  publicarPerfil(true);ouvirTudo();sincronizarRegistro();
@@ -1367,28 +1404,28 @@ function buscarPessoas(){
    return !termo||norm(par[1].nome).includes(termo)||norm(par[0]).includes(termo)})
   .sort(function(a,b){
    var ae=a[0]===bruto?0:1,be=b[0]===bruto?0:1;
+   var ao=a[1].oficial?0:1,bo=b[1].oficial?0:1;
    var ac=norm(a[1].nome).startsWith(termo)?0:1,bc=norm(b[1].nome).startsWith(termo)?0:1;
-   return ae-be||ac-bc||(b[1].visto||0)-(a[1].visto||0)});
+   return ae-be||ao-bo||ac-bc||(b[1].visto||0)-(a[1].visto||0)});
  var html="";
  if(achados.length){
-  html="<p class='small'>"+achados.length+" pessoa(s) encontrada(s), online e offline:</p>"
+  html="<p class='small'>"+achados.length+" pessoa(s) recomendada(s), oficiais, online e offline:</p>"
   +achados.map(function(par){var email=par[0],c=par[1];
-   var online=c.visto&&Date.now()-c.visto<120000;
+   var online=c.oficial||(c.visto&&Date.now()-c.visto<120000);
    return "<div class='item' style='display:flex;gap:10px;align-items:center'>"
    +"<img src='"+(c.foto||fotoGerada(c.nome))+"' style='width:46px;height:46px;border-radius:50%;object-fit:cover'>"
-   +"<div style='flex:1'><b>"+esc(c.nome)+"</b><div class='small'>"
-   +"<span class='dot' style='background:"+(online?"#22c55e":"#666")+"'></span>"
+   +"<div style='flex:1'><b>"+esc(c.nome)+"</b>"
+   +(c.oficial?" <span class='small' style='color:#22d3ee;font-weight:900'>OFICIAL</span>":"")
+   +"<div class='small'><span class='dot' style='background:"+(online?"#22c55e":"#666")+"'></span>"
    +esc(email)+" - "+(online?"online agora":textoVisto(email))+"</div></div>"
    +botoesPessoa(email)+"</div>"}).join("")}
  if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(bruto)&&bruto!==usuario.email
     &&!achados.some(function(par){return par[0]===bruto})){
   var nomeEmail=bruto.split("@")[0];
   registrarPessoa({nome:nomeEmail,email:bruto,foto:fotoGerada(nomeEmail),visto:0});
-  html+="<p class='small'>Essa pessoa ainda não apareceu online pra ti, mas pelo e-mail dá pra chamar:</p>"
+  html+="<p class='small'>Ainda não apareceu online pra ti, mas pelo e-mail dá pra chamar e ligar quando entrar:</p>"
    +cardPessoa(bruto,{nome:nomeEmail,foto:fotoGerada(nomeEmail),visto:0})}
- if(!html)html=todos.length
-  ?"<p class='small'>Ninguém com essa busca. Digita o nome, o começo do nome ou o e-mail completo.</p>"
-  :"<p class='small'>Procurando pessoas que já entraram... deixa aberto, atualiza sozinho.</p>";
+ if(!html)html="<p class='small'>Ninguém com essa busca. Digita nome ou e-mail completo.</p>";
  $("resultadoPessoas").innerHTML=html;
  renderConheca()}
 function renderMessengers(){
@@ -1417,9 +1454,10 @@ function mostrarAbaMsg(conheca){
 $("abaConversas").onclick=function(){mostrarAbaMsg(false)};
 $("abaConheca").onclick=function(){mostrarAbaMsg(true)};
 function abrirMessengers(){
- fecharMenu();publicarPerfil(true);ouvirTudo();modoAtual="messengers";atualizarLogo();esconder();
+ fecharMenu();publicarPerfil(true);ouvirTudo();ouvirChamadas();
+ modoAtual="messengers";atualizarLogo();esconder();
  $("telaMessengers").classList.remove("hidden");
- $("statusMsgOnline").textContent="Quem já entrou aparece aqui e no Conheça melhor, online ou offline. Busca pelo nome ou e-mail completo.";
+ $("statusMsgOnline").textContent="Tu já está visível pra conversar e ligar. Oficiais no topo, depois quem entrou, online ou offline.";
  mostrarAbaMsg(false);
  clearInterval(buscaMsgTimer);
  buscaMsgTimer=setInterval(function(){
@@ -1460,7 +1498,7 @@ $("telaMessengers").addEventListener("click",function(e){
  if(contatoClicado)abrirConversaMsg(contatoClicado.dataset.contato)});
 var ouvindoChats={};
 function abrirConversaMsg(email){
- contato=email;
+ contato=email;publicarPerfil(true);ouvirChamadas();
  var c=pessoasOnline[email]||registroPessoas()[email]||ler("nav_contas",{})[email]||{nome:email};
  $("areaConversaMsg").classList.remove("hidden");
  $("fotoContato").src=c.foto||fotoGerada(c.nome);
@@ -1509,7 +1547,18 @@ function enviarMensagemMsg(texto,audio){
  salvarMsg(d);publicarPerfil(true);renderMensagens();renderMessengers();
  if(gun)gunGet("chats").forEach(function(no){
   no.get(chave).get(m.id).put({id:m.id,de:m.de,texto:m.texto,
-   audio:audio&&audio.length<400000?audio:"",quando:m.quando})})}
+   audio:audio&&audio.length<400000?audio:"",quando:m.quando})});
+ var oficial=PERFIS_OFICIAIS.find(function(p){return p.email===destino});
+ if(oficial)setTimeout(async function(){
+  var resposta=oficial.resposta;
+  try{resposta=await conversar("Você é o perfil oficial "+oficial.nome
+   +" do app NAVEGATION, no Messengers. Responda curto, português, sem emojis. Usuário: "+(texto||"mandou um áudio"))}
+  catch(e){}
+  var dd=dadosMsg();
+  if(!dd.chats[chave])dd.chats[chave]=[];
+  dd.chats[chave].push({id:"oficial"+Date.now(),de:destino,texto:resposta,audio:"",quando:Date.now()});
+  salvarMsg(dd);
+  if(contato===destino)renderMensagens()},1200)}
 $("btnEnviarMsg").onclick=function(){
  var texto=$("inputMensagem").value.trim();
  if(!texto)return;$("inputMensagem").value="";enviarMensagemMsg(texto)};
@@ -1521,13 +1570,14 @@ $("btnAudioMsg").onclick=async function(){
   var fluxo=await navigator.mediaDevices.getUserMedia({audio:true});
   pedacosAudio=[];gravadorAudio=new MediaRecorder(fluxo);
   gravadorAudio.ondataavailable=function(e){pedacosAudio.push(e.data)};
-  gravadorAudio.onstop=function(){
+  gravadorAudio.onstop=async function(){
    fluxo.getTracks().forEach(function(t){t.stop()});
    $("btnAudioMsg").classList.remove("ouvindo");
    var r=new FileReader();
    r.onload=function(){enviarMensagemMsg("",r.result)};
    r.readAsDataURL(new Blob(pedacosAudio,{type:"audio/webm"}));
-   gravadorAudio=null};
+   gravadorAudio=null;
+   if(pc)await garantirMidiaChamada(true)};
   gravadorAudio.start();
   $("btnAudioMsg").classList.add("ouvindo");
  }catch(e){alert("Microfone negado pra gravar áudio.")}};
@@ -1545,9 +1595,11 @@ $("btnExcluirContato").onclick=function(){
  delete d.chats[chaveChat(usuario.email,contato)];salvarMsg(d);
  $("areaConversaMsg").classList.add("hidden");contato=null;renderMessengers();buscarPessoas()};
 
-/* LIGAÇÃO COM VOZ, MUTAR, VIVA-VOZ E EFEITOS */
-var pc=null,fluxoLocal=null,fluxoCanvas=null,chamadaTratada="",
- mutado=false,cameraLigada=true,vivaVoz=false,efeitoIdx=0,desenhoAtivo=false;
+/* LIGAÇÃO: voz, mutar, viva-voz, efeitos e recuperação de mic/câmera */
+var pc=null,fluxoLocal=null,fluxoCanvas=null,chamadaTratada="",outroChamada=null,
+ mutado=false,cameraLigada=true,vivaVoz=false,efeitoIdx=0,desenhoAtivo=false,
+ senderAudio=null,senderVideo=null,vigiaChamada=null,recuperando=false,
+ ultimoTempoVideo=-1,vezesVideoParado=0;
 var EFEITOS=[
  {nome:"Normal",filtro:"none",extra:""},
  {nome:"Beleza",filtro:"brightness(1.15) contrast(1.05) saturate(1.25)",extra:"brilho"},
@@ -1555,7 +1607,7 @@ var EFEITOS=[
  {nome:"Sepia",filtro:"sepia(.85) contrast(1.1)",extra:""},
  {nome:"Neon",filtro:"saturate(2.4) hue-rotate(35deg) contrast(1.2)",extra:"neon"},
  {nome:"Invertido",filtro:"invert(1) hue-rotate(180deg)",extra:""},
- {nome:"Desenho",filtro:"contrast(1.7) saturate(1.8) brightness(1.08)",extra:"bordas"},
+ {nome:"Desenho",filtro:"contrast(1.7) saturate(1.8) brightness(1.08)",extra:""},
  {nome:"Fundo roxo",filtro:"saturate(1.35)",extra:"fundo"},
  {nome:"Zoom cara",filtro:"brightness(1.08)",extra:"zoom"}];
 function atualizarBotoesChamada(){
@@ -1571,7 +1623,7 @@ function desenharEfeito(){
  if(!desenhoAtivo)return;
  var video=$("videoLocal"),canvas=$("canvasLocal"),ctx=canvas.getContext("2d"),ef=EFEITOS[efeitoIdx];
  ctx.save();
- if(ef.extra==="fundo"){
+ if(ef.extra==="fundo"&&cameraLigada){
   var grad=ctx.createLinearGradient(0,0,640,480);
   grad.addColorStop(0,"#581c87");grad.addColorStop(1,"#0ea5e9");
   ctx.fillStyle=grad;ctx.fillRect(0,0,640,480);
@@ -1581,64 +1633,135 @@ function desenharEfeito(){
   ctx.filter="none";ctx.fillStyle="#111";ctx.fillRect(0,0,640,480);
   ctx.fillStyle="#fff";ctx.font="900 34px Arial";ctx.textAlign="center";
   ctx.fillText(usuario?usuario.nome:"Câmera desligada",320,250)}
- else if(video.readyState>=2){
+ else if(video.readyState>=2&&video.videoWidth>0){
   if(ef.extra==="zoom")ctx.drawImage(video,video.videoWidth*.22,video.videoHeight*.08,
    video.videoWidth*.56,video.videoHeight*.56,0,0,640,480);
   else ctx.drawImage(video,0,0,640,480)}
+ else{
+  ctx.filter="none";ctx.fillStyle="#1a1a1a";ctx.fillRect(0,0,640,480);
+  ctx.fillStyle="#22d3ee";ctx.font="900 28px Arial";ctx.textAlign="center";
+  ctx.fillText("Ligando câmera...",320,250)}
  ctx.restore();
  if(ef.extra==="neon"&&cameraLigada){
   ctx.strokeStyle="#22d3ee";ctx.lineWidth=14;ctx.strokeRect(7,7,626,466);
   ctx.strokeStyle="#e879f9";ctx.lineWidth=5;ctx.strokeRect(20,20,600,440)}
  if(ef.extra==="brilho"&&cameraLigada){
   ctx.fillStyle="rgba(255,255,255,.10)";ctx.fillRect(0,0,640,480)}
+ if(mutado){
+  ctx.fillStyle="rgba(239,68,68,.92)";ctx.fillRect(0,430,640,50);
+  ctx.fillStyle="#fff";ctx.font="900 26px Arial";ctx.textAlign="center";
+  ctx.fillText("MICROFONE MUTADO",320,464)}
  requestAnimationFrame(desenharEfeito)}
 async function aplicarVivaVoz(){
- var audios=[$("audioRemoto"),$("videoRemoto")];
- for(var el of audios){
+ for(var el of [$("audioRemoto"),$("videoRemoto")]){
   el.volume=vivaVoz?1:.65;el.muted=false;
-  if(el.setSinkId){
-   try{
-    var aparelhos=await navigator.mediaDevices.enumerateDevices();
-    var saidas=aparelhos.filter(function(d){return d.kind==="audiooutput"});
-    var alvo=vivaVoz
-     ?saidas.find(function(d){return /speaker|alto|loud/i.test(d.label)})
-     :saidas.find(function(d){return /earpiece|receiver|fone/i.test(d.label)});
-    await el.setSinkId(alvo?alvo.deviceId:"default");
-   }catch(e){}}}
+  if(el.setSinkId){try{
+   var aparelhos=await navigator.mediaDevices.enumerateDevices();
+   var saidas=aparelhos.filter(function(d){return d.kind==="audiooutput"});
+   var alvo=vivaVoz
+    ?saidas.find(function(d){return /speaker|alto|loud/i.test(d.label)})
+    :saidas.find(function(d){return /earpiece|receiver|fone/i.test(d.label)});
+   await el.setSinkId(alvo?alvo.deviceId:"default");
+  }catch(e){}}}
  $("statusLigacao").textContent=vivaVoz
   ?"Viva-voz ligado, som no alto-falante."
-  :"Viva-voz desligado. Se o aparelho não trocar sozinho, tira do ouvido que o som sai normal."}
-$("btnMutar").onclick=function(){
+  :"Viva-voz desligado."}
+function trilhaViva(t){return t&&t.readyState==="live"&&!t.muted}
+async function pegarMidia(){
+ return navigator.mediaDevices.getUserMedia({
+  audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},
+  video:{width:{ideal:640},height:{ideal:480},facingMode:"user"}})}
+async function garantirMidiaChamada(forcar){
+ if(!pc||recuperando)return;
+ var audio=fluxoLocal&&fluxoLocal.getAudioTracks()[0];
+ var video=fluxoLocal&&fluxoLocal.getVideoTracks()[0];
+ var precisaAudio=!mutado&&(!trilhaViva(audio)||forcar&&audio&&audio.readyState!=="live");
+ var precisaVideo=cameraLigada&&(!trilhaViva(video)||$("videoLocal").readyState<2);
+ if(!precisaAudio&&!precisaVideo){
+  if(audio)audio.enabled=!mutado;
+  if(video)video.enabled=cameraLigada;
+  return}
+ recuperando=true;
+ try{
+  $("statusLigacao").textContent="Recuperando microfone/câmera...";
+  var novo=await pegarMidia();
+  if(!fluxoLocal)fluxoLocal=new MediaStream();
+  if(precisaAudio){
+   var novoAudio=novo.getAudioTracks()[0];
+   if(audio){fluxoLocal.removeTrack(audio);try{audio.stop()}catch(e){}}
+   novoAudio.enabled=!mutado;fluxoLocal.addTrack(novoAudio);
+   vigiarTrilha(novoAudio);
+   if(senderAudio)await senderAudio.replaceTrack(novoAudio);
+   else senderAudio=pc.addTrack(novoAudio,fluxoLocal)}
+  else novo.getAudioTracks().forEach(function(t){t.stop()});
+  if(precisaVideo){
+   var novoVideo=novo.getVideoTracks()[0];
+   if(video){fluxoLocal.removeTrack(video);try{video.stop()}catch(e){}}
+   novoVideo.enabled=cameraLigada;fluxoLocal.addTrack(novoVideo);
+   vigiarTrilha(novoVideo);
+   $("videoLocal").srcObject=fluxoLocal;
+   await $("videoLocal").play().catch(function(){});
+   if(!fluxoCanvas||!trilhaViva(fluxoCanvas.getVideoTracks()[0])){
+    fluxoCanvas=$("canvasLocal").captureStream(24);
+    var trilhaCanvas=fluxoCanvas.getVideoTracks()[0];
+    if(senderVideo)await senderVideo.replaceTrack(trilhaCanvas);
+    else senderVideo=pc.addTrack(trilhaCanvas,fluxoCanvas)}}
+  else novo.getVideoTracks().forEach(function(t){t.stop()});
+  ultimoTempoVideo=-1;vezesVideoParado=0;
+  $("statusLigacao").textContent=mutado?"Microfone mutado.":"Microfone e câmera de volta.";
+ }catch(e){
+  $("statusLigacao").textContent="Não consegui recuperar mic/câmera: "+e.message;
+ }finally{recuperando=false}}
+function vigiarTrilha(t){
+ if(!t||t._vigiada)return;t._vigiada=true;
+ t.onended=function(){if(pc)setTimeout(function(){garantirMidiaChamada(true)},400)};
+ t.onmute=function(){if(pc)setTimeout(function(){garantirMidiaChamada(true)},1200)};
+ t.onunmute=function(){if(pc)garantirMidiaChamada(false)}}
+$("btnMutar").onclick=async function(){
  mutado=!mutado;
- if(fluxoLocal)fluxoLocal.getAudioTracks().forEach(function(t){t.enabled=!mutado});
+ var audio=fluxoLocal&&fluxoLocal.getAudioTracks()[0];
+ if(audio)audio.enabled=!mutado;
  atualizarBotoesChamada();
- $("statusLigacao").textContent=mutado?"Você está mutado, a outra pessoa não te ouve.":"Microfone ligado, já podem te ouvir."};
-$("btnCamera").onclick=function(){
+ if(mutado)$("statusLigacao").textContent="Você está mutado, a outra pessoa não te ouve.";
+ else{
+  $("statusLigacao").textContent="Desmutado, ligando microfone de volta...";
+  await garantirMidiaChamada(true);
+  var a2=fluxoLocal&&fluxoLocal.getAudioTracks()[0];
+  if(a2)a2.enabled=true;
+  $("statusLigacao").textContent="Microfone ligado, já podem te ouvir."}};
+$("btnCamera").onclick=async function(){
  cameraLigada=!cameraLigada;
- if(fluxoLocal)fluxoLocal.getVideoTracks().forEach(function(t){t.enabled=cameraLigada});
- atualizarBotoesChamada()};
+ var video=fluxoLocal&&fluxoLocal.getVideoTracks()[0];
+ if(video)video.enabled=cameraLigada;
+ atualizarBotoesChamada();
+ if(!cameraLigada)$("statusLigacao").textContent="Câmera desligada por você.";
+ else{
+  $("statusLigacao").textContent="Ligando câmera de volta...";
+  await garantirMidiaChamada(true);
+  var v2=fluxoLocal&&fluxoLocal.getVideoTracks()[0];
+  if(v2)v2.enabled=true;
+  $("videoLocal").play().catch(function(){});
+  $("statusLigacao").textContent="Câmera ligada de novo."}};
 $("btnVivaVoz").onclick=async function(){
  vivaVoz=!vivaVoz;atualizarBotoesChamada();await aplicarVivaVoz()};
 $("btnEfeito").onclick=function(){
  efeitoIdx=(efeitoIdx+1)%EFEITOS.length;atualizarBotoesChamada();
  $("statusLigacao").textContent="Efeito na tua cara: "+EFEITOS[efeitoIdx].nome+". A outra pessoa vê assim também."};
 async function prepararPC(outro){
+ outroChamada=outro;
  pc=new RTCPeerConnection({iceServers:[
   {urls:"stun:stun.l.google.com:19302"},
   {urls:"stun:stun1.l.google.com:19302"},
   {urls:"stun:stun2.l.google.com:19302"}]});
- fluxoLocal=await navigator.mediaDevices.getUserMedia({
-  audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},
-  video:{width:{ideal:640},height:{ideal:480},facingMode:"user"}});
+ fluxoLocal=await pegarMidia();
  mutado=false;cameraLigada=true;vivaVoz=false;efeitoIdx=0;
+ fluxoLocal.getTracks().forEach(vigiarTrilha);
  $("videoLocal").srcObject=fluxoLocal;
  await $("videoLocal").play().catch(function(){});
  desenhoAtivo=true;desenharEfeito();
  fluxoCanvas=$("canvasLocal").captureStream(24);
- var trilhaAudio=fluxoLocal.getAudioTracks()[0];
- var trilhaVideo=fluxoCanvas.getVideoTracks()[0];
- if(trilhaAudio)pc.addTrack(trilhaAudio,fluxoLocal);
- if(trilhaVideo)pc.addTrack(trilhaVideo,fluxoCanvas);
+ senderAudio=pc.addTrack(fluxoLocal.getAudioTracks()[0],fluxoLocal);
+ senderVideo=pc.addTrack(fluxoCanvas.getVideoTracks()[0],fluxoCanvas);
  pc.ontrack=function(e){
   var fluxo=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);
   if(e.track.kind==="audio"){
@@ -1650,7 +1773,11 @@ async function prepararPC(outro){
    $("videoRemoto").play().catch(function(){})}
   $("statusLigacao").textContent="Conectado, voz e vídeo chegando."};
  pc.onconnectionstatechange=function(){
-  if(pc)$("statusLigacao").textContent="Ligação: "+pc.connectionState};
+  if(!pc)return;
+  $("statusLigacao").textContent="Ligação: "+pc.connectionState;
+  if(pc.connectionState==="disconnected"||pc.connectionState==="failed"){
+   try{pc.restartIce()}catch(e){}
+   garantirMidiaChamada(true)}};
  pc.onicecandidate=function(e){
   if(e.candidate&&gun)gunGet("calls").forEach(function(no){
    no.get(chaveEmail(outro)+"_cand_"+chaveEmail(usuario.email))
@@ -1661,21 +1788,49 @@ async function prepararPC(outro){
    .map().on(async function(d){
     if(d&&d.candidato&&pc&&pc.remoteDescription){
      try{await pc.addIceCandidate(JSON.parse(d.candidato))}catch(e){}}})});
+ clearInterval(vigiaChamada);
+ vigiaChamada=setInterval(async function(){
+  if(!pc)return;
+  var audio=fluxoLocal&&fluxoLocal.getAudioTracks()[0];
+  var video=fluxoLocal&&fluxoLocal.getVideoTracks()[0];
+  if(!mutado&&!trilhaViva(audio))await garantirMidiaChamada(true);
+  else if(audio)audio.enabled=!mutado;
+  if(cameraLigada){
+   if(!trilhaViva(video)||$("videoLocal").readyState<2)await garantirMidiaChamada(true);
+   else{
+    video.enabled=true;
+    if($("videoLocal").paused)$("videoLocal").play().catch(function(){});
+    var tempo=$("videoLocal").currentTime;
+    if(tempo===ultimoTempoVideo){vezesVideoParado++;
+     if(vezesVideoParado>=3){vezesVideoParado=0;await garantirMidiaChamada(true)}}
+    else{vezesVideoParado=0;ultimoTempoVideo=tempo}}}
+  if($("audioRemoto").paused&&$("audioRemoto").srcObject)
+   $("audioRemoto").play().catch(function(){});
+  if($("videoRemoto").paused&&$("videoRemoto").srcObject)
+   $("videoRemoto").play().catch(function(){});
+ },2000);
  atualizarBotoesChamada();
  return pc}
 function desligar(){
- desenhoAtivo=false;
+ desenhoAtivo=false;clearInterval(vigiaChamada);
  if(pc){pc.close();pc=null}
  if(fluxoLocal){fluxoLocal.getTracks().forEach(function(t){t.stop()});fluxoLocal=null}
  if(fluxoCanvas){fluxoCanvas.getTracks().forEach(function(t){t.stop()});fluxoCanvas=null}
+ senderAudio=null;senderVideo=null;outroChamada=null;
+ mutado=false;cameraLigada=true;
  $("videoRemoto").srcObject=null;$("audioRemoto").srcObject=null;$("videoLocal").srcObject=null;
- $("modalLigacao").classList.remove("show")}
+ $("modalLigacao").classList.remove("show");atualizarBotoesChamada()}
 $("btnDesligar").onclick=desligar;
 $("modalLigacao").addEventListener("pointerdown",function(){
  $("audioRemoto").play().catch(function(){});
- $("videoRemoto").play().catch(function(){})});
+ $("videoRemoto").play().catch(function(){});
+ if(pc)garantirMidiaChamada(false)});
 $("btnLigarMsg").onclick=async function(){
- if(!contato||!usuario||!gun)return;
+ if(!contato||!usuario)return;
+ publicarPerfil(true);ouvirChamadas();
+ if(PERFIS_OFICIAIS.some(function(p){return p.email===contato}))
+  return alert("Esse é um perfil oficial, ele conversa por mensagem e áudio. Pra ligar, escolhe uma pessoa que entrou na plataforma.");
+ if(!gun)return alert("Sem conexão com a rede de ligações agora.");
  try{
   $("modalLigacao").classList.add("show");
   $("tituloLigacao").textContent="Ligando pra "+$("nomeContato").textContent;
@@ -1684,7 +1839,7 @@ $("btnLigarMsg").onclick=async function(){
   var oferta=await pc.createOffer({offerToReceiveAudio:true,offerToReceiveVideo:true});
   await pc.setLocalDescription(oferta);
   var id="call"+Date.now();chamadaTratada=id;
-  $("statusLigacao").textContent="Chamando de verdade...";
+  $("statusLigacao").textContent="Chamando de verdade... a pessoa não precisa sair e entrar, se ela estiver com o app aberto ela recebe.";
   gunGet("calls").forEach(function(no){
    no.get(chaveEmail(contato))
     .put({id:id,de:usuario.email,nome:usuario.nome,oferta:JSON.stringify(oferta),quando:Date.now()});
@@ -1722,11 +1877,15 @@ function ouvirTudo(){
      if(!d.amigos[a].includes(b)){d.amigos[a].push(b);mudou=true}})}
    if(mudou){salvarMsg(d);
     if(modoAtual==="messengers"){renderMessengers();buscarPessoas()}}})})}
-var ouvindoChamadas=false;
+var ouvindoChamadasEmail="";
 function ouvirChamadas(){
- if(!gun||!usuario||ouvindoChamadas)return;ouvindoChamadas=true;
+ if(!gun||!usuario)return;
+ if(ouvindoChamadasEmail===usuario.email)return;
+ ouvindoChamadasEmail=usuario.email;
+ var meuEmail=usuario.email;
  gunGet("calls").forEach(function(no){
-  no.get(chaveEmail(usuario.email)).on(async function(d){
+  no.get(chaveEmail(meuEmail)).on(async function(d){
+   if(!usuario||usuario.email!==meuEmail)return;
    if(!d||!d.oferta||!d.de||d.id===chamadaTratada||Date.now()-d.quando>60000)return;
    chamadaTratada=d.id;
    if(!confirm((d.nome||d.de)+" está te ligando. Atender?"))return;
@@ -1743,12 +1902,14 @@ function ouvirChamadas(){
       .put({id:d.id,resposta:JSON.stringify(resposta),quando:Date.now()})});
     $("statusLigacao").textContent="Atendeu, conectando voz e vídeo...";
    }catch(e){mostrarErro(502,"Erro ao atender: "+e.message,6);desligar()}})})}
-setInterval(function(){publicarPerfil(false);ouvirTudo();ouvirChamadas()},8000);
+setInterval(function(){publicarPerfil(false);ouvirTudo();ouvirChamadas()},5000);
+trocarLogin("entrar");
 atualizarSom();atualizarBotoesChamada();
 renderConversas();atualizarLogo();mostrarHistoricoNV();atualizarAnuncio();sincronizarRegistro();
 if(!navigator.onLine)mostrarErro(404,"Sem internet. Verifique sua conexão com a rede WI-FI.",8);
 if(usuario&&usuario.email){
- publicarPerfil(true);ouvirTudo();ouvirChamadas();topo();irInicio()}
+ publicarPerfil(true);ouvirTudo();ouvirChamadas();topo();irInicio();
+ setTimeout(function(){publicarPerfil(true);ouvirChamadas()},1000)}
 else{usuario=null;localStorage.removeItem("nav_usuario");topo();abrirLogin()}
 </script>
 </body></html>
