@@ -845,9 +845,7 @@ margin-left:20px
 <body>
 <div class="carregando" id="loadGrafics">
 <b>NAVEGATION GRAFICS</b>
-<div class="progresso">
-<div id="progGrafics"></div>
-</div>
+<div class="progresso"><div id="progGrafics"></div></div>
 <div class="small" id="pctGrafics">0%</div>
 </div>
 <div class="carregando" id="loadNV">
@@ -880,7 +878,7 @@ margin-left:20px
 </div>
 </div>
 <div class="modal" id="modalLigacao">
-<div class="modal-box" style="max-width:620px;text-align:center">
+<div class="modal-box" style="max-width:820px;text-align:center">
 <b id="tituloLigacao">Ligação</b>
 <div style="position:relative;margin-top:12px">
 <video id="videoRemoto" autoplay playsinline style="width:100%;border-radius:18px;background:#000;min-height:240px"></video>
@@ -910,14 +908,10 @@ margin-left:20px
 <div class="overlay" id="overlay"></div>
 <div class="sidebar" id="sidebar">
 <div style="display:flex;justify-content:space-between">
-<div class="logo" id="logoMenu">
-<span id="logoMenuTexto">NAVEGATION</span>
-</div>
+<div class="logo" id="logoMenu"><span id="logoMenuTexto">NAVEGATION</span></div>
 <button class="icon-btn" id="btnFecharMenu">X</button>
 </div>
-<button class="btn-g" id="btnGrafics">
-<span id="txtBtnGrafics">NAVEGATION GRAFICS</span>
-</button>
+<button class="btn-g" id="btnGrafics"><span id="txtBtnGrafics">NAVEGATION GRAFICS</span></button>
 <button class="btn-n" id="btnNaveVideo">NAVEVIDEO</button>
 <button class="btn-m" id="btnMessengers">NAVEGATION MESSENGERS</button>
 <button class="ghost" id="btnNova">Nova conversa</button>
@@ -928,9 +922,7 @@ margin-left:20px
 <div class="topo">
 <div style="display:flex;gap:6px;align-items:center">
 <button class="icon-btn" id="btnMenu">☰</button>
-<div class="logo" id="logoTopo">
-<span id="logoTexto">NAVEGATION<b>.</b></span>
-</div>
+<div class="logo" id="logoTopo"><span id="logoTexto">NAVEGATION<b>.</b></span></div>
 </div>
 <div style="display:flex;gap:6px;align-items:center">
 <button class="icon-btn" id="btnSom">Som</button>
@@ -1003,17 +995,13 @@ margin-left:20px
 <div id="resultadoGrafics"></div>
 </div>
 </div>
-<div class="wrap hidden" id="wrap">
-<div id="areaChat"></div>
-</div>
+<div class="wrap hidden" id="wrap"><div id="areaChat"></div></div>
 <div class="nv-tela hidden" id="telaNaveVideo">
 <div class="nv-topo">
 <div class="nv-logo">
 <div class="nv-logo-icone">▶</div>
-<div>
-<b>NAVE<span style="color:#ef4444">VIDEO</span></b>
-<div class="small" id="nomeRedeNV">YouTube</div>
-</div>
+<div><b>NAVE<span style="color:#ef4444">VIDEO</span></b>
+<div class="small" id="nomeRedeNV">YouTube</div></div>
 </div>
 <form class="nv-busca" id="formNV">
 <input id="inputNV" placeholder="Pesquisar vídeo, perfil, live..." autocomplete="off">
@@ -1057,10 +1045,8 @@ margin-left:20px
 </div>
 <div id="areaConversasMsg">
 <div id="resultadoPessoas"></div>
-<h3>Pedidos</h3>
-<div id="listaPedidos"></div>
-<h3>Conversas</h3>
-<div id="listaContatos"></div>
+<h3>Pedidos</h3><div id="listaPedidos"></div>
+<h3>Conversas</h3><div id="listaContatos"></div>
 </div>
 <div id="areaConheca" class="hidden">
 <p class="small" id="statusConheca"></p>
@@ -1069,10 +1055,8 @@ margin-left:20px
 <div id="areaConversaMsg" class="hidden">
 <div style="display:flex;gap:10px;align-items:center;background:#1a1a1a;border-radius:16px;padding:10px;margin-top:14px">
 <img id="fotoContato" style="width:46px;height:46px;border-radius:50%;object-fit:cover">
-<div style="flex:1">
-<b id="nomeContato"></b>
-<div class="small" id="vistoContato"></div>
-</div>
+<div style="flex:1"><b id="nomeContato"></b>
+<div class="small" id="vistoContato"></div></div>
 <button class="acao" id="btnLigarMsg">Ligar</button>
 <button class="icon-btn" id="btnMenuContato">...</button>
 </div>
@@ -1111,10 +1095,7 @@ margin-left:20px
 <button class="icon-btn send">↑</button>
 </form>
 </div>
-<div class="erro" id="erroToast">
-<b id="erroTitulo"></b>
-<div id="erroTexto"></div>
-</div>
+<div class="erro" id="erroToast"><b id="erroTitulo"></b><div id="erroTexto"></div></div>
 <input type="file" id="fileInput" style="display:none">
 <div id="anunciosBaixo">
 <div class="anuncio-app ativo" id="anuncioAI"></div>
@@ -1146,106 +1127,29 @@ var GEM="AQ.Ab8RN6JtxEVBHLkZPS4o0sTzQ5quQcS7zmU9sMTQ7XD1Z45crQ";
 var YT="AIzaSyA4L_aw9pQuy4LCWAgxTwBY6XkC1hjIdfQ";
 var TAV="tvly-3Jo6pm-a9H4WW49txbbQrx5mAvl6tmj4XN1I3jiKfiamGp2Za";
 var WEA="130af992d29a43dda05203824262312";
-function $(i){
-return document.getElementById(i)
-}
-function ler(c,p){
-try{
-var v=localStorage.getItem(c);
-return v?JSON.parse(v):p
-}catch(e){
-return p
-}
-}
-function sal(c,v){
-try{
-localStorage.setItem(c,JSON.stringify(v))
-}catch(e){}
-}
-function esperar(ms){
-return new Promise(function(r){
-setTimeout(r,ms)
-})
-}
-function esc(t){
-return String(t||"")
-.replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/"/g,"&quot;")
-}
-function semEmoji(t){
-return String(t||"")
-.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,"")
-}
-function num(n){
-return Number(n||0).toLocaleString("pt-BR")
-}
-function formatar(t){
-return esc(semEmoji(t))
-.replace(/\*\*([^*]+)\*\*/g,"<span class='destaque'>$1</span>")
-.replace(/\n/g,"<br>")
-}
-function norm(t){
-return String(t||"")
-.toLowerCase()
-.normalize("NFD")
-.replace(/[\u0300-\u036f]/g,"")
-.replace(/^@/,"")
-.replace(/[^a-z0-9]/g,"")
-}
-function fotoGerada(n){
-return "https://api.dicebear.com/9.x/initials/svg?seed="
-+encodeURIComponent(n||"N")
-+"&backgroundColor=1d4ed8,164e63,7f1d1d"
-}
-var usuario=ler("nav_usuario",null);
-var conversas=ler("nav_conversas",[]);
-var cid=null;
-var anexoAtual=null;
-var destinoAnexo="chat";
-var som=ler("nav_som",true);
-var appGrafics=false;
-var modoAtual="ai";
-var contato=null;
-var playerAtual=null;
-var historico=[];
-var ultimaExplicacao="";
-var modoLogin="entrar";
+function $(i){return document.getElementById(i)}
+function ler(c,p){try{var v=localStorage.getItem(c);return v?JSON.parse(v):p}catch(e){return p}}
+function sal(c,v){try{localStorage.setItem(c,JSON.stringify(v))}catch(e){}}
+function esperar(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function esc(t){return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function semEmoji(t){return String(t||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,"")}
+function num(n){return Number(n||0).toLocaleString("pt-BR")}
+function formatar(t){return esc(semEmoji(t)).replace(/\*\*([^*]+)\*\*/g,"<span class='destaque'>$1</span>").replace(/\n/g,"<br>")}
+function norm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/^@/,"").replace(/[^a-z0-9]/g,"")}
+function fotoGerada(n){return "https://api.dicebear.com/9.x/initials/svg?seed="+encodeURIComponent(n||"N")+"&backgroundColor=1d4ed8,164e63,7f1d1d"}
+var usuario=ler("nav_usuario",null),conversas=ler("nav_conversas",[]),cid=null,anexoAtual=null,destinoAnexo="chat";
+var som=ler("nav_som",true),appGrafics=false,modoAtual="ai",contato=null,playerAtual=null,historico=[],ultimaExplicacao="",modoLogin="entrar";
 var gun=null;
-try{
-gun=Gun({
-peers:[
-"https://peer.wallie.io/gun",
-"https://relay.peer.ooo/gun",
-"https://gun-manhattan.herokuapp.com/gun",
-"https://gun.defucc.me/gun"
-],
-localStorage:false
-})
-}catch(e){}
-var NS=[
-"navigation_messengers_v3",
-"navigation_messengers_v2"
-];
-function gunGet(t){
-return NS.map(function(ns){
-return gun.get(ns+"_"+t)
-})
-}
+try{gun=Gun({peers:["https://peer.wallie.io/gun","https://relay.peer.ooo/gun","https://gun-manhattan.herokuapp.com/gun","https://gun.defucc.me/gun"],localStorage:false})}catch(e){}
+var NS=["navigation_messengers_v3","navigation_messengers_v2"];
+function gunGet(t){return NS.map(function(ns){return gun.get(ns+"_"+t)})}
 function atualizarAnuncio(){
-var ai=$("anuncioAI");
-var gr=$("anuncioGrafics");
-var nv=$("anuncioNV");
+var ai=$("anuncioAI"),gr=$("anuncioGrafics"),nv=$("anuncioNV");
 if(!ai)return;
-ai.classList.remove("ativo");
-gr.classList.remove("ativo");
-nv.classList.remove("ativo");
-if(modoAtual==="navevideo")
-nv.classList.add("ativo");
-else if(appGrafics)
-gr.classList.add("ativo");
-else
-ai.classList.add("ativo")
+ai.classList.remove("ativo");gr.classList.remove("ativo");nv.classList.remove("ativo");
+if(modoAtual==="navevideo")nv.classList.add("ativo");
+else if(appGrafics)gr.classList.add("ativo");
+else ai.classList.add("ativo")
 }
 setInterval(atualizarAnuncio,500);
 var erroTimer=null;
@@ -1254,341 +1158,178 @@ $("erroTitulo").textContent="ERRO "+c;
 $("erroTexto").textContent=t;
 $("erroToast").classList.add("show");
 clearTimeout(erroTimer);
-erroTimer=setTimeout(function(){
-$("erroToast").classList.remove("show")
-},(s||5)*1000)
+erroTimer=setTimeout(function(){$("erroToast").classList.remove("show")},(s||5)*1000)
 }
 async function ft(url,op,ms){
-if(!navigator.onLine){
-mostrarErro(404,"Sem internet.",8);
-throw new Error("sem internet")
-}
+if(!navigator.onLine){mostrarErro(404,"Sem internet.",8);throw new Error("sem internet")}
 var ultimo=null;
 for(var tent=0;tent<3;tent++){
 var ctrl=new AbortController();
-var rel=setTimeout(function(){
-ctrl.abort()
-},ms||30000);
+var rel=setTimeout(function(){ctrl.abort()},ms||30000);
 try{
-var r=await fetch(
-url,
-Object.assign({},op||{},{signal:ctrl.signal})
-);
+var r=await fetch(url,Object.assign({},op||{},{signal:ctrl.signal}));
 clearTimeout(rel);
-if((r.status>=500||r.status===429)&&tent<2){
-await esperar(800*(tent+1));
-continue
-}
+if((r.status>=500||r.status===429)&&tent<2){await esperar(800*(tent+1));continue}
 return r
-}catch(e){
-clearTimeout(rel);
-ultimo=e;
-await esperar(800*(tent+1))
-}
+}catch(e){clearTimeout(rel);ultimo=e;await esperar(800*(tent+1))}
 }
 throw ultimo
 }
 function destravar(){
 try{
-if(!window._ctx)
-window._ctx=new(window.AudioContext||window.webkitAudioContext)();
-if(window._ctx.state==="suspended")
-window._ctx.resume()
+if(!window._ctx)window._ctx=new(window.AudioContext||window.webkitAudioContext)();
+if(window._ctx.state==="suspended")window._ctx.resume()
 }catch(e){}
 }
 document.addEventListener("pointerdown",destravar,{once:true});
-var falaToken=0;
-var audioAtual=null;
+var falaToken=0,audioAtual=null;
 function pararFala(){
 falaToken++;
-try{
-speechSynthesis.cancel()
-}catch(e){}
-if(audioAtual){
-try{
-audioAtual.pause()
-}catch(e){}
-audioAtual=null
-}
+try{speechSynthesis.cancel()}catch(e){}
+if(audioAtual){try{audioAtual.pause()}catch(e){}audioAtual=null}
 }
 function pcmParaWav(base64,taxa){
-var bin=atob(base64);
-var bytes=new Uint8Array(bin.length);
-for(var i=0;i<bin.length;i++)
-bytes[i]=bin.charCodeAt(i);
-var buffer=new ArrayBuffer(44+bytes.length);
-var v=new DataView(buffer);
-function escreve(pos,texto){
-for(var i=0;i<texto.length;i++)
-v.setUint8(pos+i,texto.charCodeAt(i))
-}
-escreve(0,"RIFF");
-v.setUint32(4,36+bytes.length,true);
-escreve(8,"WAVEfmt ");
-v.setUint32(16,16,true);
-v.setUint16(20,1,true);
-v.setUint16(22,1,true);
-v.setUint32(24,taxa,true);
-v.setUint32(28,taxa*2,true);
-v.setUint16(32,2,true);
-v.setUint16(34,16,true);
-escreve(36,"data");
-v.setUint32(40,bytes.length,true);
+var bin=atob(base64),bytes=new Uint8Array(bin.length);
+for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+var buffer=new ArrayBuffer(44+bytes.length),v=new DataView(buffer);
+function escreve(pos,texto){for(var i=0;i<texto.length;i++)v.setUint8(pos+i,texto.charCodeAt(i))}
+escreve(0,"RIFF");v.setUint32(4,36+bytes.length,true);escreve(8,"WAVEfmt ");
+v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+v.setUint32(24,taxa,true);v.setUint32(28,taxa*2,true);
+v.setUint16(32,2,true);v.setUint16(34,16,true);
+escreve(36,"data");v.setUint32(40,bytes.length,true);
 new Uint8Array(buffer,44).set(bytes);
-return URL.createObjectURL(
-new Blob([buffer],{type:"audio/wav"})
-)
+return URL.createObjectURL(new Blob([buffer],{type:"audio/wav"}))
 }
 async function vozGemini(texto){
-var r=await ft(
-"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent",
-{
-method:"POST",
-headers:{
-"Content-Type":"application/json",
-"x-goog-api-key":GEM
-},
+var r=await ft("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent",
+{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEM},
 body:JSON.stringify({
-contents:[{
-parts:[{
-text:"Fale em português brasileiro, voz natural, animada e um pouco rápida: "+texto
-}]
-}],
-generationConfig:{
-responseModalities:["AUDIO"],
-speechConfig:{
-voiceConfig:{
-prebuiltVoiceConfig:{
-voiceName:"Puck"
-}
-}
-}
-}
-})
-},30000);
-var d=await r.json().catch(function(){
-return{}
-});
-if(!r.ok)
-throw new Error("TTS "+r.status);
-var parte=d.candidates[0].content.parts[0].inlineData;
-var taxa=24000;
+contents:[{parts:[{text:"Fale em português brasileiro, voz natural, animada e um pouco rápida: "+texto}]}],
+generationConfig:{responseModalities:["AUDIO"],
+speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Puck"}}}}})},30000);
+var d=await r.json().catch(function(){return{}});
+if(!r.ok)throw new Error("TTS "+r.status);
+var parte=d.candidates[0].content.parts[0].inlineData,taxa=24000;
 var m=String(parte.mimeType||"").match(/rate=(\d+)/);
-if(m)
-taxa=Number(m[1]);
+if(m)taxa=Number(m[1]);
 return pcmParaWav(parte.data,taxa)
 }
 function falarNavegador(t){
 return new Promise(function(res){
 var fim=false;
-function f(){
-if(!fim){
-fim=true;
-res()
-}
-}
+function f(){if(!fim){fim=true;res()}}
 try{
 var u=new SpeechSynthesisUtterance(t);
-u.lang="pt-BR";
-u.rate=1.12;
-u.pitch=1.05;
+u.lang="pt-BR";u.rate=1.12;u.pitch=1.05;
 var vozes=speechSynthesis.getVoices();
-var v=vozes.find(function(x){
-return /google/i.test(x.name)&&x.lang==="pt-BR"
-})
-||vozes.find(function(x){
-return x.lang==="pt-BR"
-});
-if(v)
-u.voice=v;
-u.onend=f;
-u.onerror=f;
+var v=vozes.find(function(x){return /google/i.test(x.name)&&x.lang==="pt-BR"})
+||vozes.find(function(x){return x.lang==="pt-BR"});
+if(v)u.voice=v;
+u.onend=f;u.onerror=f;
 speechSynthesis.speak(u);
 setTimeout(f,t.length*130+2500);
-}catch(e){
-f()
-}
+}catch(e){f()}
 })
 }
 async function falarIA(texto){
 if(!som)return;
 var meu=++falaToken;
-try{
-speechSynthesis.cancel()
-}catch(e){}
-if(audioAtual){
-try{
-audioAtual.pause()
-}catch(e){}
-audioAtual=null
-}
-var limpo=semEmoji(texto)
-.replace(/\*\*/g,"")
-.replace(/https?:\/\/\S+/g,"")
-.replace(/\s+/g," ")
-.trim();
+try{speechSynthesis.cancel()}catch(e){}
+if(audioAtual){try{audioAtual.pause()}catch(e){}audioAtual=null}
+var limpo=semEmoji(texto).replace(/\*\*/g,"").replace(/https?:\/\/\S+/g,"").replace(/\s+/g," ").trim();
 if(!limpo)return;
-var trechos=
-limpo.match(/[^.!?\n]+[.!?]+|\S[^.!?\n]*$/g)
-||[limpo];
+var trechos=limpo.match(/[^.!?\n]+[.!?]+|\S[^.!?\n]*$/g)||[limpo];
 for(var trecho of trechos){
 trecho=trecho.trim();
-if(!trecho||meu!==falaToken||!som)
-continue;
+if(!trecho||meu!==falaToken||!som)continue;
 var tocou=false;
 try{
 var url=await vozGemini(trecho.slice(0,300));
-if(meu!==falaToken||!som)
-break;
+if(meu!==falaToken||!som)break;
 audioAtual=new Audio(url);
 audioAtual.playbackRate=1.08;
 tocou=await new Promise(function(res){
-audioAtual.onended=function(){
-res(true)
-};
-audioAtual.onerror=function(){
-res(false)
-};
-audioAtual.play().catch(function(){
-res(false)
-})
+audioAtual.onended=function(){res(true)};
+audioAtual.onerror=function(){res(false)};
+audioAtual.play().catch(function(){res(false)})
 });
-}catch(e){
-tocou=false
-}
+}catch(e){tocou=false}
 if(!tocou&&meu===falaToken&&som)
 await falarNavegador(trecho);
 }
 }
-var recAtual=null;
-var pararMic=false;
+var recAtual=null,pararMic=false;
 async function ouvirVoz(botao,campo,aoTerminar){
-if(recAtual){
-pararMic=true;
-try{
-recAtual.stop()
-}catch(e){}
-return
-}
-destravar();
-pararFala();
-pararMic=false;
+if(recAtual){pararMic=true;try{recAtual.stop()}catch(e){}return}
+destravar();pararFala();pararMic=false;
 var R=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!R)
-return alert("Sem reconhecimento de voz. Usa Chrome ou Edge.");
+if(!R)return alert("Sem reconhecimento de voz. Usa Chrome ou Edge.");
 try{
 var fl=await navigator.mediaDevices.getUserMedia({audio:true});
-fl.getTracks().forEach(function(t){
-t.stop()
-});
+fl.getTracks().forEach(function(t){t.stop()});
 await esperar(300)
-}catch(e){
-return alert("Microfone negado.")
-}
-var antes=campo.placeholder;
-var final="";
-var tent=0;
-if(botao)
-botao.classList.add("ouvindo");
-campo.placeholder="Ouvindo...";
-campo.value="";
+}catch(e){return alert("Microfone negado.")}
+var antes=campo.placeholder,final="",tent=0;
+if(botao)botao.classList.add("ouvindo");
+campo.placeholder="Ouvindo...";campo.value="";
 function encerrar(){
 recAtual=null;
-if(botao)
-botao.classList.remove("ouvindo");
+if(botao)botao.classList.remove("ouvindo");
 campo.placeholder=antes;
 var t=campo.value.trim();
-if(t&&aoTerminar&&!pararMic)
-aoTerminar(t)
+if(t&&aoTerminar&&!pararMic)aoTerminar(t)
 }
 function iniciar(){
-if(pararMic)
-return encerrar();
-var rec=new R();
-recAtual=rec;
-rec.lang="pt-BR";
-rec.interimResults=true;
+if(pararMic)return encerrar();
+var rec=new R();recAtual=rec;
+rec.lang="pt-BR";rec.interimResults=true;
 var erroRede=false;
 rec.onresult=function(e){
-tent=0;
-var parcial="";
+tent=0;var parcial="";
 for(var i=e.resultIndex;i<e.results.length;i++){
-if(e.results[i].isFinal)
-final+=e.results[i][0].transcript;
-else
-parcial+=e.results[i][0].transcript
+if(e.results[i].isFinal)final+=e.results[i][0].transcript;
+else parcial+=e.results[i][0].transcript
 }
 campo.value=(final+parcial).trim()
 };
 rec.onerror=function(e){
-if(e.error==="not-allowed"){
-pararMic=true;
-alert("Microfone negado.")
-}
-else if(e.error!=="aborted")
-erroRede=true
+if(e.error==="not-allowed"){pararMic=true;alert("Microfone negado.")}
+else if(e.error!=="aborted")erroRede=true
 };
 rec.onend=async function(){
-if(pararMic||campo.value.trim())
-return encerrar();
-if(erroRede&&tent<5){
-tent++;
-await esperar(600*tent);
-iniciar();
-return
-}
+if(pararMic||campo.value.trim())return encerrar();
+if(erroRede&&tent<5){tent++;await esperar(600*tent);iniciar();return}
 encerrar()
 };
-try{
-rec.start()
-}catch(e){
-if(tent<5){
-tent++;
-setTimeout(iniciar,700)
-}
-else
-encerrar()
+try{rec.start()}catch(e){
+if(tent<5){tent++;setTimeout(iniciar,700)}
+else encerrar()
 }
 }
 iniciar()
 }
 function atualizarLogo(){
-var texto=
-modoAtual==="navevideo"
-?"NAVE<span style='color:#ef4444'>VIDEO</span>"
-:modoAtual==="messengers"
-?"NAVEGATION <span style='color:#c084fc'>MESSENGERS</span>"
-:appGrafics
-?"NAVEGATION <b>GRAFICS</b>"
-:"NAVEGATION<b>.</b>";
+var texto=modoAtual==="navevideo"?"NAVE<span style='color:#ef4444'>VIDEO</span>"
+:modoAtual==="messengers"?"NAVEGATION <span style='color:#c084fc'>MESSENGERS</span>"
+:appGrafics?"NAVEGATION <b>GRAFICS</b>":"NAVEGATION<b>.</b>";
 $("logoTexto").innerHTML=texto;
 $("logoMenuTexto").innerHTML=texto;
 atualizarAnuncio()
 }
 function esconder(){
-[
-"telaLogin",
-"telaPrincipal",
-"wrap",
-"telaNaveVideo",
-"telaMessengers"
-].forEach(function(id){
-$(id).classList.add("hidden")
-});
+["telaLogin","telaPrincipal","wrap","telaNaveVideo","telaMessengers"]
+.forEach(function(id){$(id).classList.add("hidden")});
 $("barra").classList.remove("show")
 }
 function irInicio(){
 modoAtual=appGrafics?"grafics":"ai";
-atualizarLogo();
-esconder();
+atualizarLogo();esconder();
 $("telaPrincipal").classList.remove("hidden")
 }
 function abrirLogin(){
-modoAtual="ai";
-atualizarLogo();
-esconder();
-$("telaLogin").classList.remove("hidden");
-topo()
+modoAtual="ai";atualizarLogo();esconder();
+$("telaLogin").classList.remove("hidden");topo()
 }
 function fecharMenu(){
 $("sidebar").classList.remove("open");
@@ -1602,90 +1343,47 @@ renderConversas()
 $("btnFecharMenu").onclick=fecharMenu;
 $("overlay").onclick=fecharMenu;
 $("logoTopo").onclick=function(){
-if(modoAtual==="navevideo")
-return pesquisarNV();
-if(modoAtual==="messengers")
-return abrirMessengers();
+if(modoAtual==="navevideo")return pesquisarNV();
+if(modoAtual==="messengers")return abrirMessengers();
 irInicio()
 };
-$("logoMenu").onclick=function(){
-fecharMenu();
-irInicio()
-};
-function atualizarSom(){
-$("btnSom").textContent=som?"Som":"Mudo"
-}
+$("logoMenu").onclick=function(){fecharMenu();irInicio()};
+function atualizarSom(){$("btnSom").textContent=som?"Som":"Mudo"}
 $("btnSom").onclick=function(){
-som=!som;
-sal("nav_som",som);
-atualizarSom();
-if(!som)
-pararFala()
+som=!som;sal("nav_som",som);atualizarSom();
+if(!som)pararFala()
 };
-$("btnEntrarTopo").onclick=function(){
-if(usuario){
-$("inputNome").value=usuario.nome;
-$("inputEmail").value=usuario.email
-}
-abrirLogin()
-};
-var fotoEscolhida=null;
-var corte={
-x:0,
-y:0,
-escala:1,
-base:1,
-img:null
-};
+var fotoEscolhida=null,corte={x:0,y:0,escala:1,base:1,img:null};
 function fotoUsuario(){
-return (usuario&&usuario.foto)
-||fotoEscolhida
+return (usuario&&usuario.foto)||fotoEscolhida
 ||fotoGerada(usuario?usuario.nome:$("inputNome").value)
 }
 function topo(){
-$("nomeTopo").textContent=
-usuario?usuario.nome:"Entrar";
-$("fotoTopo").style.display=
-usuario?"block":"none";
-if(usuario)
-$("fotoTopo").src=fotoUsuario();
+$("nomeTopo").textContent=usuario?usuario.nome:"Entrar";
+$("fotoTopo").style.display=usuario?"block":"none";
+if(usuario)$("fotoTopo").src=fotoUsuario();
 $("fotoLogin").src=fotoUsuario()
 }
-$("fotoLogin").onclick=function(){
-$("modalFoto").classList.add("show")
-};
-$("btnFecharFoto").onclick=function(){
-$("modalFoto").classList.remove("show")
-};
+$("fotoLogin").onclick=function(){$("modalFoto").classList.add("show")};
+$("btnFecharFoto").onclick=function(){$("modalFoto").classList.remove("show")};
 $("btnFotoGaleria").onclick=function(){
-var f=$("fileFoto");
-f.removeAttribute("capture");
-f.value="";
-f.click()
+var f=$("fileFoto");f.removeAttribute("capture");f.value="";f.click()
 };
 $("btnFotoCamera").onclick=function(){
-var f=$("fileFoto");
-f.setAttribute("capture","environment");
-f.value="";
-f.click()
+var f=$("fileFoto");f.setAttribute("capture","environment");f.value="";f.click()
 };
 function desenharCorte(){
 var img=$("imgCorte");
-img.style.width=
-(corte.img.width*corte.base*corte.escala)+"px";
-img.style.left=corte.x+"px";
-img.style.top=corte.y+"px"
+img.style.width=(corte.img.width*corte.base*corte.escala)+"px";
+img.style.left=corte.x+"px";img.style.top=corte.y+"px"
 }
 $("fileFoto").addEventListener("change",function(e){
-var f=e.target.files[0];
-if(!f)return;
+var f=e.target.files[0];if(!f)return;
 var r=new FileReader();
 r.onload=function(ev){
 var im=new Image();
 im.onload=function(){
-corte.img=im;
-corte.escala=1;
-$("zoomFoto").value=1;
+corte.img=im;corte.escala=1;$("zoomFoto").value=1;
 corte.base=280/Math.min(im.width,im.height);
 corte.x=(280-im.width*corte.base)/2;
 corte.y=(280-im.height*corte.base)/2;
@@ -1700,64 +1398,42 @@ im.src=ev.target.result
 r.readAsDataURL(f)
 });
 $("zoomFoto").addEventListener("input",function(e){
-var nova=Number(e.target.value);
-var cx=140-corte.x;
-var cy=140-corte.y;
+var nova=Number(e.target.value),cx=140-corte.x,cy=140-corte.y;
 corte.x=140-cx*(nova/corte.escala);
 corte.y=140-cy*(nova/corte.escala);
-corte.escala=nova;
-desenharCorte()
+corte.escala=nova;desenharCorte()
 });
 (function(){
-var arr=false;
-var lx=0;
-var ly=0;
-var area=$("areaCorte");
+var arr=false,lx=0,ly=0,area=$("areaCorte");
 area.addEventListener("pointerdown",function(e){
-arr=true;
-lx=e.clientX;
-ly=e.clientY;
+arr=true;lx=e.clientX;ly=e.clientY;
 area.setPointerCapture(e.pointerId)
 });
 area.addEventListener("pointermove",function(e){
 if(!arr)return;
-corte.x+=e.clientX-lx;
-corte.y+=e.clientY-ly;
-lx=e.clientX;
-ly=e.clientY;
-desenharCorte()
+corte.x+=e.clientX-lx;corte.y+=e.clientY-ly;
+lx=e.clientX;ly=e.clientY;desenharCorte()
 });
-area.addEventListener("pointerup",function(){
-arr=false
-})
+area.addEventListener("pointerup",function(){arr=false})
 })();
 $("btnSalvarFoto").onclick=function(){
 if(!corte.img)return;
 var c=document.createElement("canvas");
 c.width=c.height=256;
 var total=corte.base*corte.escala;
-c.getContext("2d").drawImage(
-corte.img,
--corte.x/total,
--corte.y/total,
-280/total,
-280/total,
-0,0,256,256
-);
+c.getContext("2d").drawImage(corte.img,
+-corte.x/total,-corte.y/total,280/total,280/total,0,0,256,256);
 fotoEscolhida=c.toDataURL("image/jpeg",.85);
 if(usuario){
 usuario.foto=fotoEscolhida;
 sal("nav_usuario",usuario);
 publicarPerfil(true)
 }
-$("modalFoto").classList.remove("show");
-topo()
+$("modalFoto").classList.remove("show");topo()
 };
 function hash(s){
-var h=0;
-var t="nav_"+s;
-for(var i=0;i<t.length;i++)
-h=(h*31+t.charCodeAt(i))>>>0;
+var h=0,t="nav_"+s;
+for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;
 return String(h)
 }
 $("btnVerSenha").onclick=function(){
@@ -1768,111 +1444,71 @@ function trocarLogin(modo){
 modoLogin=modo;
 $("abaEntrar").classList.toggle("ativa",modo==="entrar");
 $("abaCriar").classList.toggle("ativa",modo==="criar");
-$("tituloLogin").textContent=
-modo==="entrar"?"Entrar na conta":"Criar conta";
-$("btnLogin").textContent=
-modo==="entrar"?"Entrar":"Criar conta e entrar";
-$("statusLogin").textContent=
-modo==="entrar"
+$("tituloLogin").textContent=modo==="entrar"?"Entrar na conta":"Criar conta";
+$("btnLogin").textContent=modo==="entrar"?"Entrar":"Criar conta e entrar";
+$("statusLogin").textContent=modo==="entrar"
 ?"Coloca nome, e-mail e senha."
 :"Preenche tudo e cria a conta."
 }
-$("abaEntrar").onclick=function(){
-trocarLogin("entrar")
-};
-$("abaCriar").onclick=function(){
-trocarLogin("criar")
-};
+$("abaEntrar").onclick=function(){trocarLogin("entrar")};
+$("abaCriar").onclick=function(){trocarLogin("criar")};
 $("btnLogin").onclick=function(){
 destravar();
 var nome=$("inputNome").value.trim();
 var email=$("inputEmail").value.trim().toLowerCase();
 var senha=$("inputSenha").value;
 var contas=ler("nav_contas",{});
-if(!nome)
-return $("statusLogin").textContent="Coloca teu nome.";
+if(!nome)return $("statusLogin").textContent="Coloca teu nome.";
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
 return $("statusLogin").textContent="E-mail inválido.";
 if(senha.length<4)
 return $("statusLogin").textContent="Senha mínimo 4.";
 if(modoLogin==="criar"&&contas[email]&&contas[email].senha)
-return $("statusLogin").textContent=
-"Já existe conta. Toca em Entrar.";
+return $("statusLogin").textContent="Já existe conta. Toca em Entrar.";
 if(modoLogin==="entrar"&&(!contas[email]||!contas[email].senha))
-return $("statusLogin").textContent=
-"Conta não achada. Toca em Criar conta.";
+return $("statusLogin").textContent="Conta não achada. Toca em Criar conta.";
 if(modoLogin==="entrar"&&contas[email].senha!==hash(senha))
 return $("statusLogin").textContent="Senha errada.";
-contas[email]={
-nome:nome,
-senha:hash(senha),
-foto:fotoEscolhida
-||(contas[email]&&contas[email].foto)
-||fotoGerada(nome),
-visto:Date.now()
-};
+var antiga=contas[email]||{};
+contas[email]={nome:nome,senha:hash(senha),
+foto:fotoEscolhida||antiga.foto||fotoGerada(nome),
+faixaEtaria:antiga.faixaEtaria||"",visto:Date.now()};
 sal("nav_contas",contas);
-usuario={
-nome:nome,
-email:email,
-foto:contas[email].foto
-};
+usuario={nome:nome,email:email,foto:contas[email].foto};
 sal("nav_usuario",usuario);
-$("inputSenha").value="";
-topo();
-publicarPerfil(true);
-ouvirTudo();
-ouvirChamadas();
-irInicio()
+$("inputSenha").value="";topo();
+publicarPerfil(true);ouvirTudo();ouvirChamadas();irInicio()
 };
 $("btnSair").onclick=function(){
-usuario=null;
-localStorage.removeItem("nav_usuario");
-topo();
-fecharMenu();
-abrirLogin()
+usuario=null;localStorage.removeItem("nav_usuario");
+topo();fecharMenu();abrirLogin()
 };
 function renderConversas(){
-$("listaConversas").innerHTML=
-conversas.length
+$("listaConversas").innerHTML=conversas.length
 ?conversas.slice(0,30).map(function(c){
-return "<div class='item' data-conversa='"+c.id+"'><b>"
-+esc(c.titulo)+"</b></div>"
+return "<div class='item' data-conversa='"+c.id+"'><b>"+esc(c.titulo)+"</b></div>"
 }).join("")
 :"<p class='small'>Nenhuma conversa</p>"
 }
 $("listaConversas").addEventListener("click",function(e){
 var it=e.target.closest("[data-conversa]");
 if(!it)return;
-var c=conversas.find(function(x){
-return x.id===it.dataset.conversa
-});
+var c=conversas.find(function(x){return x.id===it.dataset.conversa});
 if(!c)return;
-cid=c.id;
-fecharMenu();
-esconder();
+cid=c.id;fecharMenu();esconder();
 $("wrap").classList.remove("hidden");
 $("barra").classList.add("show");
 $("areaChat").innerHTML=c.msgs.map(function(m){
 return m.role==="user"
-?"<div class='msg user'><div class='autor'>Você</div>"
-+esc(m.texto)+"</div>"
-:"<div class='msg ia'><div class='autor'>NAVEGATION</div>"
-+formatar(m.texto)+(m.extra||"")+"</div>"
+?"<div class='msg user'><div class='autor'>Você</div>"+esc(m.texto)+"</div>"
+:"<div class='msg ia'><div class='autor'>NAVEGATION</div>"+formatar(m.texto)+(m.extra||"")+"</div>"
 }).join("")
 });
 $("btnNova").onclick=function(){
-cid="c"+Date.now();
-historico=[];
-conversas.unshift({
-id:cid,
-titulo:"Nova conversa",
-msgs:[]
-});
+cid="c"+Date.now();historico=[];
+conversas.unshift({id:cid,titulo:"Nova conversa",msgs:[]});
 sal("nav_conversas",conversas);
-$("areaChat").innerHTML="";
-fecharMenu();
-irInicio()
+$("areaChat").innerHTML="";fecharMenu();irInicio()
 };
 function atualizarGrafics(){
 $("painelGrafics").classList.toggle("hidden",!appGrafics);
@@ -1884,14 +1520,8 @@ atualizarLogo()
 }
 $("btnGrafics").onclick=async function(){
 fecharMenu();
-if(appGrafics){
-appGrafics=false;
-atualizarGrafics();
-irInicio();
-return
-}
-if(!usuario)
-return abrirLogin();
+if(appGrafics){appGrafics=false;atualizarGrafics();irInicio();return}
+if(!usuario)return abrirLogin();
 $("loadGrafics").classList.add("show");
 var inicio=Date.now();
 var rel=setInterval(function(){
@@ -1902,165 +1532,77 @@ $("pctGrafics").textContent=p+"%"
 await esperar(5000);
 clearInterval(rel);
 $("loadGrafics").classList.remove("show");
-appGrafics=true;
-atualizarGrafics();
-if(!$("listaComparar").children.length){
-adicionarLinha();
-adicionarLinha()
-}
+appGrafics=true;atualizarGrafics();
+if(!$("listaComparar").children.length){adicionarLinha();adicionarLinha()}
 irInicio()
 };
 async function chamarGroq(modelo,mensagens){
-var r=await ft(
-"https://api.groq.com/openai/v1/chat/completions",
-{
-method:"POST",
-headers:{
-"Content-Type":"application/json",
-"Authorization":"Bearer "+GROQ
-},
-body:JSON.stringify({
-model:modelo,
-max_tokens:2000,
-messages:mensagens
-})
-},45000);
-var d=await r.json().catch(function(){
-return{}
-});
-if(!r.ok)
-throw new Error("Groq "+r.status);
+var r=await ft("https://api.groq.com/openai/v1/chat/completions",
+{method:"POST",
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ},
+body:JSON.stringify({model:modelo,max_tokens:2000,messages:mensagens})},45000);
+var d=await r.json().catch(function(){return{}});
+if(!r.ok)throw new Error("Groq "+r.status);
 return d.choices[0].message.content.trim()
 }
 async function chamarGemini(texto,imagem){
 var partes=[{text:texto}];
 if(imagem){
-var dados=String(imagem.dataUrl);
-var pos=dados.indexOf(",");
-partes.push({
-inlineData:{
-mimeType:imagem.tipo||"image/jpeg",
-data:dados.substring(pos+1)
+var dados=String(imagem.dataUrl),pos=dados.indexOf(",");
+partes.push({inlineData:{mimeType:imagem.tipo||"image/jpeg",
+data:dados.substring(pos+1)}})
 }
-})
-}
-var r=await ft(
-"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
-{
-method:"POST",
-headers:{
-"Content-Type":"application/json",
-"x-goog-api-key":GEM
-},
-body:JSON.stringify({
-contents:[{
-role:"user",
-parts:partes
-}]
-})
-},45000);
-var d=await r.json().catch(function(){
-return{}
-});
-if(!r.ok)
-throw new Error("Gemini "+r.status);
-return d.candidates[0].content.parts
-.map(function(p){
-return p.text||""
-})
-.join("")
-.trim()
+var r=await ft("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEM},
+body:JSON.stringify({contents:[{role:"user",parts:partes}]})},45000);
+var d=await r.json().catch(function(){return{}});
+if(!r.ok)throw new Error("Gemini "+r.status);
+return d.candidates[0].content.parts.map(function(p){return p.text||""}).join("").trim()
 }
 async function conversar(prompt,imagem){
-var sistema=
-"Você é o NAVEGATION. Português brasileiro, direto e engraçado. Destaque com **assim**. Sem emojis. Sem raciocínio interno. Código só se pedirem.";
+var sistema="Você é o NAVEGATION. Português brasileiro, direto e engraçado. Destaque com **assim**. Sem emojis. Sem raciocínio interno. Código só se pedirem.";
 function limpar(t){
-return semEmoji(String(t||""))
-.replace(/[\s\S]*?<\/think>/gi,"")
-.trim()
+return semEmoji(String(t||"")).replace(/[\s\S]*?<\/think>/gi,"").trim()
 }
-var mensagens=[
-{role:"system",content:sistema}
-]
-.concat(
-historico.slice(-6).filter(function(m){
+var mensagens=[{role:"system",content:sistema}]
+.concat(historico.slice(-6).filter(function(m){
 return m&&m.content&&m.content.length<1500
-})
-)
-.concat([
-{role:"user",content:prompt}
-]);
+}))
+.concat([{role:"user",content:prompt}]);
 var tentativas=imagem
-?[
-function(){
-return chamarGemini(sistema+"\nUsuário: "+prompt,imagem)
-}
-]
-:[
-function(){
-return chamarGroq("openai/gpt-oss-120b",mensagens)
-},
-function(){
-return chamarGroq("llama-3.3-70b-versatile",mensagens)
-},
-function(){
-return chamarGroq("openai/gpt-oss-20b",mensagens)
-},
-function(){
-return chamarGemini(sistema+"\nUsuário: "+prompt)
-}
-];
+?[function(){return chamarGemini(sistema+"\nUsuário: "+prompt,imagem)}]
+:[function(){return chamarGroq("openai/gpt-oss-120b",mensagens)},
+function(){return chamarGroq("llama-3.3-70b-versatile",mensagens)},
+function(){return chamarGroq("openai/gpt-oss-20b",mensagens)},
+function(){return chamarGemini(sistema+"\nUsuário: "+prompt)}];
 for(var t of tentativas){
 try{
 var r=limpar(await t());
-if(r&&r.length>1)
-return r
+if(r&&r.length>1)return r
 }catch(e){}
 }
 return "Deu uma travada aqui, mano. Manda de novo."
 }
 async function buscarWeb(termo){
 try{
-var r=await ft(
-"https://api.tavily.com/search",
-{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-api_key:TAV,
-query:termo,
-search_depth:"advanced",
-max_results:15
-})
-},25000);
+var r=await ft("https://api.tavily.com/search",
+{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({api_key:TAV,query:termo,search_depth:"advanced",max_results:15})},25000);
 var d=await r.json();
 return (d.results||[])
-.filter(function(x){
-return !/wikipedia\.org/.test(x.url)
-})
-.map(function(x){
-return{
-titulo:x.title,
-url:x.url,
-descricao:x.content||""
-}
-})
-}catch(e){
-return[]
-}
+.filter(function(x){return !/wikipedia\.org/.test(x.url)})
+.map(function(x){return{titulo:x.title,url:x.url,descricao:x.content||""}})
+}catch(e){return[]}
 }
 function htmlLinks(links){
 return links.slice(0,15).map(function(l){
 return "<a class='link-item' target='_blank' href='"+l.url+"'><div><b>"
-+esc(semEmoji(l.titulo))
-+"</b><div class='small'>"
-+esc(semEmoji(l.descricao||"").slice(0,160))
-+"</div></div></a>"
++esc(semEmoji(l.titulo))+"</b><div class='small'>"
++esc(semEmoji(l.descricao||"").slice(0,160))+"</div></div></a>"
 }).join("")
 }
 function similaridade(a,b){
-a=norm(a);
-b=norm(b);
+a=norm(a);b=norm(b);
 if(!a||!b)return 0;
 if(a===b)return 1;
 if(a.startsWith(b)||b.startsWith(a))return .92;
@@ -2068,180 +1610,109 @@ if(a.includes(b)||b.includes(a))return .84;
 return .5
 }
 function pontuar(busca,nome,user){
-return Math.max(
-similaridade(busca,nome),
-user?similaridade(busca,user):0
-)*1000
+return Math.max(similaridade(busca,nome),
+user?similaridade(busca,user):0)*1000
 }
 async function canaisBusca(nome){
-var ids=new Set();
-var lista=[];
+var ids=new Set(),lista=[];
 for(var q of [nome,"@"+norm(nome),nome+" canal"]){
 try{
 var d=await (await ft(
 "https://www.googleapis.com/youtube/v3/search?part=snippet&type=channel&maxResults=30&q="
-+encodeURIComponent(q)+"&key="+YT,
-{},20000)).json();
++encodeURIComponent(q)+"&key="+YT,{},20000)).json();
 (d.items||[]).forEach(function(c){
 var id=c.snippet.channelId;
-if(id&&!ids.has(id)){
-ids.add(id);
-lista.push(id)
-}
+if(id&&!ids.has(id)){ids.add(id);lista.push(id)}
 })
 }catch(e){}
 }
-if(!lista.length)
-return[];
+if(!lista.length)return[];
 var det=await (await ft(
 "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id="
-+lista.slice(0,50).join(",")+"&key="+YT,
-{},20000)).json();
++lista.slice(0,50).join(",")+"&key="+YT,{},20000)).json();
 return (det.items||[])
-.map(function(c){
-return{
-canal:c,
-pontos:pontuar(
-nome,
-c.snippet.title,
-(c.snippet.customUrl||"").replace(/^@/,"")
-)
-}
-})
-.filter(function(x){
-return x.pontos>=500
-})
-.sort(function(a,b){
-return b.pontos-a.pontos
-})
-.map(function(x){
-return x.canal
-})
+.map(function(c){return{canal:c,
+pontos:pontuar(nome,c.snippet.title,
+(c.snippet.customUrl||"").replace(/^@/,""))}})
+.filter(function(x){return x.pontos>=500})
+.sort(function(a,b){return b.pontos-a.pontos})
+.map(function(x){return x.canal})
 }
 async function buscarVideos(assunto){
 try{
 var d=await (await ft(
 "https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=12&q="
-+encodeURIComponent(assunto)+"&key="+YT,
-{},20000)).json();
++encodeURIComponent(assunto)+"&key="+YT,{},20000)).json();
 return (d.items||[]).map(function(v){
-return{
-titulo:v.snippet.title,
-videoId:v.id.videoId,
-canal:v.snippet.channelTitle,
-thumb:v.snippet.thumbnails.high.url
-}
+return{titulo:v.snippet.title,videoId:v.id.videoId,
+canal:v.snippet.channelTitle,thumb:v.snippet.thumbnails.high.url}
 })
-}catch(e){
-return[]
-}
+}catch(e){return[]}
 }
 function htmlVideos(vs){
 return vs.map(function(v){
 return "<div class='video-card' data-video='"+v.videoId+"'><b>"
-+esc(semEmoji(v.canal))
-+"</b><img src='"+v.thumb+"'><b>"
-+esc(semEmoji(v.titulo))
-+"</b></div>"
++esc(semEmoji(v.canal))+"</b><img src='"+v.thumb+"'><b>"
++esc(semEmoji(v.titulo))+"</b></div>"
 }).join("")
 }
 async function enviar(e,anexoPassado){
 if(e)e.preventDefault();
 destravar();
-var texto=
-$("inputGrande").value.trim()
-||$("inputBaixo").value.trim();
-var anexo=anexoPassado||anexoAtual;
-anexoAtual=null;
+var texto=$("inputGrande").value.trim()||$("inputBaixo").value.trim();
+var anexo=anexoPassado||anexoAtual;anexoAtual=null;
 if(!texto&&!anexo)return;
-if(!texto)
-texto="Analise: "+anexo.nome;
+if(!texto)texto="Analise: "+anexo.nome;
 if(!cid){
 cid="c"+Date.now();
-conversas.unshift({
-id:cid,
-titulo:"Nova conversa",
-msgs:[]
-})
+conversas.unshift({id:cid,titulo:"Nova conversa",msgs:[]})
 }
-var conv=conversas.find(function(c){
-return c.id===cid
-});
-var modo=(
-$("barra").classList.contains("show")
-?$("modoBaixo")
-:$("modoGrande")
-).value;
+var conv=conversas.find(function(c){return c.id===cid});
+var modo=($("barra").classList.contains("show")?$("modoBaixo"):$("modoGrande")).value;
 var low=texto.toLowerCase();
 if(modo==="auto"){
-if(anexo)
-modo="anexo";
-else if(/perfil|canal do/.test(low))
-modo="perfil";
-else if(/tempo|clima/.test(low))
-modo="tempo";
-else if(/videos?|vídeos?/.test(low))
-modo="videos";
-else if(/imagem|foto/.test(low)&&/gera|cria|faz|quero/.test(low))
-modo="imagem";
-else if(/noticia|hoje|pesquisa|quem|como|porque|quando|onde/.test(low))
-modo="web";
-else
-modo="conversa"
+if(anexo)modo="anexo";
+else if(/perfil|canal do/.test(low))modo="perfil";
+else if(/tempo|clima/.test(low))modo="tempo";
+else if(/videos?|vídeos?/.test(low))modo="videos";
+else if(/imagem|foto/.test(low)&&/gera|cria|faz|quero/.test(low))modo="imagem";
+else if(/noticia|hoje|pesquisa|quem|como|porque|quando|onde/.test(low))modo="web";
+else modo="conversa"
 }
 esconder();
 $("wrap").classList.remove("hidden");
 $("barra").classList.add("show");
-$("inputGrande").value="";
-$("inputBaixo").value="";
+$("inputGrande").value="";$("inputBaixo").value="";
 $("areaChat").innerHTML+=
-"<div class='msg user'><div class='autor'>Você</div>"
-+esc(texto)
-+(anexo&&anexo.isImage
-?"<img class='prev' src='"+anexo.dataUrl+"'>"
-:"")
+"<div class='msg user'><div class='autor'>Você</div>"+esc(texto)
++(anexo&&anexo.isImage?"<img class='prev' src='"+anexo.dataUrl+"'>":"")
 +"</div>";
 if(conv){
-conv.msgs.push({
-role:"user",
-texto:texto
-});
-if(conv.titulo==="Nova conversa")
-conv.titulo=texto.slice(0,40);
+conv.msgs.push({role:"user",texto:texto});
+if(conv.titulo==="Nova conversa")conv.titulo=texto.slice(0,40);
 sal("nav_conversas",conversas)
 }
 $("areaChat").innerHTML+=
 "<div class='msg ia' id='loadingMsg'><div class='spinner'></div></div>";
-var res="";
-var extra="";
+var res="",extra="";
 try{
 if(modo==="anexo"&&anexo)
 res=anexo.isImage
 ?await conversar("Analise: "+texto,anexo)
-:await conversar(
-"Analise "+anexo.nome+". "+texto+"\n"+anexo.conteudo
-);
+:await conversar("Analise "+anexo.nome+". "+texto+"\n"+anexo.conteudo);
 else if(modo==="perfil"){
-var nome=texto
-.replace(/perfil|canal|conta|do|da|de/gi,"")
-.trim();
+var nome=texto.replace(/perfil|canal|conta|do|da|de/gi,"").trim();
 var canais=await canaisBusca(nome);
 res="Achei **"+canais.length+" canais** parecidos com **"+nome+"**.";
-extra="<div class='nv-perfis'>"
-+canais.slice(0,20).map(function(c){
+extra="<div class='nv-perfis'>"+canais.slice(0,20).map(function(c){
 return "<button class='nv-perfil' data-canal-chat='"+c.id+"'>"
 +"<img src='"+c.snippet.thumbnails.high.url+"'><b>"
-+esc(semEmoji(c.snippet.title))
-+"</b><span class='small'>"
-+num(c.statistics.subscriberCount)
-+" inscritos</span></button>"
-}).join("")
-+"</div>"
++esc(semEmoji(c.snippet.title))+"</b><span class='small'>"
++num(c.statistics.subscriberCount)+" inscritos</span></button>"
+}).join("")+"</div>"
 }
 else if(modo==="videos"){
-var assunto=texto
-.replace(/videos?|vídeos?|sobre|pesquisa|mostra/gi,"")
-.trim()||texto;
+var assunto=texto.replace(/videos?|vídeos?|sobre|pesquisa|mostra/gi,"").trim()||texto;
 var vids=await buscarVideos(assunto);
 res="Achei **"+vids.length+" vídeos** sobre **"+assunto+"**.";
 extra="<div class='rel-grid'>"+htmlVideos(vids)+"</div>"
@@ -2251,135 +1722,88 @@ var m=texto.match(/em\s+([^,]+)/i);
 var cidade=m?m[1]:"Ibia, MG, Brazil";
 var tw=await (await ft(
 "https://api.weatherapi.com/v1/forecast.json?key="+WEA
-+"&q="+encodeURIComponent(cidade)
-+"&days=3&lang=pt",
-{},20000)).json();
-res=tw.error
-?"Erro: "+tw.error.message
-:"Em **"+tw.location.name+"**: **"
-+Math.round(tw.current.temp_c)
++"&q="+encodeURIComponent(cidade)+"&days=3&lang=pt",{},20000)).json();
+res=tw.error?"Erro: "+tw.error.message
+:"Em **"+tw.location.name+"**: **"+Math.round(tw.current.temp_c)
 +" graus**, "+tw.current.condition.text+"."
 }
 else if(modo==="imagem"){
-var prompt=texto
-.replace(/gera|cria|faz|quero|imagem|foto|de/gi,"")
-.trim()||texto;
+var prompt=texto.replace(/gera|cria|faz|quero|imagem|foto|de/gi,"").trim()||texto;
 res="Imagem gerada: **"+prompt+"**";
 extra="<img class='prev' src='https://image.pollinations.ai/prompt/"
 +encodeURIComponent(prompt+", ultra detailed, no text")
-+"?width=1280&height=720&seed="
-+Math.floor(Math.random()*999999)
++"?width=1280&height=720&seed="+Math.floor(Math.random()*999999)
 +"&nologo=true&model=flux'>"
 }
 else if(modo==="web"){
 var links=await buscarWeb(texto);
 if(links.length){
 res=await conversar(
-"Responda com base nas fontes, sem Wikipedia.\nPergunta: "
-+texto+"\n"
+"Responda com base nas fontes, sem Wikipedia.\nPergunta: "+texto+"\n"
 +links.slice(0,8).map(function(l){
 return l.titulo+"\n"+l.descricao
-}).join("\n\n").slice(0,5000)
-);
+}).join("\n\n").slice(0,5000));
 extra=htmlLinks(links)
 }
-else
-res=await conversar(texto)
+else res=await conversar(texto)
 }
-else
-res=await conversar(texto);
-}catch(erro){
-res="Deu uma travada: "+erro.message
-}
+else res=await conversar(texto);
+}catch(erro){res="Deu uma travada: "+erro.message}
 var loading=$("loadingMsg");
-if(loading)
-loading.remove();
+if(loading)loading.remove();
 $("areaChat").innerHTML+=
 "<div class='msg ia'><div class='autor'>NAVEGATION</div>"
 +formatar(res)+extra+"</div>";
-historico.push(
-{role:"user",content:texto},
-{role:"assistant",content:res}
-);
-if(modo!=="videos"&&modo!=="imagem")
-falarIA(res);
+historico.push({role:"user",content:texto},
+{role:"assistant",content:res});
+if(modo!=="videos"&&modo!=="imagem")falarIA(res);
 if(conv){
-conv.msgs.push({
-role:"ia",
-texto:res,
-extra:extra
-});
-sal("nav_conversas",conversas);
-renderConversas()
+conv.msgs.push({role:"ia",texto:res,extra:extra});
+sal("nav_conversas",conversas);renderConversas()
 }
 }
 $("formGrande").onsubmit=enviar;
 $("formBaixo").onsubmit=enviar;
-$("btnMaisGrande").onclick=function(){
-$("menuGrande").classList.toggle("show")
-};
-$("btnMaisBaixo").onclick=function(){
-$("menuBaixo").classList.toggle("show")
-};
+$("btnMaisGrande").onclick=function(){$("menuGrande").classList.toggle("show")};
+$("btnMaisBaixo").onclick=function(){$("menuBaixo").classList.toggle("show")};
 $("btnVozGrande").onclick=function(e){
-ouvirVoz(e.currentTarget,$("inputGrande"),function(){
-enviar()
-})
+ouvirVoz(e.currentTarget,$("inputGrande"),function(){enviar()})
 };
 $("btnVozBaixo").onclick=function(e){
-ouvirVoz(e.currentTarget,$("inputBaixo"),function(){
-enviar()
-})
+ouvirVoz(e.currentTarget,$("inputBaixo"),function(){enviar()})
 };
 $("btnVozGrafics").onclick=function(e){
 ouvirVoz(e.currentTarget,$("perguntaComparar"),null)
 };
 $("btnVozNV").onclick=function(e){
-ouvirVoz(e.currentTarget,$("inputNV"),function(){
-pesquisarNV()
-})
+ouvirVoz(e.currentTarget,$("inputNV"),function(){pesquisarNV()})
 };
 function caixaAnexo(d){
-return d==="grafics"
-?$("areaAnexoGrafics")
-:d==="navevideo"
-?$("areaAnexoNV")
-:$("areaAnexo")
+return d==="grafics"?$("areaAnexoGrafics")
+:d==="navevideo"?$("areaAnexoNV"):$("areaAnexo")
 }
 function mostrarAnexo(){
 var caixa=caixaAnexo(destinoAnexo);
 if(!caixa||!anexoAtual)return;
-caixa.innerHTML=
-"<div class='card'>Carregado: "+esc(anexoAtual.nome)
-+(anexoAtual.isImage
-?"<img class='prev' src='"+anexoAtual.dataUrl+"'>"
-:"")
+caixa.innerHTML="<div class='card'>Carregado: "+esc(anexoAtual.nome)
++(anexoAtual.isImage?"<img class='prev' src='"+anexoAtual.dataUrl+"'>":"")
 +"<input class='campo' id='msgAnexo' placeholder='Mensagem sobre isso'>"
 +"<button class='principal' id='btnEnviarAnexo'>Enviar e pesquisar</button></div>"
 }
 $("fileInput").addEventListener("change",function(e){
-var f=e.target.files[0];
-if(!f)return;
+var f=e.target.files[0];if(!f)return;
 var r=new FileReader();
 if(f.type.startsWith("image")){
 r.onload=function(ev){
-anexoAtual={
-nome:f.name,
-dataUrl:ev.target.result,
-isImage:true,
-tipo:f.type
-};
+anexoAtual={nome:f.name,dataUrl:ev.target.result,isImage:true,tipo:f.type};
 mostrarAnexo()
 };
 r.readAsDataURL(f)
 }
 else{
 r.onload=function(ev){
-anexoAtual={
-nome:f.name,
-conteudo:String(ev.target.result).slice(0,20000),
-isImage:false
-};
+anexoAtual={nome:f.name,
+conteudo:String(ev.target.result).slice(0,20000),isImage:false};
 mostrarAnexo()
 };
 r.readAsText(f)
@@ -2391,14 +1815,10 @@ div.className="linha";
 div.innerHTML=
 "<input placeholder='Link, @perfil, nome exato ou dinheiro'>"
 +"<button class='acao btn-mic-linha'>Mic</button>"
-+"<select>"
-+"<option value='auto'>Automática</option>"
-+"<option>YouTube</option>"
-+"<option>Instagram</option>"
-+"<option>TikTok</option>"
-+"<option>Facebook</option>"
-+"<option>Dinheiro</option>"
-+"</select>"
++"<select><option value='auto'>Automática</option>"
++"<option>YouTube</option><option>Instagram</option>"
++"<option>TikTok</option><option>Facebook</option>"
++"<option>Dinheiro</option></select>"
 +"<button class='acao ativo btn-carregar'>Carregar</button>"
 +"<button class='acao btn-x'>X</button>"
 +"<div class='card-slot' style='flex-basis:100%'></div>";
@@ -2406,8 +1826,7 @@ $("listaComparar").appendChild(div)
 }
 $("btnAdicionar").onclick=adicionarLinha;
 function numeroDoTexto(t){
-var m=String(t).toLowerCase()
-.replace(/\./g,"")
+var m=String(t).toLowerCase().replace(/\./g,"")
 .match(/([\d]+(?:,\d+)?)\s*(bilh|milh|mil|mi|k|m)?/);
 if(!m)return 0;
 var v=parseFloat(m[1].replace(",","."));
@@ -2417,23 +1836,15 @@ else if(["mil","k"].includes(m[2]))v*=1e3;
 return Math.round(v)
 }
 async function montarCanal(c){
-var st=c.statistics;
-var views=Number(st.viewCount||0);
-return{
-nome:c.snippet.title,
+var st=c.statistics,views=Number(st.viewCount||0);
+return{nome:c.snippet.title,
 user:(c.snippet.customUrl||"").replace(/^@/,""),
-plataforma:"YouTube",
-foto:c.snippet.thumbnails.high.url,
+plataforma:"YouTube",foto:c.snippet.thumbnails.high.url,
 url:"https://www.youtube.com/channel/"+c.id,
-seguidores:Number(st.subscriberCount||0),
-views:views,
-monetizacao:
-Number(st.subscriberCount||0)>=1000
-?"Provavelmente sim"
-:"Não confirmado",
-faturamento:Math.round(views/1000*12),
-links:[]
-}
+seguidores:Number(st.subscriberCount||0),views:views,
+monetizacao:Number(st.subscriberCount||0)>=1000
+?"Provavelmente sim":"Não confirmado",
+faturamento:Math.round(views/1000*12),links:[]}
 }
 async function canalYouTube(entrada){
 var m=entrada.match(/youtube\.com\/channel\/(UC[\w-]+)/i);
@@ -2443,17 +1854,13 @@ m=entrada.match(/youtube\.com\/@([\w.-]+)/i)
 var handle=m?m[1]:null;
 if(id||handle){
 var url=id
-?"https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id="
-+id+"&key="+YT
+?"https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id="+id+"&key="+YT
 :"https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&forHandle="
 +encodeURIComponent(handle)+"&key="+YT;
 var d=await (await ft(url,{},20000)).json();
-if(d.items&&d.items.length)
-return montarCanal(d.items[0])
+if(d.items&&d.items.length)return montarCanal(d.items[0])
 }
-var canais=await canaisBusca(
-(handle||entrada).replace(/^@/,"").trim()
-);
+var canais=await canaisBusca((handle||entrada).replace(/^@/,"").trim());
 return canais.length?montarCanal(canais[0]):null
 }
 function usuarioDaUrl(url){
@@ -2461,28 +1868,17 @@ try{
 var partes=new URL(url).pathname.split("/").filter(Boolean);
 for(var parte of partes){
 var limpo=parte.replace(/^@/,"");
-if(
-!["p","reel","video","watch","channel"]
-.includes(limpo.toLowerCase())
-&&!/^\d+$/.test(limpo)
-)
-return limpo
+if(!["p","reel","video","watch","channel"].includes(limpo.toLowerCase())
+&&!/^\d+$/.test(limpo))return limpo
 }
 return ""
-}catch(e){
-return ""
-}
+}catch(e){return ""}
 }
 function avatarDaRede(url,rede){
 var user=usuarioDaUrl(url);
-var servico={
-"Instagram":"instagram",
-"TikTok":"tiktok",
-"Facebook":"facebook"
-}[rede.nome];
+var servico={"Instagram":"instagram","TikTok":"tiktok","Facebook":"facebook"}[rede.nome];
 if(servico&&user)
-return "https://unavatar.io/"+servico+"/"
-+encodeURIComponent(user);
+return "https://unavatar.io/"+servico+"/"+encodeURIComponent(user);
 return fotoGerada(user||rede.nome)
 }
 function thumbDaUrl(url){
@@ -2491,133 +1887,77 @@ return "https://image.thum.io/get/width/640/crop/360/noanimate/"+url
 async function itemGenerico(entrada,plataforma){
 var nome=entrada.replace(/^@/,"").trim();
 var links=(await buscarWeb(nome+" seguidores perfil"))
-.filter(function(l){
-return pontuar(nome,l.titulo,"")>=500
-});
-var texto=links.map(function(l){
-return l.titulo+" "+l.descricao
-}).join(" ");
+.filter(function(l){return pontuar(nome,l.titulo,"")>=500});
+var texto=links.map(function(l){return l.titulo+" "+l.descricao}).join(" ");
 function achar(palavras){
 var valores=[];
 palavras.forEach(function(p){
-var re=new RegExp(
-"([\\d][\\d.,]*\\s*(?:bilh\\w*|milh\\w*|mil|mi|k|m)?)\\s*"+p,
-"gi"
-);
-var mm;
+var re=new RegExp("([\\d][\\d.,]*\\s*(?:bilh\\w*|milh\\w*|mil|mi|k|m)?)\\s*"+p,"gi"),mm;
 while((mm=re.exec(texto))){
 var v=numeroDoTexto(mm[1]);
-if(v>0)
-valores.push(v)
+if(v>0)valores.push(v)
 }
 });
 return valores.length
-?valores.sort(function(a,b){
-return a-b
-})[Math.floor(valores.length/2)]
+?valores.sort(function(a,b){return a-b})[Math.floor(valores.length/2)]
 :0
 }
 var views=achar(["visualiza","views"]);
-return{
-nome:nome,
-user:"",
+return{nome:nome,user:"",
 plataforma:plataforma!=="auto"?plataforma:"Web",
-foto:fotoGerada(nome),
-url:links[0]?links[0].url:"",
+foto:fotoGerada(nome),url:links[0]?links[0].url:"",
 seguidores:achar(["seguidores","followers","inscritos"]),
-views:views,
-monetizacao:"Não confirmado",
-faturamento:views?Math.round(views/1000*12):0,
-links:links
-}
+views:views,monetizacao:"Não confirmado",
+faturamento:views?Math.round(views/1000*12):0,links:links}
 }
 function htmlCard(item){
 return "<div class='card'>"
 +"<div style='display:flex;gap:12px;align-items:center'>"
 +"<img class='foto' src='"+item.foto+"'><div><b>"
-+esc(semEmoji(item.nome))
-+"</b><div style='color:#22d3ee;font-size:13px'>"
-+esc(item.plataforma)
-+"</div>"
-+(item.url
-?"<a class='btn-ver' target='_blank' href='"+item.url+"'>Ver perfil</a>"
-:"")
++esc(semEmoji(item.nome))+"</b>"
++"<div style='color:#22d3ee;font-size:13px'>"+esc(item.plataforma)+"</div>"
++(item.url?"<a class='btn-ver' target='_blank' href='"+item.url+"'>Ver perfil</a>":"")
 +"</div></div><div class='grid'>"
-+"<div class='numero'><span>Seguidores</span><b>"
-+num(item.seguidores)+"</b></div>"
-+"<div class='numero'><span>Views</span><b>"
-+num(item.views)+"</b></div>"
-+"<div class='numero'><span>Monetização</span>"
-+"<b style='font-size:13px'>"+esc(item.monetizacao)+"</b></div>"
++"<div class='numero'><span>Seguidores</span><b>"+num(item.seguidores)+"</b></div>"
++"<div class='numero'><span>Views</span><b>"+num(item.views)+"</b></div>"
++"<div class='numero'><span>Monetização</span><b style='font-size:13px'>"
++esc(item.monetizacao)+"</b></div>"
 +"<div class='numero'><span>Faturou (estimativa)</span><b>R$ "
 +num(item.faturamento)+"</b></div></div>"
-+(item.links&&item.links.length
-?htmlLinks(item.links)
-:"")
++(item.links&&item.links.length?htmlLinks(item.links):"")
 +"</div>"
 }
 async function carregarItem(div){
 var entrada=div.querySelector("input").value.trim();
 var plataforma=div.querySelector("select").value;
 var slot=div.querySelector(".card-slot");
-if(!entrada)
-return alert("Coloca link, @ ou nome exato");
+if(!entrada)return alert("Coloca link, @ ou nome exato");
 slot.innerHTML="<div class='spinner'></div>";
 var item=null;
-var dinheiro=
-/r\$|reais/i.test(entrada)
-?numeroDoTexto(entrada)
-:0;
+var dinheiro=/r\$|reais/i.test(entrada)?numeroDoTexto(entrada):0;
 try{
 if(plataforma==="Dinheiro"||dinheiro>0)
-item={
-nome:entrada,
-plataforma:"Dinheiro",
-foto:fotoGerada("R$"),
-url:"",
-seguidores:0,
-views:0,
-monetizacao:"Não se aplica",
-faturamento:dinheiro||numeroDoTexto(entrada),
-links:[]
-};
-else if(
-plataforma==="YouTube"
-||/youtube\.com|youtu\.be/i.test(entrada)
-)
+item={nome:entrada,plataforma:"Dinheiro",foto:fotoGerada("R$"),url:"",
+seguidores:0,views:0,monetizacao:"Não se aplica",
+faturamento:dinheiro||numeroDoTexto(entrada),links:[]};
+else if(plataforma==="YouTube"||/youtube\.com|youtu\.be/i.test(entrada))
 item=await canalYouTube(entrada);
-else
-item=await itemGenerico(entrada,plataforma);
-if(!item)
-item=await itemGenerico(entrada,plataforma);
-}catch(e){
-item=await itemGenerico(entrada,plataforma)
-}
-div._item=item;
-slot.innerHTML=htmlCard(item);
-falarIA(
-"Carreguei "+item.nome+". "
-+num(item.seguidores)+" seguidores."
-)
+else item=await itemGenerico(entrada,plataforma);
+if(!item)item=await itemGenerico(entrada,plataforma);
+}catch(e){item=await itemGenerico(entrada,plataforma)}
+div._item=item;slot.innerHTML=htmlCard(item);
+falarIA("Carreguei "+item.nome+". "+num(item.seguidores)+" seguidores.")
 }
 $("listaComparar").addEventListener("click",function(e){
 var div=e.target.closest(".linha");
 if(!div)return;
 var mic=e.target.closest(".btn-mic-linha");
 if(mic){
-ouvirVoz(
-mic,
-div.querySelector("input"),
-function(){
-carregarItem(div)
-}
-);
+ouvirVoz(mic,div.querySelector("input"),function(){carregarItem(div)});
 return
 }
-if(e.target.closest(".btn-carregar"))
-carregarItem(div);
-if(e.target.closest(".btn-x"))
-div.remove()
+if(e.target.closest(".btn-carregar"))carregarItem(div);
+if(e.target.closest(".btn-x"))div.remove()
 });
 function pontuacao(i){
 return Math.log10(1+i.seguidores)*3
@@ -2626,113 +1966,65 @@ return Math.log10(1+i.seguidores)*3
 }
 $("btnComparar").onclick=async function(){
 for(var div of Array.from($("listaComparar").children))
-if(
-div.querySelector("input").value.trim()
-&&!div._item
-)
+if(div.querySelector("input").value.trim()&&!div._item)
 await carregarItem(div);
-var itens=
-Array.from($("listaComparar").children)
-.map(function(d){
-return d._item
-})
-.filter(Boolean);
-if(itens.length<2)
-return alert("Coloca pelo menos 2");
-var pergunta=
-$("perguntaComparar").value.trim()
-||"Quem é o maior?";
-var vencedor=itens.slice()
-.sort(function(a,b){
+var itens=Array.from($("listaComparar").children)
+.map(function(d){return d._item}).filter(Boolean);
+if(itens.length<2)return alert("Coloca pelo menos 2");
+var pergunta=$("perguntaComparar").value.trim()||"Quem é o maior?";
+var vencedor=itens.slice().sort(function(a,b){
 return pontuacao(b)-pontuacao(a)
 })[0];
 $("resultadoGrafics").innerHTML="<div class='spinner'></div>";
 var explicacao=await conversar(
-"MODO GRAFICS, formal, sem emojis. Pergunta: "
-+pergunta+"\n"
+"MODO GRAFICS, formal, sem emojis. Pergunta: "+pergunta+"\n"
 +itens.map(function(i){
-return i.nome
-+" seguidores "+num(i.seguidores)
-+", views "+num(i.views)
+return i.nome+" seguidores "+num(i.seguidores)+", views "+num(i.views)
 }).join("\n")
-+"\nVencedor: "+vencedor.nome+". Explique."
-);
++"\nVencedor: "+vencedor.nome+". Explique.");
 ultimaExplicacao=explicacao;
 $("resultadoGrafics").innerHTML=
-"<div class='vencedor'>"
-+formatar(explicacao)
+"<div class='vencedor'>"+formatar(explicacao)
 +"<button class='principal' id='btnOuvirExp'>Ouvir explicação</button></div>"
 +itens.map(htmlCard).join("");
 $("btnOuvirExp").onclick=function(){
-if(!som){
-som=true;
-atualizarSom()
-}
+if(!som){som=true;atualizarSom()}
 falarIA(ultimaExplicacao)
 }
 };
 function embedDaUrl(url){
 var u;
-try{
-u=new URL(url)
-}catch(e){
-return null
-}
-var host=u.hostname.replace(/^www\.|^m\./,"");
-var caminho=u.pathname;
-var m;
+try{u=new URL(url)}catch(e){return null}
+var host=u.hostname.replace(/^www\.|^m\./,""),caminho=u.pathname,m;
 if(host==="youtube.com"||host==="youtu.be"){
 m=url.match(/(?:v=|youtu\.be\/|shorts\/|live\/)([\w-]{6,})/);
-if(m)
-return{
-src:"https://www.youtube.com/embed/"+m[1]
-+"?autoplay=1&rel=0&playsinline=1"
-}
+if(m)return{src:"https://www.youtube.com/embed/"+m[1]+"?autoplay=1&rel=0&playsinline=1"}
 }
 if(host==="instagram.com"){
 m=caminho.match(/^\/(p|reel|reels|tv)\/([\w-]+)/);
-if(m)
-return{
-src:"https://www.instagram.com/"
-+(m[1]==="reels"?"reel":m[1])
-+"/"+m[2]+"/embed",
-vertical:true
-}
+if(m)return{src:"https://www.instagram.com/"
++(m[1]==="reels"?"reel":m[1])+"/"+m[2]+"/embed",vertical:true}
 }
 if(host==="tiktok.com"){
 m=caminho.match(/\/video\/(\d+)/);
-if(m)
-return{
-src:"https://www.tiktok.com/embed/v2/"+m[1],
-vertical:true
-}
+if(m)return{src:"https://www.tiktok.com/embed/v2/"+m[1],vertical:true}
 }
 if(host==="facebook.com"||host==="fb.watch")
-return{
-src:"https://www.facebook.com/plugins/video.php?href="
-+encodeURIComponent(url)
-+"&show_text=false&autoplay=true"
-};
+return{src:"https://www.facebook.com/plugins/video.php?href="
++encodeURIComponent(url)+"&show_text=false&autoplay=true"};
 if(host==="open.spotify.com"){
 m=caminho.match(/^\/(track|album|playlist|episode|show)\/([\w]+)/);
-if(m)
-return{
-src:"https://open.spotify.com/embed/"+m[1]+"/"+m[2]
-}
+if(m)return{src:"https://open.spotify.com/embed/"+m[1]+"/"+m[2]}
 }
 return null
 }
 function acoesPlayer(){
 var likes=ler("nav_likes",{});
 return "<div class='acoes'>"
-+"<button class='acao "
-+(likes[playerAtual.videoId]?"ativo":"")
-+"' id='btnLike'>"
-+(likes[playerAtual.videoId]?"Curtido":"Like")
-+"</button>"
++"<button class='acao "+(likes[playerAtual.videoId]?"ativo":"")+"' id='btnLike'>"
++(likes[playerAtual.videoId]?"Curtido":"Like")+"</button>"
 +"<button class='acao' id='btnCompartilhar'>Compartilhar</button>"
-+"<a class='acao' target='_blank' href='"
-+playerAtual.url+"'>Abrir original</a></div>"
++"<a class='acao' target='_blank' href='"+playerAtual.url+"'>Abrir original</a></div>"
 +"<h4>Comentários</h4>"
 +"<div style='display:flex;gap:8px'>"
 +"<input id='inputComentario' class='campo' placeholder='Comentar'>"
@@ -2741,8 +2033,7 @@ return "<div class='acoes'>"
 }
 function mostrarMeusComentarios(){
 if(!playerAtual)return;
-var lista=
-ler("nav_comentarios",{})[playerAtual.videoId]||[];
+var lista=ler("nav_comentarios",{})[playerAtual.videoId]||[];
 var caixa=$("meusComentarios");
 if(!caixa)return;
 caixa.innerHTML=lista.map(function(c){
@@ -2753,40 +2044,30 @@ return "<div class='comentario'>"
 }).join("")
 }
 async function abrirVideo(videoId){
-playerAtual={
-videoId:videoId,
-url:"https://www.youtube.com/watch?v="+videoId,
-titulo:""
-};
+playerAtual={videoId:videoId,
+url:"https://www.youtube.com/watch?v="+videoId,titulo:""};
 $("playerConteudo").innerHTML=
-"<iframe class='player-frame' src='https://www.youtube.com/embed/"
-+videoId
+"<iframe class='player-frame' src='https://www.youtube.com/embed/"+videoId
 +"?autoplay=1&rel=0&playsinline=1' "
 +"allow='autoplay; encrypted-media; picture-in-picture' allowfullscreen></iframe>"
 +"<h3 id='playerTitulo'>Carregando...</h3>"
-+acoesPlayer()
-+"<div id='relacionadosPlayer'></div>";
++acoesPlayer()+"<div id='relacionadosPlayer'></div>";
 $("modalPlayer").classList.add("show");
 mostrarMeusComentarios();
 try{
 var d=await (await ft(
-"https://www.googleapis.com/youtube/v3/videos?part=snippet&id="
-+videoId+"&key="+YT,
+"https://www.googleapis.com/youtube/v3/videos?part=snippet&id="+videoId+"&key="+YT,
 {},20000)).json();
 var video=d.items&&d.items[0];
 if(video){
 playerAtual.titulo=video.snippet.title;
-$("playerTitulo").textContent=
-semEmoji(playerAtual.titulo);
+$("playerTitulo").textContent=semEmoji(playerAtual.titulo);
 var rel=await buscarVideos(playerAtual.titulo);
 $("relacionadosPlayer").innerHTML=
 "<h3>Relacionados</h3><div class='rel-grid'>"
-+htmlVideos(
-rel.filter(function(v){
++htmlVideos(rel.filter(function(v){
 return v.videoId!==videoId
-}).slice(0,6)
-)
-+"</div>"
+}).slice(0,6))+"</div>"
 }
 }catch(e){}
 }
@@ -2796,77 +2077,52 @@ $("modalPlayer").classList.add("show");
 try{
 var d=await (await ft(
 "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id="
-+canalId+"&key="+YT,
-{},20000)).json();
++canalId+"&key="+YT,{},20000)).json();
 var c=d.items[0];
-playerAtual={
-videoId:"canal:"+canalId,
-url:"https://www.youtube.com/channel/"+canalId,
-titulo:c.snippet.title
-};
+playerAtual={videoId:"canal:"+canalId,
+url:"https://www.youtube.com/channel/"+canalId,titulo:c.snippet.title};
 $("playerConteudo").innerHTML=
 "<div style='text-align:center'>"
 +"<img src='"+c.snippet.thumbnails.high.url+"' "
 +"style='width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #ef4444'>"
 +"<h3>"+esc(semEmoji(c.snippet.title))+"</h3>"
-+"<div class='small'>"
-+num(c.statistics.subscriberCount)
-+" inscritos</div></div>"
-+acoesPlayer()
-+"<div id='videosDoCanal'><div class='spinner'></div></div>";
++"<div class='small'>"+num(c.statistics.subscriberCount)+" inscritos</div></div>"
++acoesPlayer()+"<div id='videosDoCanal'><div class='spinner'></div></div>";
 mostrarMeusComentarios();
 var v=await (await ft(
 "https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=date&maxResults=24&channelId="
-+canalId+"&key="+YT,
-{},20000)).json();
++canalId+"&key="+YT,{},20000)).json();
 $("videosDoCanal").innerHTML=
 "<div class='rel-grid'>"
 +htmlVideos((v.items||[]).map(function(x){
-return{
-titulo:x.snippet.title,
-videoId:x.id.videoId,
-canal:x.snippet.channelTitle,
-thumb:x.snippet.thumbnails.high.url
-}
-}))
-+"</div>";
+return{titulo:x.snippet.title,videoId:x.id.videoId,
+canal:x.snippet.channelTitle,thumb:x.snippet.thumbnails.high.url}
+}))+"</div>";
 }catch(e){
-$("playerConteudo").innerHTML=
-"<p>ERRO: "+esc(e.message)+"</p>"
+$("playerConteudo").innerHTML="<p>ERRO: "+esc(e.message)+"</p>"
 }
 }
 function abrirEmbed(item){
 var embed=embedDaUrl(item.url);
-playerAtual={
-videoId:item.url,
-url:item.url,
-titulo:item.titulo||""
-};
+playerAtual={videoId:item.url,url:item.url,titulo:item.titulo||""};
 $("playerConteudo").innerHTML=
-"<iframe class='player-frame "
-+(embed&&embed.vertical?"vertical":"")
+"<iframe class='player-frame "+(embed&&embed.vertical?"vertical":"")
 +"' src='"+esc(embed?embed.src:item.url)
 +"' allow='autoplay; encrypted-media; fullscreen' allowfullscreen></iframe>"
-+"<h3>"+esc(semEmoji(item.titulo||""))+"</h3>"
-+acoesPlayer();
++"<h3>"+esc(semEmoji(item.titulo||""))+"</h3>"+acoesPlayer();
 $("modalPlayer").classList.add("show");
 mostrarMeusComentarios()
 }
 function abrirPerfil(item){
 var embed=embedDaUrl(item.url);
-playerAtual={
-videoId:item.url,
-url:item.url,
-titulo:item.titulo||""
-};
+playerAtual={videoId:item.url,url:item.url,titulo:item.titulo||""};
 $("playerConteudo").innerHTML=
 "<div style='text-align:center'>"
 +"<img src='"+item.thumb+"' "
 +"style='width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #ef4444'>"
 +"<h3>"+esc(semEmoji(item.titulo||"Perfil"))+"</h3></div>"
 +(embed
-?"<iframe class='player-frame "
-+(embed.vertical?"vertical":"")
+?"<iframe class='player-frame "+(embed.vertical?"vertical":"")
 +"' src='"+esc(embed.src)+"' allowfullscreen></iframe>"
 :"<img class='prev' src='"+thumbDaUrl(item.url)+"'>")
 +acoesPlayer();
@@ -2878,118 +2134,66 @@ $("playerConteudo").innerHTML="";
 $("modalPlayer").classList.remove("show")
 };
 var REDES=(
-"YouTube|youtube.com,"
-+"Instagram|instagram.com,"
-+"TikTok|tiktok.com,"
-+"Facebook|facebook.com,"
-+"X Twitter|x.com,"
-+"WhatsApp|whatsapp.com,"
-+"Telegram|telegram.org,"
-+"Snapchat|snapchat.com,"
-+"Pinterest|pinterest.com,"
-+"Reddit|reddit.com,"
-+"LinkedIn|linkedin.com,"
-+"Threads|threads.net,"
-+"Twitch|twitch.tv,"
-+"Discord|discord.com,"
-+"Kwai|kwai.com,"
-+"Vimeo|vimeo.com,"
-+"Rumble|rumble.com,"
-+"Kick|kick.com,"
-+"Spotify|spotify.com,"
-+"SoundCloud|soundcloud.com,"
-+"GitHub|github.com,"
-+"Bluesky|bsky.app,"
-+"Roblox|roblox.com,"
-+"Shopee|shopee.com.br,"
-+"Mercado Livre|mercadolivre.com.br,"
-+"Amazon|amazon.com.br,"
-+"Netflix|netflix.com"
-)
-.split(",")
-.map(function(x){
+"YouTube|youtube.com,Instagram|instagram.com,TikTok|tiktok.com,"
++"Facebook|facebook.com,X Twitter|x.com,WhatsApp|whatsapp.com,"
++"Telegram|telegram.org,Snapchat|snapchat.com,Pinterest|pinterest.com,"
++"Reddit|reddit.com,LinkedIn|linkedin.com,Threads|threads.net,"
++"Twitch|twitch.tv,Discord|discord.com,Kwai|kwai.com,Vimeo|vimeo.com,"
++"Rumble|rumble.com,Kick|kick.com,Spotify|spotify.com,"
++"SoundCloud|soundcloud.com,GitHub|github.com,Bluesky|bsky.app,"
++"Roblox|roblox.com,Shopee|shopee.com.br,"
++"Mercado Livre|mercadolivre.com.br,Amazon|amazon.com.br,Netflix|netflix.com"
+).split(",").map(function(x){
 var p=x.split("|");
-return{
-nome:p[0],
-dominio:p[1]
-}
+return{nome:p[0],dominio:p[1]}
 });
-var redeAtual=REDES[0];
-var nvResultados=[];
+var redeAtual=REDES[0],nvResultados=[];
 REDES.forEach(function(r,i){
 var o=document.createElement("option");
-o.value=i;
-o.textContent=r.nome;
+o.value=i;o.textContent=r.nome;
 $("selectRedeNV").appendChild(o)
 });
 function mostrarHistoricoNV(){
-var lista=
-ler("nav_nv_historico",{})[redeAtual.nome]||[];
+var lista=ler("nav_nv_historico",{})[redeAtual.nome]||[];
 $("historicoNV").innerHTML=
-[
-["Todos","todos"],
-["Vídeos","videos"],
-["Shorts","shorts"],
-["Lives","lives"],
-["Posts","posts"],
-["Perfis","perfis"]
-]
+[["Todos","todos"],["Vídeos","videos"],["Shorts","shorts"],
+["Lives","lives"],["Posts","posts"],["Perfis","perfis"]]
 .map(function(par){
-return "<button class='nv-chip' data-filtro='"
-+par[1]+"'>"+par[0]+"</button>"
+return "<button class='nv-chip' data-filtro='"+par[1]+"'>"+par[0]+"</button>"
 }).join("")
 +lista.map(function(t){
-return "<button class='nv-chip' data-termo='"
-+esc(t)+"'>"+esc(t)+"</button>"
+return "<button class='nv-chip' data-termo='"+esc(t)+"'>"+esc(t)+"</button>"
 }).join("")
 }
 $("historicoNV").addEventListener("click",function(e){
 var f=e.target.closest("[data-filtro]");
 var t=e.target.closest("[data-termo]");
-if(f){
-$("filtroNV").value=f.dataset.filtro;
-pesquisarNV()
-}
-if(t){
-$("inputNV").value=t.dataset.termo;
-pesquisarNV()
-}
+if(f){$("filtroNV").value=f.dataset.filtro;pesquisarNV()}
+if(t){$("inputNV").value=t.dataset.termo;pesquisarNV()}
 });
 function renderNV(itens){
 nvResultados=itens;
 var caixa=$("resultadosNV");
-var ehPerfis=
-itens.length
-&&itens.every(function(i){
-return i.perfil
-});
+var ehPerfis=itens.length&&itens.every(function(i){return i.perfil});
 caixa.className=ehPerfis?"nv-perfis":"nv-grid";
 if(ehPerfis){
 caixa.innerHTML=itens.map(function(item,i){
 return "<button class='nv-perfil' data-indice='"+i+"'>"
 +"<img src='"+item.thumb+"'><b>"
-+esc(semEmoji(item.titulo))
-+"</b></button>"
-}).join("")
-||"<p class='small'>ERRO 503.</p>";
++esc(semEmoji(item.titulo))+"</b></button>"
+}).join("")||"<p class='small'>ERRO 503.</p>";
 return
 }
 caixa.innerHTML=itens.map(function(item,i){
 return "<div class='nv-card' data-indice='"+i+"'>"
 +"<img class='capa' src='"+item.thumb+"'>"
-+"<div class='corpo'><b>"
-+esc(semEmoji(item.titulo))
-+"</b><div class='small'>"
-+esc(semEmoji(item.canal||redeAtual.nome))
-+"</div>"
-+"<div class='nv-acoes'>"
-+"<button>▶ Assistir aqui</button>"
-+"<a target='_blank' href='"+item.url+"'>Validar no "
-+esc(redeAtual.nome)+"</a></div>"
++"<div class='corpo'><b>"+esc(semEmoji(item.titulo))+"</b>"
++"<div class='small'>"+esc(semEmoji(item.canal||redeAtual.nome))+"</div>"
++"<div class='nv-acoes'><button>▶ Assistir aqui</button>"
++"<a target='_blank' href='"+item.url+"'>Validar no "+esc(redeAtual.nome)+"</a></div>"
 +"<input class='nv-comentario' placeholder='Comentar'>"
 +"<div class='small comentarios-nv'></div></div></div>"
-}).join("")
-||"<p class='small'>ERRO 503: não encontrado.</p>"
+}).join("")||"<p class='small'>ERRO 503: não encontrado.</p>"
 }
 async function pesquisarNV(e){
 if(e)e.preventDefault();
@@ -2997,134 +2201,84 @@ var termo=$("inputNV").value.trim()||"em alta hoje";
 var filtro=$("filtroNV").value;
 $("resultadosNV").innerHTML="<div class='spinner'></div>";
 var h=ler("nav_nv_historico",{});
-h[redeAtual.nome]=
-[termo].concat(
-(h[redeAtual.nome]||[])
-.filter(function(x){
-return x!==termo
-})
+h[redeAtual.nome]=[termo].concat(
+(h[redeAtual.nome]||[]).filter(function(x){return x!==termo})
 ).slice(0,20);
 sal("nav_nv_historico",h);
 mostrarHistoricoNV();
-$("statusNV").textContent=
-"Procurando só no "+redeAtual.nome+"...";
+$("statusNV").textContent="Procurando só no "+redeAtual.nome+"...";
 try{
 if(redeAtual.nome==="YouTube"){
 var q=filtro==="shorts"?termo+" #shorts":termo;
 var d=await (await ft(
 "https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=50&q="
-+encodeURIComponent(q)
-+"&key="+YT
++encodeURIComponent(q)+"&key="+YT
 +(filtro==="perfis"?"&type=channel":"&type=video")
-+(filtro==="lives"?"&eventType=live":""),
-{},20000)).json();
++(filtro==="lives"?"&eventType=live":""),{},20000)).json();
 renderNV((d.items||[]).map(function(v){
 return filtro==="perfis"
-?{
-titulo:v.snippet.title,
-canal:v.snippet.title,
-perfil:true,
-canalId:v.snippet.channelId,
-thumb:v.snippet.thumbnails.high.url,
-url:"https://www.youtube.com/channel/"+v.snippet.channelId
-}
-:{
-titulo:v.snippet.title,
-canal:v.snippet.channelTitle,
-thumb:v.snippet.thumbnails.high.url,
-videoId:v.id.videoId,
-url:"https://www.youtube.com/watch?v="+v.id.videoId
-}
+?{titulo:v.snippet.title,canal:v.snippet.title,perfil:true,
+canalId:v.snippet.channelId,thumb:v.snippet.thumbnails.high.url,
+url:"https://www.youtube.com/channel/"+v.snippet.channelId}
+:{titulo:v.snippet.title,canal:v.snippet.channelTitle,
+thumb:v.snippet.thumbnails.high.url,videoId:v.id.videoId,
+url:"https://www.youtube.com/watch?v="+v.id.videoId}
 }));
 $("statusNV").textContent="Resultados no YouTube";
 }
 else{
-var palavras={
-todos:"video",
-videos:"video",
-shorts:"reels shorts",
-lives:"live",
-posts:"post",
-perfis:"perfil"
-}[filtro]||"video";
-var links=[];
-var vistos=new Set();
+var palavras={todos:"video",videos:"video",shorts:"reels shorts",
+lives:"live",posts:"post",perfis:"perfil"}[filtro]||"video";
+var links=[],vistos=new Set();
 for(var consulta of [
 "site:"+redeAtual.dominio+" "+termo+" "+palavras,
 redeAtual.nome+" "+termo+" "+palavras
 ]){
 (await buscarWeb(consulta)).forEach(function(l){
-if(
-l.url.includes(redeAtual.dominio)
-&&!vistos.has(l.url)
-){
-vistos.add(l.url);
-links.push(l)
+if(l.url.includes(redeAtual.dominio)&&!vistos.has(l.url)){
+vistos.add(l.url);links.push(l)
 }
 });
-if(links.length>=8)
-break
+if(links.length>=8)break
 }
 renderNV(links.map(function(l){
-return{
-titulo:l.titulo,
-canal:redeAtual.nome,
-perfil:filtro==="perfis",
-thumb:filtro==="perfis"
-?avatarDaRede(l.url,redeAtual)
-:thumbDaUrl(l.url),
-url:l.url
-}
+return{titulo:l.titulo,canal:redeAtual.nome,perfil:filtro==="perfis",
+thumb:filtro==="perfis"?avatarDaRede(l.url,redeAtual):thumbDaUrl(l.url),
+url:l.url}
 }));
-$("statusNV").textContent=
-links.length
-?links.length+" resultados"
-:"ERRO 503.";
+$("statusNV").textContent=links.length?links.length+" resultados":"ERRO 503.";
 }
-}catch(erro){
-$("statusNV").textContent="ERRO: "+erro.message
-}
+}catch(erro){$("statusNV").textContent="ERRO: "+erro.message}
 }
 $("formNV").onsubmit=pesquisarNV;
-$("filtroNV").onchange=function(){
-pesquisarNV()
-};
+$("filtroNV").onchange=function(){pesquisarNV()};
 async function selecionarRede(comEspera){
 redeAtual=REDES[Number($("selectRedeNV").value||0)];
 $("nomeRedeNV").textContent=redeAtual.nome;
 mostrarHistoricoNV();
 if(comEspera){
-$("txtLoadNV").textContent=
-"Carregando "+redeAtual.nome+"...";
+$("txtLoadNV").textContent="Carregando "+redeAtual.nome+"...";
 $("loadNV").classList.add("show");
 await esperar(5000);
 $("loadNV").classList.remove("show")
 }
 pesquisarNV()
 }
-$("selectRedeNV").onchange=function(){
-selecionarRede(true)
-};
+$("selectRedeNV").onchange=function(){selecionarRede(true)};
 $("btnNaveVideo").onclick=function(){
 fecharMenu();
-if(!usuario)
-return abrirLogin();
-modoAtual="navevideo";
-atualizarLogo();
-esconder();
+if(!usuario)return abrirLogin();
+modoAtual="navevideo";atualizarLogo();esconder();
 $("telaNaveVideo").classList.remove("hidden");
-if(!$("resultadosNV").children.length)
-selecionarRede(true)
+if(!$("resultadosNV").children.length)selecionarRede(true)
 };
 $("btnSairNV").onclick=irInicio;
 $("resultadosNV").addEventListener("click",function(e){
 var perfil=e.target.closest(".nv-perfil");
 if(perfil){
 var itemP=nvResultados[Number(perfil.dataset.indice)];
-if(itemP&&itemP.canalId)
-abrirCanal(itemP.canalId);
-else if(itemP)
-abrirPerfil(itemP);
+if(itemP&&itemP.canalId)abrirCanal(itemP.canalId);
+else if(itemP)abrirPerfil(itemP);
 return
 }
 var card=e.target.closest(".nv-card");
@@ -3132,20 +2286,14 @@ if(!card)return;
 var item=nvResultados[Number(card.dataset.indice)];
 if(!item)return;
 if(e.target.closest("a,input"))return;
-if(item.videoId)
-abrirVideo(item.videoId);
-else
-abrirEmbed(item)
+if(item.videoId)abrirVideo(item.videoId);
+else abrirEmbed(item)
 });
 $("resultadosNV").addEventListener("keydown",function(e){
-if(
-e.key!=="Enter"
-||!e.target.classList.contains("nv-comentario")
-)return;
+if(e.key!=="Enter"||!e.target.classList.contains("nv-comentario"))return;
 var card=e.target.closest(".nv-card");
 card.querySelector(".comentarios-nv").innerHTML=
-"<b>"+esc(usuario?usuario.nome:"Visitante")+":</b> "
-+esc(e.target.value);
+"<b>"+esc(usuario?usuario.nome:"Visitante")+":</b> "+esc(e.target.value);
 e.target.value=""
 });
 document.addEventListener("click",async function(e){
@@ -3157,319 +2305,199 @@ $("menuBaixo").classList.remove("show");
 destinoAnexo=(arquivo||camera).dataset.destino||"chat";
 var f=$("fileInput");
 f.accept=camera?"image/*":arquivo.dataset.arquivo;
-if(camera)
-f.setAttribute("capture","environment");
-else
-f.removeAttribute("capture");
+if(camera)f.setAttribute("capture","environment");
+else f.removeAttribute("capture");
 f.value="";
-setTimeout(function(){
-f.click()
-},50);
+setTimeout(function(){f.click()},50);
 return
 }
 var canalChat=e.target.closest("[data-canal-chat]");
-if(canalChat)
-return abrirCanal(canalChat.dataset.canalChat);
+if(canalChat)return abrirCanal(canalChat.dataset.canalChat);
 var video=e.target.closest("[data-video]");
-if(video)
-return abrirVideo(video.dataset.video);
+if(video)return abrirVideo(video.dataset.video);
 var callBtn=e.target.closest("[data-call-btn]");
 if(callBtn){
 if(callBtn.dataset.callBtn==="aceitar"){
-if(pendente)
-$("btnAtender").click();
-else
-alert("A solicitação ainda está chegando, espera 2 segundos.");
+if(pendente)$("btnAtender").click();
+else alert("A solicitação ainda está chegando, espera 2 segundos.");
 }
 else{
-if(pendente)
-$("btnRecusar").click();
+if(pendente)$("btnRecusar").click();
 callBtn.textContent="Recusado";
 }
 return
 }
 if(e.target.id==="btnLike"&&playerAtual){
 var likes=ler("nav_likes",{});
-likes[playerAtual.videoId]=
-!likes[playerAtual.videoId];
+likes[playerAtual.videoId]=!likes[playerAtual.videoId];
 sal("nav_likes",likes);
-e.target.textContent=
-likes[playerAtual.videoId]?"Curtido":"Like";
+e.target.textContent=likes[playerAtual.videoId]?"Curtido":"Like";
 return
 }
 if(e.target.id==="btnCompartilhar"&&playerAtual){
 if(navigator.share){
 try{
-await navigator.share({
-title:playerAtual.titulo,
-url:playerAtual.url
-});
+await navigator.share({title:playerAtual.titulo,url:playerAtual.url});
 return
 }catch(err){}
 }
-try{
-await navigator.clipboard.writeText(playerAtual.url)
-}catch(err){}
+try{await navigator.clipboard.writeText(playerAtual.url)}catch(err){}
 return
 }
 if(e.target.id==="btnComentar"&&playerAtual){
-var input=$("inputComentario");
-var textoC=input.value.trim();
+var input=$("inputComentario"),textoC=input.value.trim();
 if(!textoC)return;
 var todosC=ler("nav_comentarios",{});
-if(!todosC[playerAtual.videoId])
-todosC[playerAtual.videoId]=[];
+if(!todosC[playerAtual.videoId])todosC[playerAtual.videoId]=[];
 todosC[playerAtual.videoId].unshift({
 nome:usuario?usuario.nome:"Visitante",
-foto:usuario?fotoUsuario():"",
-texto:textoC
-});
+foto:usuario?fotoUsuario():"",texto:textoC});
 sal("nav_comentarios",todosC);
-input.value="";
-mostrarMeusComentarios();
+input.value="";mostrarMeusComentarios();
 return
 }
 if(e.target.id==="btnEnviarAnexo"&&anexoAtual){
 var mensagem=($("msgAnexo").value||"").trim();
-var anexo=anexoAtual;
-var destino=destinoAnexo;
-anexoAtual=null;
-caixaAnexo(destino).innerHTML="";
+var anexo=anexoAtual,destino=destinoAnexo;
+anexoAtual=null;caixaAnexo(destino).innerHTML="";
 if(destino==="chat"){
-$("inputGrande").value=
-mensagem||("Analise: "+anexo.nome);
-enviar(null,anexo);
-return
+$("inputGrande").value=mensagem||("Analise: "+anexo.nome);
+enviar(null,anexo);return
 }
 var analise="";
 try{
 analise=anexo.isImage
 ?await conversar("Responda curto. "+mensagem,anexo)
-:await conversar(
-"Analise "+anexo.nome+". "
-+mensagem+"\n"+anexo.conteudo
-)
+:await conversar("Analise "+anexo.nome+". "+mensagem+"\n"+anexo.conteudo)
 }catch(err){}
-var termo=
-(mensagem||analise.split("\n")[0]||anexo.nome)
-.slice(0,120);
-if(destino==="grafics")
-$("perguntaComparar").value=termo;
-else{
-$("inputNV").value=termo;
-pesquisarNV()
-}
+var termo=(mensagem||analise.split("\n")[0]||anexo.nome).slice(0,120);
+if(destino==="grafics")$("perguntaComparar").value=termo;
+else{$("inputNV").value=termo;pesquisarNV()}
 return
 }
 });
 function dadosMsg(){
-return ler("nav_messengers",{
-pedidos:[],
-amigos:{},
-chats:{}
-})
+return ler("nav_messengers",{pedidos:[],amigos:{},chats:{}})
 }
-function salvarMsg(d){
-sal("nav_messengers",d)
-}
+function salvarMsg(d){sal("nav_messengers",d)}
 function chaveEmail(e){
 return encodeURIComponent(e).replace(/\./g,"%2E")
 }
 function chaveSimples(e){
-return String(e||"")
-.toLowerCase()
-.replace(/[^a-z0-9]/g,"_")
+return String(e||"").toLowerCase().replace(/[^a-z0-9]/g,"_")
 }
-function chaveChat(a,b){
-return [a,b].sort().join("|")
-}
-var ultimoPublish=0;
-var pessoasOnline={};
-var buscaMsgTimer=null;
+function chaveChat(a,b){return [a,b].sort().join("|")}
+var ultimoPublish=0,pessoasOnline={},buscaMsgTimer=null;
 var PERFIS_OFICIAIS=[
-{
-nome:"NAVEGATION Oficial",
-email:"oficial@navigation.app",
-oficial:true,
+{nome:"NAVEGATION Oficial",email:"oficial@navigation.app",oficial:true,
 foto:"https://ui-avatars.com/api/?name=N&background=164e63&color=22d3ee&size=256&bold=true",
-resposta:"Oi, eu sou o NAVEGATION Oficial."
-},
-{
-nome:"NAVEGATION GRAFICS",
-email:"grafics@navigation.app",
-oficial:true,
+resposta:"Oi, eu sou o NAVEGATION Oficial."},
+{nome:"NAVEGATION GRAFICS",email:"grafics@navigation.app",oficial:true,
 foto:"https://ui-avatars.com/api/?name=G&background=1d4ed8&color=fff&size=256&bold=true",
-resposta:"Oi, aqui é o GRAFICS."
-},
-{
-nome:"NAVEVIDEO Oficial",
-email:"navevideo@navigation.app",
-oficial:true,
+resposta:"Oi, aqui é o GRAFICS."},
+{nome:"NAVEVIDEO Oficial",email:"navevideo@navigation.app",oficial:true,
 foto:"https://ui-avatars.com/api/?name=NV&background=dc2626&color=fff&size=256&bold=true",
-resposta:"Oi, aqui é o NAVEVIDEO."
-},
-{
-nome:"Suporte NAVEGATION",
-email:"suporte@navigation.app",
-oficial:true,
+resposta:"Oi, aqui é o NAVEVIDEO."},
+{nome:"Suporte NAVEGATION",email:"suporte@navigation.app",oficial:true,
 foto:"https://ui-avatars.com/api/?name=S&background=581c87&color=fff&size=256&bold=true",
-resposta:"Oi, suporte aqui."
-}
+resposta:"Oi, suporte aqui."}
 ];
-function registroPessoas(){
-return ler("nav_pessoas_conhecidas",{})
-}
+function registroPessoas(){return ler("nav_pessoas_conhecidas",{})}
 function registrarPessoa(p){
 if(!p||!p.email||!p.nome)return;
 var email=String(p.email).toLowerCase();
-var reg=registroPessoas();
-var atual=reg[email];
+var reg=registroPessoas(),atual=reg[email];
 if(!atual||(p.visto||0)>=(atual.visto||0)){
-reg[email]={
-nome:p.nome,
-email:email,
+reg[email]={nome:p.nome,email:email,
 foto:p.foto||fotoGerada(p.nome),
-visto:p.visto||Date.now(),
-oficial:!!p.oficial
-};
+visto:p.visto||Date.now(),oficial:!!p.oficial};
 sal("nav_pessoas_conhecidas",reg)
 }
 }
 function sincronizarRegistro(){
-Object.entries(ler("nav_contas",{}))
-.forEach(function(par){
+Object.entries(ler("nav_contas",{})).forEach(function(par){
 if(par[1]&&par[1].nome)
-registrarPessoa({
-nome:par[1].nome,
-email:par[0],
-foto:par[1].foto,
-visto:par[1].visto
-})
+registrarPessoa({nome:par[1].nome,email:par[0],
+foto:par[1].foto,visto:par[1].visto})
 });
 Object.values(pessoasOnline).forEach(registrarPessoa);
 PERFIS_OFICIAIS.forEach(function(p){
-p.visto=Date.now();
-pessoasOnline[p.email]=p;
-registrarPessoa(p)
+p.visto=Date.now();pessoasOnline[p.email]=p;registrarPessoa(p)
 })
 }
 setInterval(sincronizarRegistro,3000);
 function publicarPerfil(forcar){
 if(!usuario)return;
 var contas=ler("nav_contas",{});
-if(!contas[usuario.email])
-contas[usuario.email]={senha:""};
+if(!contas[usuario.email])contas[usuario.email]={senha:""};
 contas[usuario.email].nome=usuario.nome;
-contas[usuario.email].foto=
-usuario.foto||fotoGerada(usuario.nome);
+contas[usuario.email].foto=usuario.foto||fotoGerada(usuario.nome);
 contas[usuario.email].visto=Date.now();
 sal("nav_contas",contas);
-pessoasOnline[usuario.email]={
-nome:usuario.nome,
-email:usuario.email,
-foto:contas[usuario.email].foto,
-visto:Date.now()
-};
+pessoasOnline[usuario.email]={nome:usuario.nome,email:usuario.email,
+foto:contas[usuario.email].foto,visto:Date.now()};
 registrarPessoa(pessoasOnline[usuario.email]);
 if(gun&&(forcar||Date.now()-ultimoPublish>2500)){
 ultimoPublish=Date.now();
 gunGet("profiles").forEach(function(no){
 no.get(chaveEmail(usuario.email)).put({
-nome:usuario.nome,
-email:usuario.email,
-foto:
-usuario.foto&&usuario.foto.length<30000
-?usuario.foto
-:fotoGerada(usuario.nome),
-visto:Date.now()
-})
+nome:usuario.nome,email:usuario.email,
+foto:usuario.foto&&usuario.foto.length<30000
+?usuario.foto:fotoGerada(usuario.nome),
+visto:Date.now()})
 })
 }
 }
-setInterval(function(){
-if(usuario)
-publicarPerfil(false)
-},4000);
+setInterval(function(){if(usuario)publicarPerfil(false)},4000);
 function textoVisto(email){
-if(PERFIS_OFICIAIS.some(function(p){
-return p.email===email
-}))
+if(PERFIS_OFICIAIS.some(function(p){return p.email===email}))
 return "online agora - oficial";
-var c=
-pessoasOnline[email]
-||registroPessoas()[email]
+var c=pessoasOnline[email]||registroPessoas()[email]
 ||ler("nav_contas",{})[email];
-if(!c||!c.visto)
-return "offline";
+if(!c||!c.visto)return "offline";
 var min=Math.floor((Date.now()-c.visto)/60000);
-if(min<2)
-return "online agora";
-if(min<60)
-return "visto há "+min+" min";
+if(min<2)return "online agora";
+if(min<60)return "visto há "+min+" min";
 return "visto há "+Math.floor(min/60)+"h"
 }
 function contasLogadas(){
-publicarPerfil(false);
-sincronizarRegistro();
+publicarPerfil(false);sincronizarRegistro();
 var mapa={};
-PERFIS_OFICIAIS.forEach(function(p){
-mapa[p.email]=p
+PERFIS_OFICIAIS.forEach(function(p){mapa[p.email]=p});
+Object.values(registroPessoas()).forEach(function(p){
+if(!mapa[p.email])mapa[p.email]=p
 });
-Object.values(registroPessoas())
-.forEach(function(p){
-if(!mapa[p.email])
-mapa[p.email]=p
-});
-Object.values(pessoasOnline)
-.forEach(function(p){
-if(
-p&&p.email&&p.nome
-&&(
-!mapa[p.email]
-||(p.visto||0)>=(mapa[p.email].visto||0)
-)
-)
+Object.values(pessoasOnline).forEach(function(p){
+if(p&&p.email&&p.nome
+&&(!mapa[p.email]||(p.visto||0)>=(mapa[p.email].visto||0)))
 mapa[p.email]=p
 });
 return Object.values(mapa)
-.filter(function(p){
-return usuario&&p.email!==usuario.email
-})
+.filter(function(p){return usuario&&p.email!==usuario.email})
 .sort(function(a,b){
-return (a.oficial?0:1)-(b.oficial?0:1)
-||(b.visto||0)-(a.visto||0)
+return (a.oficial?0:1)-(b.oficial?0:1)||(b.visto||0)-(a.visto||0)
 })
-.map(function(p){
-return[p.email,p]
-})
+.map(function(p){return[p.email,p]})
 }
 function botoesPessoa(email){
 var d=dadosMsg();
 if((d.amigos[usuario.email]||[]).includes(email))
-return "<button class='acao ativo' data-contato='"
-+email+"'>Conversar</button>";
+return "<button class='acao ativo' data-contato='"+email+"'>Conversar</button>";
 if(d.pedidos.some(function(p){
 return p.de===email&&p.para===usuario.email
 }))
-return "<button class='acao ativo' data-aceitar='"
-+email+"'>Aceitar amizade</button>"
-+"<button class='acao' data-contato='"
-+email+"'>Conversar</button>";
+return "<button class='acao ativo' data-aceitar='"+email+"'>Aceitar amizade</button>"
++"<button class='acao' data-contato='"+email+"'>Conversar</button>";
 if(d.pedidos.some(function(p){
 return p.de===usuario.email&&p.para===email
 }))
 return "<span class='small'>Pedido enviado</span>"
-+"<button class='acao ativo' data-contato='"
-+email+"'>Conversar</button>";
-return "<button class='acao' data-pedir='"
-+email+"'>Pedir amizade</button>"
-+"<button class='acao ativo' data-contato='"
-+email+"'>Conversar</button>"
++"<button class='acao ativo' data-contato='"+email+"'>Conversar</button>";
+return "<button class='acao' data-pedir='"+email+"'>Pedir amizade</button>"
++"<button class='acao ativo' data-contato='"+email+"'>Conversar</button>"
 }
 function cardPessoa(email,c){
-var online=
-c.oficial
-||(c.visto&&Date.now()-c.visto<120000);
+var online=c.oficial||(c.visto&&Date.now()-c.visto<120000);
 return "<div class='pessoa'>"
 +"<img src='"+(c.foto||fotoGerada(c.nome))+"'>"
 +(c.oficial
@@ -3477,83 +2505,53 @@ return "<div class='pessoa'>"
 :"")
 +"<h3 style='margin:10px 0 2px'>"+esc(c.nome)+"</h3>"
 +"<div class='small'>"+esc(email)+"</div>"
-+"<div class='small'>"
-+"<span class='dot' style='background:"
++"<div class='small'><span class='dot' style='background:"
 +(online?"#22c55e":"#666")+"'></span>"
-+(online?"online agora":textoVisto(email))
-+"</div>"
++(online?"online agora":textoVisto(email))+"</div>"
 +"<div class='acoes' style='justify-content:center'>"
-+botoesPessoa(email)
-+"</div></div>"
++botoesPessoa(email)+"</div></div>"
 }
 function renderConheca(){
 if(!usuario)return;
 var termo=norm($("inputBuscaPessoa").value);
-var pessoas=contasLogadas()
-.filter(function(par){
-return !termo
-||norm(par[1].nome).includes(termo)
+var pessoas=contasLogadas().filter(function(par){
+return !termo||norm(par[1].nome).includes(termo)
 ||norm(par[0]).includes(termo)
 });
 $("statusConheca").textContent=
 "Oficiais primeiro, depois quem já entrou, online e offline.";
-$("listaConheca").innerHTML=
-pessoas.length
-?pessoas.map(function(p){
-return cardPessoa(p[0],p[1])
-}).join("")
+$("listaConheca").innerHTML=pessoas.length
+?pessoas.map(function(p){return cardPessoa(p[0],p[1])}).join("")
 :"<p class='small'>Ninguém com essa busca.</p>"
 }
 function buscarPessoas(){
 if(!usuario)return;
-publicarPerfil(true);
-ouvirTudo();
-var bruto=
-$("inputBuscaPessoa").value.trim().toLowerCase();
+publicarPerfil(true);ouvirTudo();
+var bruto=$("inputBuscaPessoa").value.trim().toLowerCase();
 var termo=norm(bruto);
-var achados=contasLogadas()
-.filter(function(par){
-return !termo
-||norm(par[1].nome).includes(termo)
+var achados=contasLogadas().filter(function(par){
+return !termo||norm(par[1].nome).includes(termo)
 ||norm(par[0]).includes(termo)
 });
 var html=achados.map(function(par){
-var online=
-par[1].oficial
-||Date.now()-(par[1].visto||0)<120000;
+var online=par[1].oficial||Date.now()-(par[1].visto||0)<120000;
 return "<div class='item' style='display:flex;gap:10px;align-items:center'>"
-+"<img src='"
-+(par[1].foto||fotoGerada(par[1].nome))
++"<img src='"+(par[1].foto||fotoGerada(par[1].nome))
 +"' style='width:46px;height:46px;border-radius:50%;object-fit:cover'>"
 +"<div style='flex:1'><b>"+esc(par[1].nome)+"</b>"
-+"<div class='small'>"
-+"<span class='dot' style='background:"
++"<div class='small'><span class='dot' style='background:"
 +(online?"#22c55e":"#666")+"'></span>"
-+esc(par[0])+" - "
-+(online?"online agora":textoVisto(par[0]))
-+"</div></div>"
-+botoesPessoa(par[0])
-+"</div>"
++esc(par[0])+" - "+(online?"online agora":textoVisto(par[0]))
++"</div></div>"+botoesPessoa(par[0])+"</div>"
 }).join("");
-if(
-/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(bruto)
+if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(bruto)
 &&bruto!==usuario.email
-&&!achados.some(function(p){
-return p[0]===bruto
-})
-){
-registrarPessoa({
-nome:bruto.split("@")[0],
-email:bruto,
-foto:fotoGerada(bruto),
-visto:0
-});
+&&!achados.some(function(p){return p[0]===bruto})){
+registrarPessoa({nome:bruto.split("@")[0],email:bruto,
+foto:fotoGerada(bruto),visto:0});
 html+="<p class='small'>Pelo e-mail dá pra chamar:</p>"
-+cardPessoa(bruto,{
-nome:bruto.split("@")[0],
-foto:fotoGerada(bruto),
-visto:0
-})
++cardPessoa(bruto,{nome:bruto.split("@")[0],
+foto:fotoGerada(bruto),visto:0})
 }
 $("resultadoPessoas").innerHTML=
 html||"<p class='small'>Ninguém com essa busca.</p>";
@@ -3565,33 +2563,25 @@ var d=dadosMsg();
 var pedidos=d.pedidos.filter(function(p){
 return p.para===usuario.email
 });
-$("listaPedidos").innerHTML=
-pedidos.length
+$("listaPedidos").innerHTML=pedidos.length
 ?pedidos.map(function(p){
 return "<div class='item'><b>"+esc(p.de)+"</b>"
 +"<div class='acoes'>"
-+"<button class='acao ativo' data-aceitar='"
-+p.de+"'>Aceitar</button>"
-+"<button class='acao' data-recusar='"
-+p.de+"'>Recusar</button>"
++"<button class='acao ativo' data-aceitar='"+p.de+"'>Aceitar</button>"
++"<button class='acao' data-recusar='"+p.de+"'>Recusar</button>"
 +"</div></div>"
 }).join("")
 :"<p class='small'>Nenhum pedido.</p>";
 var amigos=d.amigos[usuario.email]||[];
-$("listaContatos").innerHTML=
-amigos.length
+$("listaContatos").innerHTML=amigos.length
 ?amigos.map(function(email){
-var c=
-pessoasOnline[email]
-||registroPessoas()[email]
-||{nome:email};
+var c=pessoasOnline[email]||registroPessoas()[email]||{nome:email};
 return "<div class='item' data-contato='"+email+"' "
 +"style='display:flex;gap:10px;align-items:center'>"
 +"<img src='"+(c.foto||fotoGerada(c.nome))+"' "
 +"style='width:44px;height:44px;border-radius:50%;object-fit:cover'>"
 +"<div><b>"+esc(c.nome)+"</b>"
-+"<div class='small'>"+textoVisto(email)+"</div>"
-+"</div></div>"
++"<div class='small'>"+textoVisto(email)+"</div></div></div>"
 }).join("")
 :"<p class='small'>Nenhuma conversa ainda.</p>"
 }
@@ -3600,46 +2590,27 @@ $("abaConversas").classList.toggle("ativa",!conheca);
 $("abaConheca").classList.toggle("ativa",conheca);
 $("areaConversasMsg").classList.toggle("hidden",conheca);
 $("areaConheca").classList.toggle("hidden",!conheca);
-if(conheca)
-renderConheca();
-else{
-renderMessengers();
-buscarPessoas()
+if(conheca)renderConheca();
+else{renderMessengers();buscarPessoas()}
 }
-}
-$("abaConversas").onclick=function(){
-mostrarAbaMsg(false)
-};
-$("abaConheca").onclick=function(){
-mostrarAbaMsg(true)
-};
+$("abaConversas").onclick=function(){mostrarAbaMsg(false)};
+$("abaConheca").onclick=function(){mostrarAbaMsg(true)};
 function abrirMessengers(){
-fecharMenu();
-publicarPerfil(true);
-ouvirTudo();
-ouvirChamadas();
-modoAtual="messengers";
-atualizarLogo();
-esconder();
+fecharMenu();publicarPerfil(true);ouvirTudo();ouvirChamadas();
+modoAtual="messengers";atualizarLogo();esconder();
 $("telaMessengers").classList.remove("hidden");
 $("statusMsgOnline").textContent=
 "Tu já está visível pra conversar e ligar.";
 mostrarAbaMsg(false);
 clearInterval(buscaMsgTimer);
 buscaMsgTimer=setInterval(function(){
-if(modoAtual!=="messengers"){
-clearInterval(buscaMsgTimer);
-return
-}
-publicarPerfil(false);
-buscarPessoas();
-renderMessengers()
+if(modoAtual!=="messengers"){clearInterval(buscaMsgTimer);return}
+publicarPerfil(false);buscarPessoas();renderMessengers()
 },4000)
 }
 $("btnMessengers").onclick=function(){
 fecharMenu();
-if(!usuario)
-return abrirLogin();
+if(!usuario)return abrirLogin();
 abrirMessengers()
 };
 $("btnSairMsg").onclick=irInicio;
@@ -3653,30 +2624,16 @@ var recusar=e.target.closest("[data-recusar]");
 var cc=e.target.closest("[data-contato]");
 if(pedir){
 if(!d.pedidos.some(function(p){
-return p.de===usuario.email
-&&p.para===pedir.dataset.pedir
+return p.de===usuario.email&&p.para===pedir.dataset.pedir
 }))
-d.pedidos.push({
-de:usuario.email,
-para:pedir.dataset.pedir
-});
+d.pedidos.push({de:usuario.email,para:pedir.dataset.pedir});
 salvarMsg(d);
-if(gun)
-gunGet("requests").forEach(function(no){
-no.get(
-chaveEmail(pedir.dataset.pedir)
-+"_"
-+chaveEmail(usuario.email)
-).put({
-de:usuario.email,
-para:pedir.dataset.pedir,
-tipo:"pedido",
-quando:Date.now()
-})
+if(gun)gunGet("requests").forEach(function(no){
+no.get(chaveEmail(pedir.dataset.pedir)+"_"+chaveEmail(usuario.email))
+.put({de:usuario.email,para:pedir.dataset.pedir,
+tipo:"pedido",quando:Date.now()})
 });
-buscarPessoas();
-renderMessengers();
-return
+buscarPessoas();renderMessengers();return
 }
 if(aceitar){
 var outro=aceitar.dataset.aceitar;
@@ -3685,59 +2642,35 @@ return !(p.de===outro&&p.para===usuario.email)
 });
 [usuario.email,outro].forEach(function(a,i){
 var b=i===0?outro:usuario.email;
-if(!d.amigos[a])
-d.amigos[a]=[];
-if(!d.amigos[a].includes(b))
-d.amigos[a].push(b)
+if(!d.amigos[a])d.amigos[a]=[];
+if(!d.amigos[a].includes(b))d.amigos[a].push(b)
 });
-salvarMsg(d);
-renderMessengers();
-buscarPessoas();
-return
+salvarMsg(d);renderMessengers();buscarPessoas();return
 }
 if(recusar){
 d.pedidos=d.pedidos.filter(function(p){
-return !(
-p.de===recusar.dataset.recusar
-&&p.para===usuario.email
-)
+return !(p.de===recusar.dataset.recusar&&p.para===usuario.email)
 });
-salvarMsg(d);
-renderMessengers();
-return
+salvarMsg(d);renderMessengers();return
 }
-if(cc)
-abrirConversaMsg(cc.dataset.contato)
+if(cc)abrirConversaMsg(cc.dataset.contato)
 });
-var ouvindoChats={};
-var audiosMontando={};
+var ouvindoChats={},audiosMontando={};
 function montarAudio(chave,m){
-if(!gun||!m.audioTotal||m.audio||audiosMontando[m.id])
-return;
+if(!gun||!m.audioTotal||m.audio||audiosMontando[m.id])return;
 audiosMontando[m.id]=true;
-var pedacos=new Array(m.audioTotal);
-var restam=m.audioTotal;
+var pedacos=new Array(m.audioTotal),restam=m.audioTotal;
 gunGet("audio_pedacos").forEach(function(n){
-for(var i=0;i<m.audioTotal;i++)
-(function(indice){
-n.get(chave).get(m.id).get("p"+indice)
-.once(function(p){
+for(var i=0;i<m.audioTotal;i++)(function(indice){
+n.get(chave).get(m.id).get("p"+indice).once(function(p){
 if(p&&p.dado&&!pedacos[indice]){
-pedacos[indice]=p.dado;
-restam--;
+pedacos[indice]=p.dado;restam--;
 if(restam<=0){
 var d=dadosMsg();
-var alvo=(d.chats[chave]||[])
-.find(function(x){
-return x.id===m.id
-});
+var alvo=(d.chats[chave]||[]).find(function(x){return x.id===m.id});
 if(alvo){
-alvo.audio=pedacos.join("");
-salvarMsg(d);
-if(
-contato
-&&chaveChat(usuario.email,contato)===chave
-)
+alvo.audio=pedacos.join("");salvarMsg(d);
+if(contato&&chaveChat(usuario.email,contato)===chave)
 renderMensagens()
 }
 }
@@ -3745,52 +2678,30 @@ renderMensagens()
 });
 })(i)
 });
-setTimeout(function(){
-delete audiosMontando[m.id]
-},15000)
+setTimeout(function(){delete audiosMontando[m.id]},15000)
 }
 function receberMensagemChat(chave,email,m){
 if(!m||!m.id||!m.de)return;
 var d=dadosMsg();
-if(!d.chats[chave])
-d.chats[chave]=[];
-var ex=d.chats[chave].find(function(x){
-return x.id===m.id
-});
+if(!d.chats[chave])d.chats[chave]=[];
+var ex=d.chats[chave].find(function(x){return x.id===m.id});
 if(!ex){
-ex={
-id:m.id,
-de:m.de,
-texto:m.texto||"",
-audio:m.audio||"",
-audioTotal:m.audioTotal||0,
-quando:m.quando
-};
+ex={id:m.id,de:m.de,texto:m.texto||"",
+audio:m.audio||"",audioTotal:m.audioTotal||0,quando:m.quando};
 d.chats[chave].push(ex);
-d.chats[chave].sort(function(a,b){
-return a.quando-b.quando
-});
-if(!d.amigos[usuario.email])
-d.amigos[usuario.email]=[];
+d.chats[chave].sort(function(a,b){return a.quando-b.quando});
+if(!d.amigos[usuario.email])d.amigos[usuario.email]=[];
 if(!d.amigos[usuario.email].includes(email))
 d.amigos[usuario.email].push(email);
 salvarMsg(d);
-if(contato===email)
-renderMensagens();
-if(modoAtual==="messengers")
-renderMessengers()
+if(contato===email)renderMensagens();
+if(modoAtual==="messengers")renderMessengers()
 }
-if(ex.audioTotal&&!ex.audio)
-montarAudio(chave,ex)
+if(ex.audioTotal&&!ex.audio)montarAudio(chave,ex)
 }
 function abrirConversaMsg(email){
-contato=email;
-publicarPerfil(true);
-ouvirChamadas();
-var c=
-pessoasOnline[email]
-||registroPessoas()[email]
-||{nome:email};
+contato=email;publicarPerfil(true);ouvirChamadas();
+var c=pessoasOnline[email]||registroPessoas()[email]||{nome:email};
 $("areaConversaMsg").classList.remove("hidden");
 $("fotoContato").src=c.foto||fotoGerada(c.nome);
 $("nomeContato").textContent=c.nome;
@@ -3806,12 +2717,8 @@ receberMensagemChat(chave,email,m)
 })
 }
 var poll=setInterval(function(){
-if(contato!==email){
-clearInterval(poll);
-return
-}
-if(gun)
-gunGet("chats").forEach(function(no){
+if(contato!==email){clearInterval(poll);return}
+if(gun)gunGet("chats").forEach(function(no){
 no.get(chave).map().once(function(m){
 receberMensagemChat(chave,email,m)
 })
@@ -3820,270 +2727,135 @@ receberMensagemChat(chave,email,m)
 }
 function renderMensagens(){
 if(!contato)return;
-var lista=
-dadosMsg().chats[chaveChat(usuario.email,contato)]
-||[];
-$("mensagensMsg").innerHTML=
-lista.map(function(m){
+var lista=dadosMsg().chats[chaveChat(usuario.email,contato)]||[];
+$("mensagensMsg").innerHTML=lista.map(function(m){
 var botoes="";
-if(
-m.texto==="VENHA FAZER UMA CALL COMIGO"
-&&m.de!==usuario.email
-)
-botoes=
-"<div style='display:flex;gap:8px;margin-top:10px'>"
+if(m.texto==="VENHA FAZER UMA CALL COMIGO"&&m.de!==usuario.email)
+botoes="<div style='display:flex;gap:8px;margin-top:10px'>"
 +"<button data-call-btn='aceitar' style='flex:1;background:#22c55e;color:#fff;border:0;border-radius:24px;padding:13px;font-weight:900'>Aceitar</button>"
 +"<button data-call-btn='recusar' style='flex:1;background:#ef4444;color:#fff;border:0;border-radius:24px;padding:13px;font-weight:900'>Não aceitar</button></div>";
-return "<div class='msg "
-+(m.de===usuario.email?"user":"ia")
-+"' style='margin:8px 0'>"
+return "<div class='msg "+(m.de===usuario.email?"user":"ia")+"' style='margin:8px 0'>"
 +(m.audio
 ?"<audio controls src='"+m.audio+"' style='width:100%'></audio>"
 :m.audioTotal
 ?"<span class='small'>Recebendo áudio...</span>"
 :esc(semEmoji(m.texto)))
-+botoes
-+"</div>"
-}).join("")
-||"<p class='small'>Nenhuma mensagem ainda.</p>"
++botoes+"</div>"
+}).join("")||"<p class='small'>Nenhuma mensagem ainda.</p>"
 }
 function enviarMensagemMsg(texto,audio){
 if(!contato)return;
-var destino=contato;
-var d=dadosMsg();
+var destino=contato,d=dadosMsg();
 var chave=chaveChat(usuario.email,destino);
-var id=
-"m"+Date.now()
-+Math.random().toString(36).slice(2,7);
-var total=0;
+var id="m"+Date.now()+Math.random().toString(36).slice(2,7),total=0;
 if(audio&&gun){
 total=Math.ceil(audio.length/12000);
-for(var i=0;i<total;i++)
-(function(indice){
-var pedaco=
-audio.slice(indice*12000,(indice+1)*12000);
+for(var i=0;i<total;i++)(function(indice){
+var pedaco=audio.slice(indice*12000,(indice+1)*12000);
 gunGet("audio_pedacos").forEach(function(n){
-n.get(chave).get(id).get("p"+indice)
-.put({dado:pedaco})
+n.get(chave).get(id).get("p"+indice).put({dado:pedaco})
 });
 })(i)
 }
-var m={
-id:id,
-de:usuario.email,
-texto:texto||"",
-audio:audio||"",
-audioTotal:total,
-quando:Date.now()
-};
-if(!d.chats[chave])
-d.chats[chave]=[];
+var m={id:id,de:usuario.email,texto:texto||"",
+audio:audio||"",audioTotal:total,quando:Date.now()};
+if(!d.chats[chave])d.chats[chave]=[];
 d.chats[chave].push(m);
-if(!d.amigos[usuario.email])
-d.amigos[usuario.email]=[];
+if(!d.amigos[usuario.email])d.amigos[usuario.email]=[];
 if(!d.amigos[usuario.email].includes(destino))
 d.amigos[usuario.email].push(destino);
-salvarMsg(d);
-publicarPerfil(true);
-renderMensagens();
-renderMessengers();
-if(gun)
-gunGet("chats").forEach(function(no){
-no.get(chave).get(id).put({
-id:id,
-de:m.de,
-texto:m.texto,
-audio:"",
-audioTotal:total,
-quando:m.quando
-})
+salvarMsg(d);publicarPerfil(true);
+renderMensagens();renderMessengers();
+if(gun)gunGet("chats").forEach(function(no){
+no.get(chave).get(id).put({id:id,de:m.de,texto:m.texto,
+audio:"",audioTotal:total,quando:m.quando})
 });
-var oficial=PERFIS_OFICIAIS.find(function(p){
-return p.email===destino
-});
-if(
-oficial
-&&texto!=="VENHA FAZER UMA CALL COMIGO"
-)
+var oficial=PERFIS_OFICIAIS.find(function(p){return p.email===destino});
+if(oficial&&texto!=="VENHA FAZER UMA CALL COMIGO")
 setTimeout(async function(){
 var resposta=oficial.resposta;
 try{
 resposta=await conversar(
-"Você é "+oficial.nome
-+", perfil oficial. Curto, português, sem emojis. Usuário: "
-+(texto||"áudio")
-)
+"Você é "+oficial.nome+", perfil oficial. Curto, português, sem emojis. Usuário: "
++(texto||"áudio"))
 }catch(e){}
 var dd=dadosMsg();
-dd.chats[chave].push({
-id:"of"+Date.now(),
-de:destino,
-texto:resposta,
-audio:"",
-quando:Date.now()
-});
+dd.chats[chave].push({id:"of"+Date.now(),de:destino,
+texto:resposta,audio:"",quando:Date.now()});
 salvarMsg(dd);
-if(contato===destino)
-renderMensagens()
+if(contato===destino)renderMensagens()
 },1200)
 }
 $("btnEnviarMsg").onclick=function(){
 var t=$("inputMensagem").value.trim();
 if(!t)return;
-$("inputMensagem").value="";
-enviarMensagemMsg(t)
+$("inputMensagem").value="";enviarMensagemMsg(t)
 };
 $("inputMensagem").addEventListener("keydown",function(e){
-if(e.key==="Enter")
-$("btnEnviarMsg").click()
+if(e.key==="Enter")$("btnEnviarMsg").click()
 });
-var gravadorAudio=null;
-var pedacosAudio=[];
+var gravadorAudio=null,pedacosAudio=[];
 $("btnAudioMsg").onclick=async function(){
-if(gravadorAudio){
-gravadorAudio.stop();
-return
-}
+if(gravadorAudio){gravadorAudio.stop();return}
 try{
-var fluxo=
-await navigator.mediaDevices.getUserMedia({audio:true});
+var fluxo=await navigator.mediaDevices.getUserMedia({audio:true});
 pedacosAudio=[];
-try{
-gravadorAudio=new MediaRecorder(
-fluxo,
-{audioBitsPerSecond:32000}
-)
-}catch(e){
-gravadorAudio=new MediaRecorder(fluxo)
-}
-gravadorAudio.ondataavailable=function(e){
-pedacosAudio.push(e.data)
-};
+try{gravadorAudio=new MediaRecorder(fluxo,{audioBitsPerSecond:32000})}
+catch(e){gravadorAudio=new MediaRecorder(fluxo)}
+gravadorAudio.ondataavailable=function(e){pedacosAudio.push(e.data)};
 gravadorAudio.onstop=function(){
-fluxo.getTracks().forEach(function(t){
-t.stop()
-});
+fluxo.getTracks().forEach(function(t){t.stop()});
 $("btnAudioMsg").classList.remove("ouvindo");
 var r=new FileReader();
-r.onload=function(){
-enviarMensagemMsg("",r.result)
-};
-r.readAsDataURL(
-new Blob(pedacosAudio,{type:"audio/webm"})
-);
+r.onload=function(){enviarMensagemMsg("",r.result)};
+r.readAsDataURL(new Blob(pedacosAudio,{type:"audio/webm"}));
 gravadorAudio=null
 };
 gravadorAudio.start();
 $("btnAudioMsg").classList.add("ouvindo");
-}catch(e){
-alert("Microfone negado.")
-}
+}catch(e){alert("Microfone negado.")}
 };
-$("btnMenuContato").onclick=function(){
-$("menuContato").classList.toggle("show")
-};
+$("btnMenuContato").onclick=function(){$("menuContato").classList.toggle("show")};
 $("btnDenunciar").onclick=function(){
 alert("Denúncia registrada.");
 $("menuContato").classList.remove("show")
 };
 $("btnBloquear").onclick=function(){
-$("areaConversaMsg").classList.add("hidden");
-contato=null
+$("areaConversaMsg").classList.add("hidden");contato=null
 };
 $("btnExcluirContato").onclick=function(){
 var d=dadosMsg();
-d.amigos[usuario.email]=
-(d.amigos[usuario.email]||[])
-.filter(function(e){
-return e!==contato
-});
+d.amigos[usuario.email]=(d.amigos[usuario.email]||[])
+.filter(function(e){return e!==contato});
 salvarMsg(d);
 $("areaConversaMsg").classList.add("hidden");
-contato=null;
-renderMessengers()
+contato=null;renderMessengers()
 };
-var peers={};
-var fluxoLocal=null;
-var fluxoCanvas=null;
-var mutado=false;
-var cameraLigada=true;
-var cameraFrente=true;
-var vivaVoz=false;
-var efeitoIdx=0;
-var desenhoAtivo=false;
-var chamadasVistas={};
-var pollChamada=null;
-var salaAtual="";
-var pendente=null;
+var peers={},fluxoLocal=null,fluxoCanvas=null;
+var mutado=false,cameraLigada=true,cameraFrente=true;
+var vivaVoz=false,efeitoIdx=0,desenhoAtivo=false;
+var chamadasVistas={},pollChamada=null,salaAtual="",pendente=null;
 var EFEITOS=[
-{
-nome:"Normal",
-filtro:"none",
-extra:""
-},
-{
-nome:"Beleza na cara",
-filtro:"brightness(1.15) contrast(1.05) saturate(1.25)",
-extra:"brilho"
-},
-{
-nome:"Preto e branco",
-filtro:"grayscale(1) contrast(1.15)",
-extra:""
-},
-{
-nome:"Sepia",
-filtro:"sepia(.85)",
-extra:""
-},
-{
-nome:"Neon",
-filtro:"saturate(2.4) hue-rotate(35deg)",
-extra:"neon"
-},
-{
-nome:"Invertido",
-filtro:"invert(1) hue-rotate(180deg)",
-extra:""
-},
-{
-nome:"Desenho",
-filtro:"contrast(1.7) saturate(1.8)",
-extra:""
-},
-{
-nome:"Fundo roxo",
-filtro:"saturate(1.35)",
-extra:"fundo-roxo"
-},
-{
-nome:"Fundo praia",
-filtro:"saturate(1.2)",
-extra:"fundo-praia"
-},
-{
-nome:"Fundo escritório",
-filtro:"brightness(1.05)",
-extra:"fundo-escritorio"
-},
-{
-nome:"Zoom na cara",
-filtro:"brightness(1.08)",
-extra:"zoom"
-}
+{nome:"Normal",filtro:"none",extra:""},
+{nome:"Beleza na cara",filtro:"brightness(1.15) contrast(1.05) saturate(1.25)",extra:"brilho"},
+{nome:"Preto e branco",filtro:"grayscale(1) contrast(1.15)",extra:""},
+{nome:"Sepia",filtro:"sepia(.85)",extra:""},
+{nome:"Neon",filtro:"saturate(2.4) hue-rotate(35deg)",extra:"neon"},
+{nome:"Invertido",filtro:"invert(1) hue-rotate(180deg)",extra:""},
+{nome:"Desenho",filtro:"contrast(1.7) saturate(1.8)",extra:""},
+{nome:"Fundo roxo",filtro:"saturate(1.35)",extra:"fundo-roxo"},
+{nome:"Fundo praia",filtro:"saturate(1.2)",extra:"fundo-praia"},
+{nome:"Fundo escritório",filtro:"brightness(1.05)",extra:"fundo-escritorio"},
+{nome:"Zoom na cara",filtro:"brightness(1.08)",extra:"zoom"}
 ];
 function atualizarBotoes(){
-$("btnMutar").textContent=
-mutado?"Desmutar microfone":"Silenciar";
+$("btnMutar").textContent=mutado?"Desmutar microfone":"Silenciar";
 $("btnMutar").classList.toggle("ligado",mutado);
-$("btnCamera").textContent=
-cameraLigada?"Câmera ligada":"Câmera desligada";
+$("btnCamera").textContent=cameraLigada?"Câmera ligada":"Câmera desligada";
 $("btnCamera").classList.toggle("ligado",!cameraLigada);
-$("btnVivaVoz").textContent=
-vivaVoz?"Viva-voz ligado":"Viva-voz";
+$("btnVivaVoz").textContent=vivaVoz?"Viva-voz ligado":"Viva-voz";
 $("btnVivaVoz").classList.toggle("ligado",vivaVoz);
-$("btnEfeito").textContent=
-"Filtro: "+EFEITOS[efeitoIdx].nome;
+$("btnEfeito").textContent="Filtro: "+EFEITOS[efeitoIdx].nome;
 $("btnEfeito").classList.toggle("ligado",efeitoIdx>0)
 }
 function desenhar(){
@@ -4095,8 +2867,7 @@ ctx.save();
 if(ef.extra.indexOf("fundo")===0&&cameraLigada){
 var grad=ctx.createLinearGradient(0,0,640,480);
 if(ef.extra==="fundo-roxo"){
-grad.addColorStop(0,"#581c87");
-grad.addColorStop(1,"#0ea5e9")
+grad.addColorStop(0,"#581c87");grad.addColorStop(1,"#0ea5e9")
 }
 if(ef.extra==="fundo-praia"){
 grad.addColorStop(0,"#38bdf8");
@@ -4104,61 +2875,43 @@ grad.addColorStop(.6,"#fde68a");
 grad.addColorStop(1,"#f59e0b")
 }
 if(ef.extra==="fundo-escritorio"){
-grad.addColorStop(0,"#334155");
-grad.addColorStop(1,"#0f172a")
+grad.addColorStop(0,"#334155");grad.addColorStop(1,"#0f172a")
 }
-ctx.fillStyle=grad;
-ctx.fillRect(0,0,640,480);
+ctx.fillStyle=grad;ctx.fillRect(0,0,640,480);
 ctx.beginPath();
 ctx.ellipse(320,240,215,225,0,0,Math.PI*2);
 ctx.clip()
 }
 ctx.filter=ef.filtro;
 if(!cameraLigada){
-ctx.filter="none";
-ctx.fillStyle="#111";
+ctx.filter="none";ctx.fillStyle="#111";
 ctx.fillRect(0,0,640,480);
-ctx.fillStyle="#fff";
-ctx.font="900 34px Arial";
+ctx.fillStyle="#fff";ctx.font="900 34px Arial";
 ctx.textAlign="center";
-ctx.fillText(
-usuario?usuario.nome:"Câmera desligada",
-320,250
-)
+ctx.fillText(usuario?usuario.nome:"Câmera desligada",320,250)
 }
 else if(video.readyState>=2&&video.videoWidth>0){
 if(ef.extra==="zoom")
-ctx.drawImage(
-video,
-video.videoWidth*.22,
-video.videoHeight*.08,
-video.videoWidth*.56,
-video.videoHeight*.56,
-0,0,640,480
-);
-else
-ctx.drawImage(video,0,0,640,480)
+ctx.drawImage(video,video.videoWidth*.22,video.videoHeight*.08,
+video.videoWidth*.56,video.videoHeight*.56,0,0,640,480);
+else ctx.drawImage(video,0,0,640,480)
 }
 else{
-ctx.filter="none";
-ctx.fillStyle="#1a1a1a";
+ctx.filter="none";ctx.fillStyle="#1a1a1a";
 ctx.fillRect(0,0,640,480);
-ctx.fillStyle="#22d3ee";
-ctx.font="900 28px Arial";
+ctx.fillStyle="#22d3ee";ctx.font="900 28px Arial";
 ctx.textAlign="center";
 ctx.fillText("Ligando câmera...",320,250)
 }
 ctx.restore();
 if(ef.extra==="neon"&&cameraLigada){
-ctx.strokeStyle="#22d3ee";
-ctx.lineWidth=14;
+ctx.strokeStyle="#22d3ee";ctx.lineWidth=14;
 ctx.strokeRect(7,7,626,466)
 }
 if(mutado){
 ctx.fillStyle="rgba(239,68,68,.92)";
 ctx.fillRect(0,430,640,50);
-ctx.fillStyle="#fff";
-ctx.font="900 26px Arial";
+ctx.fillStyle="#fff";ctx.font="900 26px Arial";
 ctx.textAlign="center";
 ctx.fillText("MICROFONE SILENCIADO",320,464)
 }
@@ -4166,27 +2919,18 @@ requestAnimationFrame(desenhar)
 }
 $("btnMutar").onclick=function(){
 mutado=!mutado;
-var a=
-fluxoLocal&&fluxoLocal.getAudioTracks()[0];
-if(a)
-a.enabled=!mutado;
+var a=fluxoLocal&&fluxoLocal.getAudioTracks()[0];
+if(a)a.enabled=!mutado;
 atualizarBotoes();
 $("statusLigacao").textContent=
-mutado
-?"Silenciado, ninguém te ouve."
-:"Microfone ligado."
+mutado?"Silenciado, ninguém te ouve.":"Microfone ligado."
 };
 $("btnCamera").onclick=function(){
 cameraLigada=!cameraLigada;
-var v=
-fluxoLocal&&fluxoLocal.getVideoTracks()[0];
-if(v)
-v.enabled=cameraLigada;
-if(cameraLigada)
-$("videoLocal").play().catch(function(){});
-desenhoAtivo=true;
-desenhar();
-atualizarBotoes();
+var v=fluxoLocal&&fluxoLocal.getVideoTracks()[0];
+if(v)v.enabled=cameraLigada;
+if(cameraLigada)$("videoLocal").play().catch(function(){});
+desenhoAtivo=true;desenhar();atualizarBotoes();
 $("statusLigacao").textContent=
 cameraLigada?"Câmera ligada.":"Câmera desligada."
 };
@@ -4194,27 +2938,18 @@ $("btnTrocarCamera").onclick=async function(){
 cameraFrente=!cameraFrente;
 $("btnTrocarCamera").textContent="Trocando...";
 try{
-var novo=
-await navigator.mediaDevices.getUserMedia({
-video:{
-width:{ideal:640},
-height:{ideal:480},
-facingMode:cameraFrente?"user":"environment"
-},
-audio:false
-});
+var novo=await navigator.mediaDevices.getUserMedia({
+video:{width:{ideal:640},height:{ideal:480},
+facingMode:cameraFrente?"user":"environment"},
+audio:false});
 var nova=novo.getVideoTracks()[0];
 var antiga=fluxoLocal.getVideoTracks()[0];
-if(antiga){
-fluxoLocal.removeTrack(antiga);
-antiga.stop()
-}
+if(antiga){fluxoLocal.removeTrack(antiga);antiga.stop()}
 nova.enabled=cameraLigada;
 fluxoLocal.addTrack(nova);
 $("videoLocal").srcObject=fluxoLocal;
 await $("videoLocal").play().catch(function(){});
-desenhoAtivo=true;
-desenhar();
+desenhoAtivo=true;desenhar();
 $("statusLigacao").textContent=
 cameraFrente?"Câmera da frente.":"Câmera de trás.";
 }catch(e){
@@ -4225,13 +2960,10 @@ $("statusLigacao").textContent=
 $("btnTrocarCamera").textContent="Trocar câmera"
 };
 $("btnVivaVoz").onclick=async function(){
-vivaVoz=!vivaVoz;
-atualizarBotoes();
-document
-.querySelectorAll("#modalLigacao video,#modalLigacao audio")
+vivaVoz=!vivaVoz;atualizarBotoes();
+document.querySelectorAll("#modalLigacao video,#modalLigacao audio")
 .forEach(function(el){
-el.volume=vivaVoz?1:.65;
-el.muted=false;
+el.volume=vivaVoz?1:.65;el.muted=false;
 el.play().catch(function(){})
 });
 $("statusLigacao").textContent=
@@ -4239,90 +2971,51 @@ vivaVoz?"Viva-voz ligado.":"Viva-voz desligado."
 };
 $("btnEfeito").onclick=function(){
 efeitoIdx=(efeitoIdx+1)%EFEITOS.length;
-desenhoAtivo=true;
-desenhar();
-atualizarBotoes();
+desenhoAtivo=true;desenhar();atualizarBotoes();
 $("statusLigacao").textContent=
 "Filtro: "+EFEITOS[efeitoIdx].nome
 +". A outra pessoa vê assim também."
 };
 async function prepararMidiaLocal(){
-if(
-fluxoLocal
-&&fluxoLocal.getAudioTracks()[0]
-&&fluxoLocal.getAudioTracks()[0].readyState==="live"
-)
-return;
-fluxoLocal=
-await navigator.mediaDevices.getUserMedia({
-audio:{
-echoCancellation:true,
-noiseSuppression:true,
-autoGainControl:true
-},
-video:{
-width:{ideal:640},
-height:{ideal:480},
-facingMode:cameraFrente?"user":"environment"
-}
-});
-mutado=false;
-cameraLigada=true;
-vivaVoz=false;
-efeitoIdx=0;
+if(fluxoLocal&&fluxoLocal.getAudioTracks()[0]
+&&fluxoLocal.getAudioTracks()[0].readyState==="live")return;
+fluxoLocal=await navigator.mediaDevices.getUserMedia({
+audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},
+video:{width:{ideal:640},height:{ideal:480},
+facingMode:cameraFrente?"user":"environment"}});
+mutado=false;cameraLigada=true;vivaVoz=false;efeitoIdx=0;
 $("videoLocal").srcObject=fluxoLocal;
 await $("videoLocal").play().catch(function(){});
-desenhoAtivo=true;
-desenhar();
+desenhoAtivo=true;desenhar();
 fluxoCanvas=$("canvasLocal").captureStream(24);
 atualizarBotoes()
 }
 function caixaRemoto(email){
-var id="remoto_"+chaveSimples(email);
-var caixa=$(id);
+var id="remoto_"+chaveSimples(email),caixa=$(id);
 if(caixa)return caixa;
-var c=
-pessoasOnline[email]
-||registroPessoas()[email]
-||{nome:email};
+var c=pessoasOnline[email]||registroPessoas()[email]||{nome:email};
 caixa=document.createElement("div");
-caixa.className="remoto";
-caixa.id=id;
-caixa.innerHTML=
-"<video autoplay playsinline></video>"
+caixa.className="remoto";caixa.id=id;
+caixa.innerHTML="<video autoplay playsinline></video>"
 +"<div>"+esc(c.nome)+"</div>";
 $("gradeRemotos").appendChild(caixa);
 return caixa
 }
 function criarPeer(email){
-if(peers[email])
-return peers[email];
-var pc=new RTCPeerConnection({
-iceServers:[
+if(peers[email])return peers[email];
+var pc=new RTCPeerConnection({iceServers:[
 {urls:"stun:stun.l.google.com:19302"},
-{urls:"stun:stun1.l.google.com:19302"}
-]
-});
-var peer={pc:pc};
-peers[email]=peer;
-pc.addTrack(
-fluxoLocal.getAudioTracks()[0],
-fluxoLocal
-);
-pc.addTrack(
-fluxoCanvas.getVideoTracks()[0],
-fluxoCanvas
-);
+{urls:"stun:stun1.l.google.com:19302"}]});
+var peer={pc:pc};peers[email]=peer;
+pc.addTrack(fluxoLocal.getAudioTracks()[0],fluxoLocal);
+pc.addTrack(fluxoCanvas.getVideoTracks()[0],fluxoCanvas);
 pc.ontrack=function(e){
-var fluxo=
-e.streams&&e.streams[0]
-?e.streams[0]
-:new MediaStream([e.track]);
+var fluxo=e.streams&&e.streams[0]
+?e.streams[0]:new MediaStream([e.track]);
 var caixa=caixaRemoto(email);
 var video=caixa.querySelector("video");
 if(e.track.kind==="video"){
-video.srcObject=fluxo;
-video.muted=false;
+video.srcObject=fluxo;video.muted=false;
 video.volume=vivaVoz?1:.65;
 video.play().catch(function(){});
 if(!$("videoRemoto").srcObject){
@@ -4333,8 +3026,7 @@ $("videoRemoto").play().catch(function(){})
 }
 if(e.track.kind==="audio"){
 var audio=document.createElement("audio");
-audio.autoplay=true;
-audio.srcObject=fluxo;
+audio.autoplay=true;audio.srcObject=fluxo;
 audio.volume=vivaVoz?1:.65;
 caixa.appendChild(audio);
 audio.play().catch(function(){});
@@ -4342,273 +3034,146 @@ $("audioRemoto").srcObject=fluxo;
 $("audioRemoto").muted=false;
 $("audioRemoto").play().catch(function(){})
 }
-$("statusLigacao").textContent=
-"Conectado com "+email
+$("statusLigacao").textContent="Conectado com "+email
 };
 pc.onicecandidate=function(e){
 if(e.candidate&&gun)
-gun.get(
-"nav_cand_v4_"
-+chaveSimples(email)
-+"_"
-+chaveSimples(usuario.email)
-)
-.get(
-"c"+Date.now()
-+Math.random().toString(36).slice(2,6)
-)
-.put({
-candidato:JSON.stringify(e.candidate)
-})
+gun.get("nav_cand_v4_"+chaveSimples(email)+"_"+chaveSimples(usuario.email))
+.get("c"+Date.now()+Math.random().toString(36).slice(2,6))
+.put({candidato:JSON.stringify(e.candidate)})
 };
 if(gun)
-gun.get(
-"nav_cand_v4_"
-+chaveSimples(usuario.email)
-+"_"
-+chaveSimples(email)
-)
-.map()
-.on(async function(d){
+gun.get("nav_cand_v4_"+chaveSimples(usuario.email)+"_"+chaveSimples(email))
+.map().on(async function(d){
 if(d&&d.candidato&&pc.remoteDescription){
-try{
-await pc.addIceCandidate(
-JSON.parse(d.candidato)
-)
-}catch(e){}
+try{await pc.addIceCandidate(JSON.parse(d.candidato))}catch(e){}
 }
 });
 return peer
 }
 function noLigacao(email){
-return gun.get(
-"nav_ligacao_v4_"+chaveSimples(email)
-)
+return gun.get("nav_ligacao_v4_"+chaveSimples(email))
 }
 function noResposta(email){
-return gun.get(
-"nav_resposta_v4_"+chaveSimples(email)
-)
+return gun.get("nav_resposta_v4_"+chaveSimples(email))
 }
 function noCaixa(email){
-return gun.get(
-"nav_caixa_call_"+chaveSimples(email)
-)
+return gun.get("nav_caixa_call_"+chaveSimples(email))
 }
 async function chamarPessoa(email,convite){
-var antes=contato;
-contato=email;
-try{
-enviarMensagemMsg(
-"VENHA FAZER UMA CALL COMIGO"
-)
-}catch(e){}
+var antes=contato;contato=email;
+try{enviarMensagemMsg("VENHA FAZER UMA CALL COMIGO")}catch(e){}
 contato=antes;
-noCaixa(email).put({
-id:"msgcall"+Date.now(),
-de:usuario.email,
-nome:usuario.nome,
+noCaixa(email).put({id:"msgcall"+Date.now(),
+de:usuario.email,nome:usuario.nome,
 texto:"VENHA FAZER UMA CALL COMIGO",
-convite:convite?1:0,
-quando:Date.now()
-});
+convite:convite?1:0,quando:Date.now()});
 await prepararMidiaLocal();
 var peer=criarPeer(email);
 var oferta=await peer.pc.createOffer({
-offerToReceiveAudio:true,
-offerToReceiveVideo:true
-});
+offerToReceiveAudio:true,offerToReceiveVideo:true});
 await peer.pc.setLocalDescription(oferta);
-var id=
-"call"+Date.now()
-+Math.random().toString(36).slice(2,6);
+var id="call"+Date.now()+Math.random().toString(36).slice(2,6);
 chamadasVistas[id]=true;
-if(!salaAtual)
-salaAtual=id;
-var pacote={
-id:id,
-de:usuario.email,
-nome:usuario.nome,
-para:email,
-oferta:JSON.stringify(oferta),
-quando:Date.now(),
-convite:convite?1:0,
-sala:salaAtual,
-participantes:
-[usuario.email]
-.concat(Object.keys(peers))
-.join(",")
-};
-function mandar(){
-pacote.quando=Date.now();
-noLigacao(email).put(pacote)
-}
+if(!salaAtual)salaAtual=id;
+var pacote={id:id,de:usuario.email,nome:usuario.nome,para:email,
+oferta:JSON.stringify(oferta),quando:Date.now(),
+convite:convite?1:0,sala:salaAtual,
+participantes:[usuario.email].concat(Object.keys(peers)).join(",")};
+function mandar(){pacote.quando=Date.now();noLigacao(email).put```js
+(pacote)}
 mandar();
-var vezes=0;
-var timer=setInterval(function(){
+var vezes=0,timer=setInterval(function(){
 vezes++;
-if(vezes>20||peer.pc.remoteDescription){
-clearInterval(timer);
-return
-}
+if(vezes>20||peer.pc.remoteDescription){clearInterval(timer);return}
 mandar()
 },2500);
 var respondida=false;
 function tratar(d){
-if(
-respondida
-||!d
-||d.id!==id
-||!d.resposta
-||peer.pc.remoteDescription
-)
-return;
-respondida=true;
-clearInterval(timer);
-peer.pc
-.setRemoteDescription(
-JSON.parse(d.resposta)
-)
-.then(function(){
-$("statusLigacao").textContent=
-email+" entrou na conversa."
+if(respondida||!d||d.id!==id||!d.resposta||peer.pc.remoteDescription)return;
+respondida=true;clearInterval(timer);
+peer.pc.setRemoteDescription(JSON.parse(d.resposta)).then(function(){
+$("statusLigacao").textContent=email+" entrou na conversa."
 })
 }
 noResposta(usuario.email).on(tratar);
 var poll=setInterval(function(){
-if(respondida){
-clearInterval(poll);
-return
-}
+if(respondida){clearInterval(poll);return}
 noResposta(usuario.email).once(tratar)
 },1500);
 return id
 }
 $("btnLigarMsg").onclick=async function(){
 if(!contato||!usuario)return;
-publicarPerfil(true);
-ouvirChamadas();
-if(PERFIS_OFICIAIS.some(function(p){
-return p.email===contato
-}))
-return alert(
-"Perfil oficial conversa por mensagem e áudio."
-);
-if(!gun)
-return alert(
-"Sem conexão com a rede de ligações."
-);
+publicarPerfil(true);ouvirChamadas();
+if(PERFIS_OFICIAIS.some(function(p){return p.email===contato}))
+return alert("Perfil oficial conversa por mensagem e áudio.");
+if(!gun)return alert("Sem conexão com a rede de ligações.");
 try{
 $("modalLigacao").classList.add("show");
-$("tituloLigacao").textContent=
-"Ligando pra "+$("nomeContato").textContent;
-$("statusLigacao").textContent=
-"Mandando a mensagem da call...";
+$("tituloLigacao").textContent="Ligando pra "+$("nomeContato").textContent;
+$("statusLigacao").textContent="Mandando a mensagem da call...";
 salaAtual="";
 await chamarPessoa(contato,false);
-$("statusLigacao").textContent=
-"Mensagem enviada. Esperando aceitar...";
+$("statusLigacao").textContent="Mensagem enviada. Esperando aceitar...";
 }catch(e){
-mostrarErro(
-502,
-"Erro na ligação: "+e.message,
-6
-);
+mostrarErro(502,"Erro na ligação: "+e.message,6);
 desligar()
 }
 };
 function renderConvidar(){
 var termo=norm($("inputConvidar").value);
-var pessoas=contasLogadas()
-.filter(function(par){
-return !par[1].oficial
-&&!peers[par[0]]
-&&(
-!termo
-||norm(par[1].nome).includes(termo)
-||norm(par[0]).includes(termo)
-)
+var pessoas=contasLogadas().filter(function(par){
+return !par[1].oficial&&!peers[par[0]]
+&&(!termo||norm(par[1].nome).includes(termo)||norm(par[0]).includes(termo))
 });
-$("listaConvidar").innerHTML=
-pessoas.length
+$("listaConvidar").innerHTML=pessoas.length
 ?pessoas.map(function(par){
-var online=
-Date.now()-(par[1].visto||0)<120000;
+var online=Date.now()-(par[1].visto||0)<120000;
 return "<div class='item' style='display:flex;gap:10px;align-items:center'>"
-+"<img src='"
-+(par[1].foto||fotoGerada(par[1].nome))
++"<img src='"+(par[1].foto||fotoGerada(par[1].nome))
 +"' style='width:42px;height:42px;border-radius:50%;object-fit:cover'>"
-+"<div style='flex:1'><b>"
-+esc(par[1].nome)
-+"</b><div class='small'>"
-+"<span class='dot' style='background:"
-+(online?"#22c55e":"#666")
-+"'></span>"
-+esc(par[0])
-+"</div></div>"
-+"<button class='acao ativo' data-convidar='"
-+par[0]
-+"'>Convidar</button></div>"
++"<div style='flex:1'><b>"+esc(par[1].nome)+"</b>"
++"<div class='small'><span class='dot' style='background:"
++(online?"#22c55e":"#666")+"'></span>"+esc(par[0])+"</div></div>"
++"<button class='acao ativo' data-convidar='"+par[0]+"'>Convidar</button></div>"
 }).join("")
 :"<p class='small'>Ninguém pra convidar.</p>"
 }
 $("btnConvidar").onclick=function(){
 $("areaConvidar").classList.toggle("hidden");
-publicarPerfil(true);
-ouvirTudo();
-renderConvidar()
+publicarPerfil(true);ouvirTudo();renderConvidar()
 };
-$("inputConvidar").addEventListener(
-"input",
-renderConvidar
-);
-$("listaConvidar").addEventListener(
-"click",
-async function(e){
+$("inputConvidar").addEventListener("input",renderConvidar);
+$("listaConvidar").addEventListener("click",async function(e){
 var b=e.target.closest("[data-convidar]");
 if(!b)return;
 var email=b.dataset.convidar;
-b.textContent="Convidando...";
-b.disabled=true;
+b.textContent="Convidando...";b.disabled=true;
 try{
 await chamarPessoa(email,true);
-$("statusLigacao").textContent=
-"Convite enviado pra "+email;
+$("statusLigacao").textContent="Convite enviado pra "+email;
 b.textContent="Convite enviado";
 }catch(err){
-b.textContent="Convidar";
-b.disabled=false;
-mostrarErro(
-502,
-"Erro ao convidar: "+err.message,
-6
-)
+b.textContent="Convidar";b.disabled=false;
+mostrarErro(502,"Erro ao convidar: "+err.message,6)
 }
-}
-);
+});
 function desligar(){
 desenhoAtivo=false;
 Object.values(peers).forEach(function(p){
-try{
-p.pc.close()
-}catch(e){}
+try{p.pc.close()}catch(e){}
 });
-peers={};
-salaAtual="";
+peers={};salaAtual="";
 if(fluxoLocal){
-fluxoLocal.getTracks().forEach(function(t){
-t.stop()
-});
+fluxoLocal.getTracks().forEach(function(t){t.stop()});
 fluxoLocal=null
 }
 if(fluxoCanvas){
-fluxoCanvas.getTracks().forEach(function(t){
-t.stop()
-});
+fluxoCanvas.getTracks().forEach(function(t){t.stop()});
 fluxoCanvas=null
 }
-mutado=false;
-cameraLigada=true;
+mutado=false;cameraLigada=true;
 $("gradeRemotos").innerHTML="";
 $("areaConvidar").classList.add("hidden");
 $("videoRemoto").srcObject=null;
@@ -4633,32 +3198,22 @@ modalRecebida.innerHTML=
 document.body.appendChild(modalRecebida);
 function mostrarRecebida(d){
 pendente=d;
-var c=
-pessoasOnline[d.de]
-||registroPessoas()[d.de]
-||{};
-$("fotoRecebida").src=
-c.foto||fotoGerada(d.nome||d.de);
-$("nomeRecebida").textContent=
-d.nome||d.de;
+var c=pessoasOnline[d.de]||registroPessoas()[d.de]||{};
+$("fotoRecebida").src=c.foto||fotoGerada(d.nome||d.de);
+$("nomeRecebida").textContent=d.nome||d.de;
 $("textoRecebida").innerHTML=
 "<b style='font-size:19px;color:#fff'>VENHA FAZER UMA CALL COMIGO</b>"
-+"<br>"
-+(d.convite
++"<br>"+(d.convite
 ?"te convidou pra participar da ligação"
 :"está te ligando")
 +"<br>Aí tu decide se aceita ou não.";
 modalRecebida.classList.add("show");
-try{
-navigator.vibrate([400,200,400,200,400])
-}catch(e){}
+try{navigator.vibrate([400,200,400,200,400])}catch(e){}
 }
 $("btnRecusar").onclick=function(){
 modalRecebida.classList.remove("show");
 pendente=null;
-try{
-navigator.vibrate(0)
-}catch(e){}
+try{navigator.vibrate(0)}catch(e){}
 };
 $("btnAtender").onclick=async function(){
 if(pendente&&pendente.esperandoOferta){
@@ -4683,129 +3238,73 @@ return;
 var d=pendente;
 modalRecebida.classList.remove("show");
 pendente=null;
-try{
-navigator.vibrate(0)
-}catch(e){}
+try{navigator.vibrate(0)}catch(e){}
 if(!d||!d.oferta)return;
 try{
 contato=d.de;
 salaAtual=d.sala||d.id;
 $("modalLigacao").classList.add("show");
-$("tituloLigacao").textContent=
-"Ligação com "+(d.nome||d.de);
-$("statusLigacao").textContent=
-"Abrindo microfone e câmera...";
+$("tituloLigacao").textContent="Ligação com "+(d.nome||d.de);
+$("statusLigacao").textContent="Abrindo microfone e câmera...";
 await prepararMidiaLocal();
 var peer=criarPeer(d.de);
-await peer.pc.setRemoteDescription(
-JSON.parse(d.oferta)
-);
+await peer.pc.setRemoteDescription(JSON.parse(d.oferta));
 var resposta=await peer.pc.createAnswer();
 await peer.pc.setLocalDescription(resposta);
-var pacote={
-id:d.id,
-de:usuario.email,
-resposta:JSON.stringify(resposta),
-quando:Date.now()
-};
-function mandar(){
-noResposta(d.de).put(pacote)
-}
+var pacote={id:d.id,de:usuario.email,
+resposta:JSON.stringify(resposta),quando:Date.now()};
+function mandar(){noResposta(d.de).put(pacote)}
 mandar();
-var vezes=0;
-var timer=setInterval(function(){
+var vezes=0,timer=setInterval(function(){
 vezes++;
-if(vezes>8){
-clearInterval(timer);
-return
-}
+if(vezes>8){clearInterval(timer);return}
 mandar()
 },2500);
-$("statusLigacao").textContent=
-"Você entrou na conversa.";
-var outros=
-String(d.participantes||"")
-.split(",")
+$("statusLigacao").textContent="Você entrou na conversa.";
+var outros=String(d.participantes||"").split(",")
 .filter(function(e){
-return e
-&&e!==usuario.email
-&&e!==d.de
+return e&&e!==usuario.email&&e!==d.de
 });
 for(var outro of outros){
-try{
-await chamarPessoa(outro,true)
-}catch(e){}
+try{await chamarPessoa(outro,true)}catch(e){}
 }
 }catch(e){
-mostrarErro(
-502,
-"Erro ao atender: "+e.message,
-6
-);
+mostrarErro(502,"Erro ao atender: "+e.message,6);
 desligar()
 }
 };
 function receberChamada(d){
-if(
-!d
-||!d.oferta
-||!d.de
-||!d.id
-||chamadasVistas[d.id]
-)
-return;
-if(Date.now()-d.quando>90000)
-return;
-if(peers[d.de])
-return;
+if(!d||!d.oferta||!d.de||!d.id||chamadasVistas[d.id])return;
+if(Date.now()-d.quando>90000)return;
+if(peers[d.de])return;
 chamadasVistas[d.id]=true;
-if(
-pendente
-&&pendente.esperandoOferta
-&&pendente.de===d.de
-){
-pendente=d;
-return;
+if(pendente&&pendente.esperandoOferta&&pendente.de===d.de){
+pendente=d;return;
 }
 mostrarRecebida(d)
 }
 var caixaVista={};
 function receberMensagemCall(d){
-if(!d||!d.de||!d.id||caixaVista[d.id])
-return;
-if(Date.now()-d.quando>90000)
-return;
+if(!d||!d.de||!d.id||caixaVista[d.id])return;
+if(Date.now()-d.quando>90000)return;
 caixaVista[d.id]=true;
 var chave=chaveChat(usuario.email,d.de);
 var dd=dadosMsg();
-if(!dd.chats[chave])
-dd.chats[chave]=[];
+if(!dd.chats[chave])dd.chats[chave]=[];
 if(!dd.chats[chave].some(function(m){
 return m.texto==="VENHA FAZER UMA CALL COMIGO"
 &&Math.abs(m.quando-d.quando)<60000
 })){
-dd.chats[chave].push({
-id:d.id,
-de:d.de,
+dd.chats[chave].push({id:d.id,de:d.de,
 texto:"VENHA FAZER UMA CALL COMIGO",
-audio:"",
-audioTotal:0,
-quando:d.quando
-});
+audio:"",audioTotal:0,quando:d.quando});
 salvarMsg(dd);
 }
-if(contato===d.de)
-renderMensagens();
+if(contato===d.de)renderMensagens();
 if(!pendente)
-mostrarRecebida({
-id:"esperando"+d.id,
-de:d.de,
-nome:d.nome,
-convite:d.convite,
-oferta:null,
-quando:d.quando,
-esperandoOferta:true
-});
+mostrarRecebida({id:"esperando"+d.id,de:d.de,
+nome:d.nome,convite:d.convite,oferta:null,sala:d.sala||"",
+quando:d.quando,esperandoOferta:true});
 }
 function ouvirChamadas(){
 if(!gun||!usuario)return;
@@ -4829,66 +3328,390 @@ no.map().on(function(p){
 if(!p||!p.email||!p.nome)return;
 var email=String(p.email).toLowerCase();
 var atual=pessoasOnline[email];
-if(atual&&(atual.visto||0)>=(p.visto||0))
-return;
-pessoasOnline[email]={
-nome:p.nome,
-email:email,
-foto:p.foto||fotoGerada(p.nome),
-visto:p.visto||Date.now()
-};
+if(atual&&(atual.visto||0)>=(p.visto||0))return;
+pessoasOnline[email]={nome:p.nome,email:email,
+foto:p.foto||fotoGerada(p.nome),visto:p.visto||Date.now()};
 registrarPessoa(pessoasOnline[email]);
-if(
-usuario
-&&email!==usuario.email
-&&modoAtual==="messengers"
-)
+if(usuario&&email!==usuario.email&&modoAtual==="messengers")
 buscarPessoas()
 })
 });
 gunGet("requests").forEach(function(no){
 no.map().on(function(r){
-if(
-!r
-||!usuario
-||r.para!==usuario.email
-||!r.de
-)
-return;
+if(!r||!usuario||r.para!==usuario.email||!r.de)return;
 var d=dadosMsg();
-if(
-r.tipo==="pedido"
-&&!d.pedidos.some(function(p){
-return p.de===r.de
-&&p.para===usuario.email
-})
-){
-d.pedidos.push({
-de:r.de,
-para:usuario.email
-});
+if(r.tipo==="pedido"&&!d.pedidos.some(function(p){
+return p.de===r.de&&p.para===usuario.email
+})){
+d.pedidos.push({de:r.de,para:usuario.email});
 salvarMsg(d);
-if(modoAtual==="messengers")
-renderMessengers()
+if(modoAtual==="messengers")renderMessengers()
 }
 })
 })
 }
+var painelPerfil=document.createElement("div");
+painelPerfil.id="painelPerfil";
+painelPerfil.style.cssText=
+"position:fixed;top:62px;right:10px;width:min(360px,94vw);z-index:300;"
++"background:#202124;border:1px solid #3c4043;border-radius:24px;"
++"padding:22px 18px;color:#e8eaed;display:none;"
++"box-shadow:0 12px 40px #000c;max-height:88dvh;overflow:auto";
+document.body.appendChild(painelPerfil);
+function contasVinculadas(){
+return Object.entries(ler("nav_contas",{}))
+.filter(function(par){return par[1]&&par[1].nome})
+.map(function(par){
+return{email:par[0],nome:par[1].nome,
+foto:par[1].foto||fotoGerada(par[1].nome),
+faixa:par[1].faixaEtaria||""}
+});
+}
+function linhaPerfil(icone,texto,acao){
+return "<button data-perfil-acao='"+acao+"' "
++"style='width:100%;background:transparent;border:0;"
++"color:#e8eaed;padding:13px 6px;text-align:left;font-size:15px;"
++"display:flex;gap:14px;align-items:center;cursor:pointer'>"
++"<span style='width:22px;text-align:center'>"+icone+"</span>"
++texto+"</button>";
+}
+function abrirPainelPerfil(){
+if(!usuario){abrirLogin();return}
+var minha=ler("nav_contas",{})[usuario.email]||{};
+var outros=contasVinculadas()
+.filter(function(c){return c.email!==usuario.email});
+painelPerfil.innerHTML=
+"<div style='text-align:center'>"
++"<div style='font-weight:900;font-size:20px'>NAVEGATION"
++"<b style='color:#22d3ee'>.</b></div>"
++"<img src='"+fotoUsuario()+"' "
++"style='width:84px;height:84px;border-radius:50%;object-fit:cover;margin:16px 0 8px'>"
++"<div style='font-size:20px;font-weight:700'>"+esc(usuario.nome)+"</div>"
++"<div style='color:#bdc1c6;font-size:14px;margin:8px 0 2px'>"
++(minha.faixaEtaria
+?"Idade confirmada: <b style='color:#22d3ee'>"+esc(minha.faixaEtaria)+"</b>"
+:"Confirme sua identidade para usar e salvar os dados do NAVEGATION na sua conta")
++"</div>"
++"<div style='color:#bdc1c6;font-size:14px'>"+esc(usuario.email)+"</div>"
++"<button id='btnConfirmarIdade' "
++"style='background:#a8c7fa;color:#062e6f;border:0;border-radius:24px;"
++"padding:13px 22px;font-weight:700;font-size:15px;margin:16px 0 8px;cursor:pointer'>"
++(minha.faixaEtaria?"Confirmar idade de novo":"Confirme sua identidade")
++"</button></div>"
++"<div style='border-top:1px solid #3c4043;margin-top:14px;padding-top:8px'>"
++linhaPerfil("◉","Senhas e preenchimento automático","senhas")
++linhaPerfil("✎","Personalizar perfil","personalizar")
++linhaPerfil("⚙","Sua conta no NAVEGATION","conta")
++linhaPerfil("×","Fechar este perfil","fechar")
++linhaPerfil("↪","Remover conta do NAVEGATION","remover")
++"</div>"
++"<div style='border-top:1px solid #3c4043;margin-top:8px;padding-top:14px'>"
++"<b style='font-size:15px'>Outros perfis no NAVEGATION</b>"
++(outros.length
+?outros.map(function(c){
+return "<button data-trocar-perfil='"+esc(c.email)+"' "
++"style='width:100%;background:transparent;border:0;color:#e8eaed;"
++"padding:11px 6px;text-align:left;display:flex;gap:14px;align-items:center;cursor:pointer'>"
++"<img src='"+c.foto+"' style='width:30px;height:30px;border-radius:50%;object-fit:cover'>"
++"<span style='flex:1'>"+esc(c.nome)
++(c.faixa
+?" <span style='color:#9aa0a6;font-size:12px'>("+esc(c.faixa)+")</span>"
+:"")
++"<br><span style='color:#9aa0a6;font-size:12px'>"+esc(c.email)+"</span></span>"
++"<span style='color:#9aa0a6'>›</span></button>";
+}).join("")
+:"<p style='color:#9aa0a6;font-size:13px'>Nenhum outro perfil ainda. "
++"Cria outra conta que ela fica vinculada aqui.</p>")
++linhaPerfil("＋","Adicionar perfil do NAVEGATION","adicionar")
++linhaPerfil("◎","Abrir perfil de visitante","visitante")
++linhaPerfil("⚙","Gerenciar perfis do NAVEGATION","gerenciar")
++"</div>";
+painelPerfil.style.display="block";
+$("btnConfirmarIdade").onclick=confirmarIdadeCamera;
+}
+$("btnEntrarTopo").onclick=function(e){
+e.stopPropagation();
+if(painelPerfil.style.display==="block")
+painelPerfil.style.display="none";
+else abrirPainelPerfil();
+};
+document.addEventListener("click",function(e){
+if(painelPerfil.style.display==="block"
+&&!painelPerfil.contains(e.target)
+&&!e.target.closest("#btnEntrarTopo"))
+painelPerfil.style.display="none";
+});
+function entrarComoPerfil(email){
+var contas=ler("nav_contas",{});
+var c=contas[email];
+if(!c)return;
+usuario={nome:c.nome,email:email,
+foto:c.foto||fotoGerada(c.nome)};
+sal("nav_usuario",usuario);
+c.visto=Date.now();sal("nav_contas",contas);
+painelPerfil.style.display="none";
+topo();publicarPerfil(true);
+ouvirTudo();ouvirChamadas();irInicio();
+}
+painelPerfil.addEventListener("click",function(e){
+var trocar=e.target.closest("[data-trocar-perfil]");
+if(trocar){entrarComoPerfil(trocar.dataset.trocarPerfil);return}
+var b=e.target.closest("[data-perfil-acao]");
+if(!b)return;
+var acao=b.dataset.perfilAcao;
+painelPerfil.style.display="none";
+if(acao==="personalizar")
+$("modalFoto").classList.add("show");
+if(acao==="conta"||acao==="senhas"||acao==="gerenciar"){
+$("inputNome").value=usuario.nome;
+$("inputEmail").value=usuario.email;
+abrirLogin();
+}
+if(acao==="adicionar"){trocarLogin("criar");abrirLogin()}
+if(acao==="visitante"){
+usuario={nome:"Visitante",
+email:"visitante"+Date.now()+"@navigation.app",
+foto:fotoGerada("Visitante")};
+sal("nav_usuario",usuario);topo();irInicio();
+}
+if(acao==="fechar"){
+usuario=null;
+localStorage.removeItem("nav_usuario");
+topo();abrirLogin();
+}
+if(acao==="remover"){
+if(!confirm("Remover "+usuario.email+" deste aparelho?"))return;
+var contas=ler("nav_contas",{});
+delete contas[usuario.email];
+sal("nav_contas",contas);
+usuario=null;
+localStorage.removeItem("nav_usuario");
+topo();abrirLogin();
+}
+});
+var modalIdade=document.createElement("div");
+modalIdade.className="modal";
+modalIdade.style.zIndex="320";
+modalIdade.innerHTML=
+"<div class='modal-box' style='max-width:420px;text-align:center'>"
++"<b>CONFIRME SUA IDENTIDADE</b>"
++"<p class='small'>Olha de frente pra câmera, com o rosto dentro do círculo.</p>"
++"<div style='position:relative;width:280px;height:280px;margin:14px auto'>"
++"<video id='videoIdade' autoplay muted playsinline "
++"style='width:280px;height:280px;border-radius:50%;object-fit:cover;background:#000;transform:scaleX(-1)'></video>"
++"<div style='position:absolute;inset:0;border:3px solid #22d3ee;border-radius:50%;pointer-events:none'></div>"
++"</div>"
++"<p class='small' id='statusIdade'></p>"
++"<button class='principal' id='btnTirarFotoIdade'>Tirar foto do rosto</button>"
++"<button class='ghost' id='btnCancelarIdade'>Cancelar</button>"
++"</div>";
+document.body.appendChild(modalIdade);
+var fluxoIdade=null;
+function fecharIdade(){
+if(fluxoIdade){
+fluxoIdade.getTracks().forEach(function(t){t.stop()});
+fluxoIdade=null;
+}
+$("videoIdade").srcObject=null;
+modalIdade.classList.remove("show");
+}
+$("btnCancelarIdade").onclick=fecharIdade;
+async function confirmarIdadeCamera(){
+painelPerfil.style.display="none";
+modalIdade.classList.add("show");
+$("statusIdade").textContent="Abrindo a câmera...";
+try{
+fluxoIdade=await navigator.mediaDevices.getUserMedia({
+video:{facingMode:"user",width:{ideal:720},height:{ideal:720}},
+audio:false});
+$("videoIdade").srcObject=fluxoIdade;
+await $("videoIdade").play().catch(function(){});
+$("statusIdade").textContent=
+"Rosto de frente, bem iluminado. Toca em tirar foto.";
+}catch(e){
+$("statusIdade").textContent="Câmera negada: "+e.message;
+}
+}
+$("btnTirarFotoIdade").onclick=async function(){
+var video=$("videoIdade");
+if(!video.videoWidth)return;
+var c=document.createElement("canvas");
+c.width=c.height=512;
+var ctx=c.getContext("2d");
+var lado=Math.min(video.videoWidth,video.videoHeight);
+ctx.translate(512,0);ctx.scale(-1,1);
+ctx.drawImage(video,
+(video.videoWidth-lado)/2,
+(video.videoHeight-lado)/2,
+lado,lado,0,0,512,512);
+var foto=c.toDataURL("image/jpeg",.85);
+$("statusIdade").textContent="Analisando teu rosto...";
+$("btnTirarFotoIdade").disabled=true;
+try{
+var resposta=await conversar(
+"Analise só a faixa etária aparente da pessoa da foto. "
++"Responda SOMENTE com uma destas opções, sem mais nada: "
++"menos de 13 anos, 13 a 17 anos, 18 a 24 anos, 25 a 34 anos, "
++"35 a 44 anos, 45 a 54 anos, 55 anos ou mais. "
++"Se não der pra ver um rosto de frente, responda: sem rosto",
+{dataUrl:foto,tipo:"image/jpeg",isImage:true});
+var faixa=String(resposta).trim().toLowerCase();
+var opcoes=["menos de 13 anos","13 a 17 anos","18 a 24 anos",
+"25 a 34 anos","35 a 44 anos","45 a 54 anos","55 anos ou mais"];
+var achada=opcoes.find(function(o){
+return faixa.indexOf(o)>-1
+});
+if(!achada){
+$("statusIdade").textContent=
+"Não consegui ver teu rosto de frente. "
++"Chega mais perto da luz e tenta de novo.";
+}
+else{
+var contas=ler("nav_contas",{});
+if(!contas[usuario.email])contas[usuario.email]={};
+contas[usuario.email].faixaEtaria=achada;
+contas[usuario.email].idadeConfirmadaEm=Date.now();
+sal("nav_contas",contas);
+$("statusIdade").innerHTML=
+"Idade confirmada: <b style='color:#22d3ee'>"+achada+"</b>";
+setTimeout(function(){
+fecharIdade();abrirPainelPerfil();
+},1400);
+}
+}catch(e){
+$("statusIdade").textContent="Erro ao analisar: "+e.message;
+}
+$("btnTirarFotoIdade").disabled=false;
+};
+var ZEGO_APP_ID=1516647148;
+var ZEGO_SERVER_SECRET="7125abb24e44ac44209d84510c4367e9";
+var zegoZP=null,zegoSalaAtual="";
+function carregarZego(){
+return new Promise(function(res,rej){
+if(window.ZegoUIKitPrebuilt)return res();
+var s=document.createElement("script");
+s.src="https://unpkg.com/@zegocloud/zego-uikit-prebuilt/zego-uikit-prebuilt.js";
+s.onload=function(){res()};
+s.onerror=function(){rej(new Error("não carregou a ZEGOCLOUD"))};
+document.head.appendChild(s);
+});
+}
+function salaDaCall(email){
+if(zegoSalaAtual)return zegoSalaAtual;
+return "nav_"+[usuario.email,email].sort()
+.map(chaveSimples).join("_").slice(0,60);
+}
+async function entrarSalaZego(sala){
+await carregarZego();
+zegoSalaAtual=sala;
+$("modalLigacao").classList.add("show");
+$("tituloLigacao").textContent="Ligação NAVEGATION";
+$("statusLigacao").textContent="Entrando na sala...";
+$("gradeRemotos").innerHTML=
+"<div id='rootZego' style='width:100%;height:62dvh;border-radius:16px;overflow:hidden;background:#000'></div>";
+$("videoRemoto").style.display="none";
+$("canvasLocal").style.display="none";
+document.querySelector(".call-botoes").style.display="none";
+var userID=chaveSimples(usuario.email).slice(0,40);
+var kitToken=ZegoUIKitPrebuilt.generateKitTokenForTest(
+ZEGO_APP_ID,ZEGO_SERVER_SECRET,sala,userID,usuario.nome);
+zegoZP=ZegoUIKitPrebuilt.create(kitToken);
+zegoZP.joinRoom({
+container:document.querySelector("#rootZego"),
+turnOnMicrophoneWhenJoining:true,
+turnOnCameraWhenJoining:true,
+showMyCameraToggleButton:true,
+showMyMicrophoneToggleButton:true,
+showAudioVideoSettingsButton:true,
+showScreenSharingButton:true,
+showTextChat:true,
+showUserList:true,
+maxUsers:50,
+layout:"Grid",
+showLayoutButton:true,
+showPreJoinView:false,
+scenario:{
+mode:ZegoUIKitPrebuilt.VideoConference,
+config:{
+role:ZegoUIKitPrebuilt.Host
+}
+},
+onLeaveRoom:function(){sairSalaZego();}
+});
+$("statusLigacao").textContent=
+"Na sala. Esperando a outra pessoa aceitar...";
+}
+function sairSalaZego(){
+try{if(zegoZP)zegoZP.destroy();}catch(e){}
+zegoZP=null;zegoSalaAtual="";
+$("gradeRemotos").innerHTML="";
+$("videoRemoto").style.display="";
+$("canvasLocal").style.display="";
+document.querySelector(".call-botoes").style.display="";
+$("modalLigacao").classList.remove("show");
+}
+async function chamarPessoaZego(email,convite){
+var antes=contato;contato=email;
+try{enviarMensagemMsg("VENHA FAZER UMA CALL COMIGO");}catch(e){}
+contato=antes;
+var sala=salaDaCall(email);
+noCaixa(email).put({
+id:"msgcall"+Date.now(),de:usuario.email,nome:usuario.nome,
+texto:"VENHA FAZER UMA CALL COMIGO",
+convite:convite?1:0,sala:sala,quando:Date.now()
+});
+if(!zegoZP)await entrarSalaZego(sala);
+return sala;
+}
+$("btnLigarMsg").onclick=async function(){
+if(!contato||!usuario)return;
+if(PERFIS_OFICIAIS.some(function(p){return p.email===contato}))
+return alert("Perfil oficial conversa por mensagem e áudio.");
+try{await chamarPessoaZego(contato,false);}
+catch(e){mostrarErro(502,"Erro na ligação: "+e.message,6);}
+};
+var receberMensagemCallAntes=receberMensagemCall;
+receberMensagemCall=function(d){
+if(d&&d.sala&&!caixaVista[d.id])
+zegoSalaAtual=d.sala;
+receberMensagemCallAntes(d);
+if(pendente)pendente.sala=d.sala;
+};
+$("btnAtender").onclick=async function(){
+var d=pendente;
+modalRecebida.classList.remove("show");
+pendente=null;
+try{navigator.vibrate(0);}catch(e){}
+if(!d)return;
+contato=d.de;
+try{
+await entrarSalaZego(d.sala||salaDaCall(d.de));
+}catch(e){
+mostrarErro(502,"Erro ao atender: "+e.message,6);
+}
+};
+$("listaConvidar").addEventListener("click",async function(e){
+var b=e.target.closest("[data-convidar]");
+if(!b)return;
+e.stopImmediatePropagation();
+var email=b.dataset.convidar;
+b.textContent="Convidando...";b.disabled=true;
+try{
+await chamarPessoaZego(email,true);
+b.textContent="Convite enviado";
+}catch(err){
+b.textContent="Convidar";b.disabled=false;
+}
+},true);
+$("btnDesligar").onclick=sairSalaZego;
 setInterval(function(){
-publicarPerfil(false);
-ouvirTudo();
-ouvirChamadas()
+publicarPerfil(false);ouvirTudo();ouvirChamadas()
 },5000);
-document.addEventListener(
-"visibilitychange",
-function(){
+document.addEventListener("visibilitychange",function(){
 if(!document.hidden&&usuario){
-publicarPerfil(true);
-ouvirTudo();
-ouvirChamadas()
+publicarPerfil(true);ouvirTudo();ouvirChamadas()
 }
-}
-);
+});
 trocarLogin("entrar");
 atualizarSom();
 atualizarBotoes();
