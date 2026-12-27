@@ -3051,541 +3051,240 @@ try{await pc.addIceCandidate(JSON.parse(d.candidato))}catch(e){}
 });
 return peer
 }
-function noLigacao(email){
-return gun.get("nav_ligacao_v4_"+chaveSimples(email))
-}
-function noResposta(email){
-return gun.get("nav_resposta_v4_"+chaveSimples(email))
-}
-function noCaixa(email){
-return gun.get("nav_caixa_call_"+chaveSimples(email))
-}
+function noLigacao(email){return gun.get("nav_ligacao_v4_"+chaveSimples(email))}
+function noResposta(email){return gun.get("nav_resposta_v4_"+chaveSimples(email))}
+function noCaixa(email){return gun.get("nav_caixa_call_"+chaveSimples(email))}
 async function chamarPessoa(email,convite){
 var antes=contato;contato=email;
 try{enviarMensagemMsg("VENHA FAZER UMA CALL COMIGO")}catch(e){}
 contato=antes;
-noCaixa(email).put({id:"msgcall"+Date.now(),
-de:usuario.email,nome:usuario.nome,
-texto:"VENHA FAZER UMA CALL COMIGO",
-convite:convite?1:0,quando:Date.now()});
+noCaixa(email).put({id:"msgcall"+Date.now(),de:usuario.email,nome:usuario.nome,texto:"VENHA FAZER UMA CALL COMIGO",convite:convite?1:0,quando:Date.now()});
 await prepararMidiaLocal();
 var peer=criarPeer(email);
-var oferta=await peer.pc.createOffer({
-offerToReceiveAudio:true,offerToReceiveVideo:true});
+var oferta=await peer.pc.createOffer({offerToReceiveAudio:true,offerToReceiveVideo:true});
 await peer.pc.setLocalDescription(oferta);
 var id="call"+Date.now()+Math.random().toString(36).slice(2,6);
 chamadasVistas[id]=true;
 if(!salaAtual)salaAtual=id;
-var pacote={id:id,de:usuario.email,nome:usuario.nome,para:email,
-oferta:JSON.stringify(oferta),quando:Date.now(),
-convite:convite?1:0,sala:salaAtual,
-participantes:[usuario.email].concat(Object.keys(peers)).join(",")};
-function mandar(){pacote.quando=Date.now();noLigacao(email).put```js
-(pacote)}
+var pacote={id:id,de:usuario.email,nome:usuario.nome,para:email,oferta:JSON.stringify(oferta),quando:Date.now(),convite:convite?1:0,sala:salaAtual,participantes:[usuario.email].concat(Object.keys(peers)).join(",")};
+function mandar(){pacote.quando=Date.now();noLigacao(email).put(pacote)}
 mandar();
-var vezes=0,timer=setInterval(function(){
-vezes++;
-if(vezes>20||peer.pc.remoteDescription){clearInterval(timer);return}
-mandar()
-},2500);
+var vezes=0,timer=setInterval(function(){vezes++;if(vezes>20||peer.pc.remoteDescription){clearInterval(timer);return}mandar()},2500);
 var respondida=false;
 function tratar(d){
 if(respondida||!d||d.id!==id||!d.resposta||peer.pc.remoteDescription)return;
 respondida=true;clearInterval(timer);
-peer.pc.setRemoteDescription(JSON.parse(d.resposta)).then(function(){
-$("statusLigacao").textContent=email+" entrou na conversa."
-})
+peer.pc.setRemoteDescription(JSON.parse(d.resposta)).then(function(){$("statusLigacao").textContent=email+" entrou na conversa."})
 }
 noResposta(usuario.email).on(tratar);
-var poll=setInterval(function(){
-if(respondida){clearInterval(poll);return}
-noResposta(usuario.email).once(tratar)
-},1500);
+var poll=setInterval(function(){if(respondida){clearInterval(poll);return}noResposta(usuario.email).once(tratar)},1500);
 return id
 }
-$("btnLigarMsg").onclick=async function(){
-if(!contato||!usuario)return;
-publicarPerfil(true);ouvirChamadas();
-if(PERFIS_OFICIAIS.some(function(p){return p.email===contato}))
-return alert("Perfil oficial conversa por mensagem e áudio.");
-if(!gun)return alert("Sem conexão com a rede de ligações.");
-try{
-$("modalLigacao").classList.add("show");
-$("tituloLigacao").textContent="Ligando pra "+$("nomeContato").textContent;
-$("statusLigacao").textContent="Mandando a mensagem da call...";
-salaAtual="";
-await chamarPessoa(contato,false);
-$("statusLigacao").textContent="Mensagem enviada. Esperando aceitar...";
-}catch(e){
-mostrarErro(502,"Erro na ligação: "+e.message,6);
-desligar()
-}
-};
 function renderConvidar(){
 var termo=norm($("inputConvidar").value);
-var pessoas=contasLogadas().filter(function(par){
-return !par[1].oficial&&!peers[par[0]]
-&&(!termo||norm(par[1].nome).includes(termo)||norm(par[0]).includes(termo))
-});
-$("listaConvidar").innerHTML=pessoas.length
-?pessoas.map(function(par){
+var pessoas=contasLogadas().filter(function(par){return !par[1].oficial&&!peers[par[0]]&&(!termo||norm(par[1].nome).includes(termo)||norm(par[0]).includes(termo))});
+$("listaConvidar").innerHTML=pessoas.length?pessoas.map(function(par){
 var online=Date.now()-(par[1].visto||0)<120000;
-return "<div class='item' style='display:flex;gap:10px;align-items:center'>"
-+"<img src='"+(par[1].foto||fotoGerada(par[1].nome))
-+"' style='width:42px;height:42px;border-radius:50%;object-fit:cover'>"
-+"<div style='flex:1'><b>"+esc(par[1].nome)+"</b>"
-+"<div class='small'><span class='dot' style='background:"
-+(online?"#22c55e":"#666")+"'></span>"+esc(par[0])+"</div></div>"
-+"<button class='acao ativo' data-convidar='"+par[0]+"'>Convidar</button></div>"
-}).join("")
-:"<p class='small'>Ninguém pra convidar.</p>"
+return "<div class='item' style='display:flex;gap:10px;align-items:center'><img src='"+(par[1].foto||fotoGerada(par[1].nome))+"' style='width:42px;height:42px;border-radius:50%;object-fit:cover'><div style='flex:1'><b>"+esc(par[1].nome)+"</b><div class='small'><span class='dot' style='background:"+(online?"#22c55e":"#666")+"'></span>"+esc(par[0])+"</div></div><button class='acao ativo' data-convidar='"+par[0]+"'>Convidar</button></div>"
+}).join(""):"<p class='small'>Ninguém pra convidar.</p>"
 }
-$("btnConvidar").onclick=function(){
-$("areaConvidar").classList.toggle("hidden");
-publicarPerfil(true);ouvirTudo();renderConvidar()
-};
+$("btnConvidar").onclick=function(){$("areaConvidar").classList.toggle("hidden");publicarPerfil(true);ouvirTudo();renderConvidar()};
 $("inputConvidar").addEventListener("input",renderConvidar);
-$("listaConvidar").addEventListener("click",async function(e){
-var b=e.target.closest("[data-convidar]");
-if(!b)return;
-var email=b.dataset.convidar;
-b.textContent="Convidando...";b.disabled=true;
-try{
-await chamarPessoa(email,true);
-$("statusLigacao").textContent="Convite enviado pra "+email;
-b.textContent="Convite enviado";
-}catch(err){
-b.textContent="Convidar";b.disabled=false;
-mostrarErro(502,"Erro ao convidar: "+err.message,6)
-}
-});
 function desligar(){
 desenhoAtivo=false;
-Object.values(peers).forEach(function(p){
-try{p.pc.close()}catch(e){}
-});
+Object.values(peers).forEach(function(p){try{p.pc.close()}catch(e){}});
 peers={};salaAtual="";
-if(fluxoLocal){
-fluxoLocal.getTracks().forEach(function(t){t.stop()});
-fluxoLocal=null
-}
-if(fluxoCanvas){
-fluxoCanvas.getTracks().forEach(function(t){t.stop()});
-fluxoCanvas=null
-}
+if(fluxoLocal){fluxoLocal.getTracks().forEach(function(t){t.stop()});fluxoLocal=null}
+if(fluxoCanvas){fluxoCanvas.getTracks().forEach(function(t){t.stop()});fluxoCanvas=null}
 mutado=false;cameraLigada=true;
-$("gradeRemotos").innerHTML="";
-$("areaConvidar").classList.add("hidden");
-$("videoRemoto").srcObject=null;
-$("audioRemoto").srcObject=null;
-$("videoLocal").srcObject=null;
-$("modalLigacao").classList.remove("show");
-atualizarBotoes()
+$("gradeRemotos").innerHTML="";$("areaConvidar").classList.add("hidden");
+$("videoRemoto").srcObject=null;$("audioRemoto").srcObject=null;$("videoLocal").srcObject=null;
+$("modalLigacao").classList.remove("show");atualizarBotoes()
 }
 $("btnDesligar").onclick=desligar;
 var modalRecebida=document.createElement("div");
-modalRecebida.className="modal";
-modalRecebida.style.zIndex="200";
-modalRecebida.innerHTML=
-"<div class='modal-box' style='max-width:380px;text-align:center'>"
-+"<img id='fotoRecebida' style='width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #22c55e'>"
-+"<h2 id='nomeRecebida' style='margin:12px 0 4px'></h2>"
-+"<p class='small' id='textoRecebida'></p>"
-+"<div style='display:flex;gap:10px;margin-top:18px'>"
-+"<button id='btnRecusar' style='flex:1;background:#ef4444;color:#fff;border:0;border-radius:28px;padding:16px;font-weight:900'>Não aceitar</button>"
-+"<button id='btnAtender' style='flex:1;background:#22c55e;color:#fff;border:0;border-radius:28px;padding:16px;font-weight:900'>Aceitar</button>"
-+"</div></div>";
+modalRecebida.className="modal";modalRecebida.style.zIndex="9999";
+modalRecebida.innerHTML="<div class='modal-box' style='max-width:380px;text-align:center'><img id='fotoRecebida' style='width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #22c55e'><h2 id='nomeRecebida' style='margin:12px 0 4px'></h2><p class='small' id='textoRecebida'></p><div style='display:flex;gap:10px;margin-top:18px'><button id='btnRecusar' style='flex:1;background:#ef4444;color:#fff;border:0;border-radius:28px;padding:16px;font-weight:900'>Não aceitar</button><button id='btnAtender' style='flex:1;background:#22c55e;color:#fff;border:0;border-radius:28px;padding:16px;font-weight:900'>Aceitar</button></div></div>";
 document.body.appendChild(modalRecebida);
 function mostrarRecebida(d){
 pendente=d;
 var c=pessoasOnline[d.de]||registroPessoas()[d.de]||{};
 $("fotoRecebida").src=c.foto||fotoGerada(d.nome||d.de);
 $("nomeRecebida").textContent=d.nome||d.de;
-$("textoRecebida").innerHTML=
-"<b style='font-size:19px;color:#fff'>VENHA FAZER UMA CALL COMIGO</b>"
-+"<br>"+(d.convite
-?"te convidou pra participar da ligação"
-:"está te ligando")
-+"<br>Aí tu decide se aceita ou não.";
+$("textoRecebida").innerHTML="<b style='font-size:19px;color:#fff'>VENHA FAZER UMA CALL COMIGO</b><br>"+(d.convite?"te convidou pra participar da ligação":"está te ligando")+"<br>Aí tu decide se aceita ou não.";
 modalRecebida.classList.add("show");
 try{navigator.vibrate([400,200,400,200,400])}catch(e){}
+try{if(window.Notification&&Notification.permission==="granted")new Notification("NAVEGATION",{body:(d.nome||d.de)+": VENHA FAZER UMA CALL COMIGO"})}catch(e){}
 }
-$("btnRecusar").onclick=function(){
-modalRecebida.classList.remove("show");
-pendente=null;
-try{navigator.vibrate(0)}catch(e){}
-};
-$("btnAtender").onclick=async function(){
-if(pendente&&pendente.esperandoOferta){
-$("textoRecebida").innerHTML=
-"<b style='font-size:19px;color:#fff'>VENHA FAZER UMA CALL COMIGO</b>"
-+"<br>Conectando...";
-var tentativas=0;
-var espera=setInterval(function(){
-tentativas++;
-if(pendente&&!pendente.esperandoOferta){
-clearInterval(espera);
-$("btnAtender").click();
-}
-if(tentativas>20){
-clearInterval(espera);
-$("textoRecebida").textContent=
-"A call não chegou. Pede pra ligar de novo."
-}
-},500);
-return;
-}
-var d=pendente;
-modalRecebida.classList.remove("show");
-pendente=null;
-try{navigator.vibrate(0)}catch(e){}
-if(!d||!d.oferta)return;
-try{
-contato=d.de;
-salaAtual=d.sala||d.id;
-$("modalLigacao").classList.add("show");
-$("tituloLigacao").textContent="Ligação com "+(d.nome||d.de);
-$("statusLigacao").textContent="Abrindo microfone e câmera...";
-await prepararMidiaLocal();
-var peer=criarPeer(d.de);
-await peer.pc.setRemoteDescription(JSON.parse(d.oferta));
-var resposta=await peer.pc.createAnswer();
-await peer.pc.setLocalDescription(resposta);
-var pacote={id:d.id,de:usuario.email,
-resposta:JSON.stringify(resposta),quando:Date.now()};
-function mandar(){noResposta(d.de).put(pacote)}
-mandar();
-var vezes=0,timer=setInterval(function(){
-vezes++;
-if(vezes>8){clearInterval(timer);return}
-mandar()
-},2500);
-$("statusLigacao").textContent="Você entrou na conversa.";
-var outros=String(d.participantes||"").split(",")
-.filter(function(e){
-return e&&e!==usuario.email&&e!==d.de
-});
-for(var outro of outros){
-try{await chamarPessoa(outro,true)}catch(e){}
-}
-}catch(e){
-mostrarErro(502,"Erro ao atender: "+e.message,6);
-desligar()
-}
-};
+$("btnRecusar").onclick=function(){modalRecebida.classList.remove("show");pendente=null;try{navigator.vibrate(0)}catch(e){}};
 function receberChamada(d){
 if(!d||!d.oferta||!d.de||!d.id||chamadasVistas[d.id])return;
-if(Date.now()-d.quando>90000)return;
-if(peers[d.de])return;
+if(Date.now()-d.quando>120000||peers[d.de])return;
 chamadasVistas[d.id]=true;
-if(pendente&&pendente.esperandoOferta&&pendente.de===d.de){
-pendente=d;return;
-}
+if(pendente&&pendente.esperandoOferta&&pendente.de===d.de){pendente=d;return}
 mostrarRecebida(d)
 }
 var caixaVista={};
 function receberMensagemCall(d){
-if(!d||!d.de||!d.id||caixaVista[d.id])return;
-if(Date.now()-d.quando>90000)return;
+if(!d||!d.de||!d.id||!usuario||d.de===usuario.email)return;
+if(Date.now()-d.quando>120000)return;
+if(caixaVista[d.id]){if(pendente&&pendente.de===d.de&&d.sala)pendente.sala=d.sala;return}
 caixaVista[d.id]=true;
-var chave=chaveChat(usuario.email,d.de);
-var dd=dadosMsg();
+var chave=chaveChat(usuario.email,d.de),dd=dadosMsg();
 if(!dd.chats[chave])dd.chats[chave]=[];
-if(!dd.chats[chave].some(function(m){
-return m.texto==="VENHA FAZER UMA CALL COMIGO"
-&&Math.abs(m.quando-d.quando)<60000
-})){
-dd.chats[chave].push({id:d.id,de:d.de,
-texto:"VENHA FAZER UMA CALL COMIGO",
-audio:"",audioTotal:0,quando:d.quando});
-salvarMsg(dd);
+if(!dd.chats[chave].some(function(m){return m.texto==="VENHA FAZER UMA CALL COMIGO"&&Math.abs(m.quando-d.quando)<60000})){
+dd.chats[chave].push({id:d.id,de:d.de,texto:"VENHA FAZER UMA CALL COMIGO",audio:"",audioTotal:0,quando:d.quando});salvarMsg(dd)
 }
 if(contato===d.de)renderMensagens();
-if(!pendente)
-mostrarRecebida({id:"esperando"+d.id,de:d.de,
-nome:d.nome,convite:d.convite,oferta:null,sala:d.sala||"",
-quando:d.quando,esperandoOferta:true});
+if(!pendente)mostrarRecebida({id:"esperando"+d.id,de:d.de,nome:d.nome,convite:d.convite,oferta:null,sala:d.sala||"",quando:d.quando,esperandoOferta:true});
+else if(d.sala)pendente.sala=d.sala;
 }
 function ouvirChamadas(){
 if(!gun||!usuario)return;
 publicarPerfil(true);
+try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission()}catch(e){}
 noLigacao(usuario.email).on(receberChamada);
 noCaixa(usuario.email).on(receberMensagemCall);
+gunGet("caixa_call").forEach(function(no){no.get(chaveSimples(usuario.email)).on(receberMensagemCall)});
+gunGet("chats").forEach(function(no){no.map().map().on(function(m){
+if(m&&m.texto==="VENHA FAZER UMA CALL COMIGO"&&m.de&&m.de!==usuario.email)
+receberMensagemCall({id:m.id,de:m.de,nome:(pessoasOnline[m.de]||{}).nome||m.de,quando:m.quando,sala:m.sala||""})
+})});
 clearInterval(pollChamada);
 pollChamada=setInterval(function(){
 if(!usuario||!gun)return;
 publicarPerfil(false);
 noCaixa(usuario.email).once(receberMensagemCall);
+gunGet("caixa_call").forEach(function(no){no.get(chaveSimples(usuario.email)).once(receberMensagemCall)});
 noLigacao(usuario.email).once(receberChamada);
-},1000)
+},700)
 }
 var ouvindo=false;
 function ouvirTudo(){
 if(!gun||ouvindo)return;
 ouvindo=true;
-gunGet("profiles").forEach(function(no){
-no.map().on(function(p){
+gunGet("profiles").forEach(function(no){no.map().on(function(p){
 if(!p||!p.email||!p.nome)return;
-var email=String(p.email).toLowerCase();
-var atual=pessoasOnline[email];
+var email=String(p.email).toLowerCase(),atual=pessoasOnline[email];
 if(atual&&(atual.visto||0)>=(p.visto||0))return;
-pessoasOnline[email]={nome:p.nome,email:email,
-foto:p.foto||fotoGerada(p.nome),visto:p.visto||Date.now()};
+pessoasOnline[email]={nome:p.nome,email:email,foto:p.foto||fotoGerada(p.nome),visto:p.visto||Date.now()};
 registrarPessoa(pessoasOnline[email]);
-if(usuario&&email!==usuario.email&&modoAtual==="messengers")
-buscarPessoas()
-})
-});
-gunGet("requests").forEach(function(no){
-no.map().on(function(r){
+if(usuario&&email!==usuario.email&&modoAtual==="messengers")buscarPessoas()
+})});
+gunGet("requests").forEach(function(no){no.map().on(function(r){
 if(!r||!usuario||r.para!==usuario.email||!r.de)return;
 var d=dadosMsg();
-if(r.tipo==="pedido"&&!d.pedidos.some(function(p){
-return p.de===r.de&&p.para===usuario.email
-})){
-d.pedidos.push({de:r.de,para:usuario.email});
-salvarMsg(d);
+if(r.tipo==="pedido"&&!d.pedidos.some(function(p){return p.de===r.de&&p.para===usuario.email})){
+d.pedidos.push({de:r.de,para:usuario.email});salvarMsg(d);
 if(modoAtual==="messengers")renderMessengers()
 }
-})
-})
+})})
 }
 var painelPerfil=document.createElement("div");
 painelPerfil.id="painelPerfil";
-painelPerfil.style.cssText=
-"position:fixed;top:62px;right:10px;width:min(360px,94vw);z-index:300;"
-+"background:#202124;border:1px solid #3c4043;border-radius:24px;"
-+"padding:22px 18px;color:#e8eaed;display:none;"
-+"box-shadow:0 12px 40px #000c;max-height:88dvh;overflow:auto";
+painelPerfil.style.cssText="position:fixed;top:62px;right:10px;width:min(360px,94vw);z-index:300;background:#202124;border:1px solid #3c4043;border-radius:24px;padding:22px 18px;color:#e8eaed;display:none;box-shadow:0 12px 40px #000c;max-height:88dvh;overflow:auto";
 document.body.appendChild(painelPerfil);
 function contasVinculadas(){
-return Object.entries(ler("nav_contas",{}))
-.filter(function(par){return par[1]&&par[1].nome})
-.map(function(par){
-return{email:par[0],nome:par[1].nome,
-foto:par[1].foto||fotoGerada(par[1].nome),
-faixa:par[1].faixaEtaria||""}
-});
+return Object.entries(ler("nav_contas",{})).filter(function(par){return par[1]&&par[1].nome}).map(function(par){
+return{email:par[0],nome:par[1].nome,foto:par[1].foto||fotoGerada(par[1].nome),faixa:par[1].faixaEtaria||""}
+})
 }
 function linhaPerfil(icone,texto,acao){
-return "<button data-perfil-acao='"+acao+"' "
-+"style='width:100%;background:transparent;border:0;"
-+"color:#e8eaed;padding:13px 6px;text-align:left;font-size:15px;"
-+"display:flex;gap:14px;align-items:center;cursor:pointer'>"
-+"<span style='width:22px;text-align:center'>"+icone+"</span>"
-+texto+"</button>";
+return "<button data-perfil-acao='"+acao+"' style='width:100%;background:transparent;border:0;color:#e8eaed;padding:13px 6px;text-align:left;font-size:15px;display:flex;gap:14px;align-items:center;cursor:pointer'><span style='width:22px;text-align:center'>"+icone+"</span>"+texto+"</button>"
 }
 function abrirPainelPerfil(){
 if(!usuario){abrirLogin();return}
 var minha=ler("nav_contas",{})[usuario.email]||{};
-var outros=contasVinculadas()
-.filter(function(c){return c.email!==usuario.email});
-painelPerfil.innerHTML=
-"<div style='text-align:center'>"
-+"<div style='font-weight:900;font-size:20px'>NAVEGATION"
-+"<b style='color:#22d3ee'>.</b></div>"
-+"<img src='"+fotoUsuario()+"' "
-+"style='width:84px;height:84px;border-radius:50%;object-fit:cover;margin:16px 0 8px'>"
-+"<div style='font-size:20px;font-weight:700'>"+esc(usuario.nome)+"</div>"
-+"<div style='color:#bdc1c6;font-size:14px;margin:8px 0 2px'>"
-+(minha.faixaEtaria
-?"Idade confirmada: <b style='color:#22d3ee'>"+esc(minha.faixaEtaria)+"</b>"
-:"Confirme sua identidade para usar e salvar os dados do NAVEGATION na sua conta")
-+"</div>"
-+"<div style='color:#bdc1c6;font-size:14px'>"+esc(usuario.email)+"</div>"
-+"<button id='btnConfirmarIdade' "
-+"style='background:#a8c7fa;color:#062e6f;border:0;border-radius:24px;"
-+"padding:13px 22px;font-weight:700;font-size:15px;margin:16px 0 8px;cursor:pointer'>"
-+(minha.faixaEtaria?"Confirmar idade de novo":"Confirme sua identidade")
-+"</button></div>"
-+"<div style='border-top:1px solid #3c4043;margin-top:14px;padding-top:8px'>"
+var outros=contasVinculadas().filter(function(c){return c.email!==usuario.email});
+painelPerfil.innerHTML="<div style='text-align:center'><div style='font-weight:900;font-size:20px'>NAVEGATION<b style='color:#22d3ee'>.</b></div><img src='"+fotoUsuario()+"' style='width:84px;height:84px;border-radius:50%;object-fit:cover;margin:16px 0 8px'><div style='font-size:20px;font-weight:700'>"+esc(usuario.nome)+"</div><div style='color:#bdc1c6;font-size:14px;margin:8px 0 2px'>"+(minha.faixaEtaria?"Idade confirmada: <b style='color:#22d3ee'>"+esc(minha.faixaEtaria)+"</b>":"Confirme sua identidade para usar e salvar os dados do NAVEGATION na sua conta")+"</div><div style='color:#bdc1c6;font-size:14px'>"+esc(usuario.email)+"</div><button id='btnConfirmarIdade' style='background:#a8c7fa;color:#062e6f;border:0;border-radius:24px;padding:13px 22px;font-weight:700;font-size:15px;margin:16px 0 8px;cursor:pointer'>"+(minha.faixaEtaria?"Confirmar idade de novo":"Confirme sua identidade")+"</button></div><div style='border-top:1px solid #3c4043;margin-top:14px;padding-top:8px'>"
 +linhaPerfil("◉","Senhas e preenchimento automático","senhas")
 +linhaPerfil("✎","Personalizar perfil","personalizar")
 +linhaPerfil("⚙","Sua conta no NAVEGATION","conta")
 +linhaPerfil("×","Fechar este perfil","fechar")
 +linhaPerfil("↪","Remover conta do NAVEGATION","remover")
-+"</div>"
-+"<div style='border-top:1px solid #3c4043;margin-top:8px;padding-top:14px'>"
-+"<b style='font-size:15px'>Outros perfis no NAVEGATION</b>"
-+(outros.length
-?outros.map(function(c){
-return "<button data-trocar-perfil='"+esc(c.email)+"' "
-+"style='width:100%;background:transparent;border:0;color:#e8eaed;"
-+"padding:11px 6px;text-align:left;display:flex;gap:14px;align-items:center;cursor:pointer'>"
-+"<img src='"+c.foto+"' style='width:30px;height:30px;border-radius:50%;object-fit:cover'>"
-+"<span style='flex:1'>"+esc(c.nome)
-+(c.faixa
-?" <span style='color:#9aa0a6;font-size:12px'>("+esc(c.faixa)+")</span>"
-:"")
-+"<br><span style='color:#9aa0a6;font-size:12px'>"+esc(c.email)+"</span></span>"
-+"<span style='color:#9aa0a6'>›</span></button>";
-}).join("")
-:"<p style='color:#9aa0a6;font-size:13px'>Nenhum outro perfil ainda. "
-+"Cria outra conta que ela fica vinculada aqui.</p>")
++"</div><div style='border-top:1px solid #3c4043;margin-top:8px;padding-top:14px'><b style='font-size:15px'>Outros perfis no NAVEGATION</b>"
++(outros.length?outros.map(function(c){
+return "<button data-trocar-perfil='"+esc(c.email)+"' style='width:100%;background:transparent;border:0;color:#e8eaed;padding:11px 6px;text-align:left;display:flex;gap:14px;align-items:center;cursor:pointer'><img src='"+c.foto+"' style='width:30px;height:30px;border-radius:50%;object-fit:cover'><span style='flex:1'>"+esc(c.nome)+(c.faixa?" <span style='color:#9aa0a6;font-size:12px'>("+esc(c.faixa)+")</span>":"")+"<br><span style='color:#9aa0a6;font-size:12px'>"+esc(c.email)+"</span></span><span style='color:#9aa0a6'>›</span></button>"
+}).join(""):"<p style='color:#9aa0a6;font-size:13px'>Nenhum outro perfil ainda. Cria outra conta que ela fica vinculada aqui.</p>")
 +linhaPerfil("＋","Adicionar perfil do NAVEGATION","adicionar")
 +linhaPerfil("◎","Abrir perfil de visitante","visitante")
-+linhaPerfil("⚙","Gerenciar perfis do NAVEGATION","gerenciar")
-+"</div>";
++linhaPerfil("⚙","Gerenciar perfis do NAVEGATION","gerenciar")+"</div>";
 painelPerfil.style.display="block";
 $("btnConfirmarIdade").onclick=confirmarIdadeCamera;
 }
-$("btnEntrarTopo").onclick=function(e){
-e.stopPropagation();
-if(painelPerfil.style.display==="block")
-painelPerfil.style.display="none";
-else abrirPainelPerfil();
-};
+$("btnEntrarTopo").onclick=function(e){e.stopPropagation();painelPerfil.style.display=painelPerfil.style.display==="block"?"none":(abrirPainelPerfil(),"block")};
 document.addEventListener("click",function(e){
-if(painelPerfil.style.display==="block"
-&&!painelPerfil.contains(e.target)
-&&!e.target.closest("#btnEntrarTopo"))
-painelPerfil.style.display="none";
+if(painelPerfil.style.display==="block"&&!painelPerfil.contains(e.target)&&!e.target.closest("#btnEntrarTopo"))painelPerfil.style.display="none"
 });
 function entrarComoPerfil(email){
-var contas=ler("nav_contas",{});
-var c=contas[email];
-if(!c)return;
-usuario={nome:c.nome,email:email,
-foto:c.foto||fotoGerada(c.nome)};
-sal("nav_usuario",usuario);
-c.visto=Date.now();sal("nav_contas",contas);
-painelPerfil.style.display="none";
-topo();publicarPerfil(true);
-ouvirTudo();ouvirChamadas();irInicio();
+var contas=ler("nav_contas",{}),c=contas[email];if(!c)return;
+usuario={nome:c.nome,email:email,foto:c.foto||fotoGerada(c.nome)};
+sal("nav_usuario",usuario);c.visto=Date.now();sal("nav_contas",contas);
+painelPerfil.style.display="none";topo();publicarPerfil(true);ouvirTudo();ouvirChamadas();irInicio()
 }
 painelPerfil.addEventListener("click",function(e){
 var trocar=e.target.closest("[data-trocar-perfil]");
 if(trocar){entrarComoPerfil(trocar.dataset.trocarPerfil);return}
-var b=e.target.closest("[data-perfil-acao]");
-if(!b)return;
-var acao=b.dataset.perfilAcao;
-painelPerfil.style.display="none";
-if(acao==="personalizar")
-$("modalFoto").classList.add("show");
-if(acao==="conta"||acao==="senhas"||acao==="gerenciar"){
-$("inputNome").value=usuario.nome;
-$("inputEmail").value=usuario.email;
-abrirLogin();
-}
+var b=e.target.closest("[data-perfil-acao]");if(!b)return;
+var acao=b.dataset.perfilAcao;painelPerfil.style.display="none";
+if(acao==="personalizar")$("modalFoto").classList.add("show");
+if(acao==="conta"||acao==="senhas"||acao==="gerenciar"){$("inputNome").value=usuario.nome;$("inputEmail").value=usuario.email;abrirLogin()}
 if(acao==="adicionar"){trocarLogin("criar");abrirLogin()}
-if(acao==="visitante"){
-usuario={nome:"Visitante",
-email:"visitante"+Date.now()+"@navigation.app",
-foto:fotoGerada("Visitante")};
-sal("nav_usuario",usuario);topo();irInicio();
-}
-if(acao==="fechar"){
-usuario=null;
-localStorage.removeItem("nav_usuario");
-topo();abrirLogin();
-}
+if(acao==="visitante"){usuario={nome:"Visitante",email:"visitante"+Date.now()+"@navigation.app",foto:fotoGerada("Visitante")};sal("nav_usuario",usuario);topo();irInicio()}
+if(acao==="fechar"){usuario=null;localStorage.removeItem("nav_usuario");topo();abrirLogin()}
 if(acao==="remover"){
 if(!confirm("Remover "+usuario.email+" deste aparelho?"))return;
-var contas=ler("nav_contas",{});
-delete contas[usuario.email];
-sal("nav_contas",contas);
-usuario=null;
-localStorage.removeItem("nav_usuario");
-topo();abrirLogin();
+var contas=ler("nav_contas",{});delete contas[usuario.email];sal("nav_contas",contas);
+usuario=null;localStorage.removeItem("nav_usuario");topo();abrirLogin()
 }
 });
 var modalIdade=document.createElement("div");
-modalIdade.className="modal";
-modalIdade.style.zIndex="320";
-modalIdade.innerHTML=
-"<div class='modal-box' style='max-width:420px;text-align:center'>"
-+"<b>CONFIRME SUA IDENTIDADE</b>"
-+"<p class='small'>Olha de frente pra câmera, com o rosto dentro do círculo.</p>"
-+"<div style='position:relative;width:280px;height:280px;margin:14px auto'>"
-+"<video id='videoIdade' autoplay muted playsinline "
-+"style='width:280px;height:280px;border-radius:50%;object-fit:cover;background:#000;transform:scaleX(-1)'></video>"
-+"<div style='position:absolute;inset:0;border:3px solid #22d3ee;border-radius:50%;pointer-events:none'></div>"
-+"</div>"
-+"<p class='small' id='statusIdade'></p>"
-+"<button class='principal' id='btnTirarFotoIdade'>Tirar foto do rosto</button>"
-+"<button class='ghost' id='btnCancelarIdade'>Cancelar</button>"
-+"</div>";
+modalIdade.className="modal";modalIdade.style.zIndex="320";
+modalIdade.innerHTML="<div class='modal-box' style='max-width:420px;text-align:center'><b>CONFIRME SUA IDENTIDADE</b><p class='small'>Olha de frente pra câmera, com o rosto dentro do círculo.</p><div style='position:relative;width:280px;height:280px;margin:14px auto'><video id='videoIdade' autoplay muted playsinline style='width:280px;height:280px;border-radius:50%;object-fit:cover;background:#000;transform:scaleX(-1)'></video><div style='position:absolute;inset:0;border:3px solid #22d3ee;border-radius:50%;pointer-events:none'></div></div><p class='small' id='statusIdade'></p><button class='principal' id='btnTirarFotoIdade'>Tirar foto do rosto</button><button class='ghost' id='btnCancelarIdade'>Cancelar</button></div>";
 document.body.appendChild(modalIdade);
 var fluxoIdade=null;
 function fecharIdade(){
-if(fluxoIdade){
-fluxoIdade.getTracks().forEach(function(t){t.stop()});
-fluxoIdade=null;
-}
-$("videoIdade").srcObject=null;
-modalIdade.classList.remove("show");
+if(fluxoIdade){fluxoIdade.getTracks().forEach(function(t){t.stop()});fluxoIdade=null}
+$("videoIdade").srcObject=null;modalIdade.classList.remove("show")
 }
 $("btnCancelarIdade").onclick=fecharIdade;
 async function confirmarIdadeCamera(){
-painelPerfil.style.display="none";
-modalIdade.classList.add("show");
+painelPerfil.style.display="none";modalIdade.classList.add("show");
 $("statusIdade").textContent="Abrindo a câmera...";
 try{
-fluxoIdade=await navigator.mediaDevices.getUserMedia({
-video:{facingMode:"user",width:{ideal:720},height:{ideal:720}},
-audio:false});
+fluxoIdade=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:720},height:{ideal:720}},audio:false});
 $("videoIdade").srcObject=fluxoIdade;
 await $("videoIdade").play().catch(function(){});
-$("statusIdade").textContent=
-"Rosto de frente, bem iluminado. Toca em tirar foto.";
-}catch(e){
-$("statusIdade").textContent="Câmera negada: "+e.message;
-}
+$("statusIdade").textContent="Rosto de frente, bem iluminado. Toca em tirar foto.";
+}catch(e){$("statusIdade").textContent="Câmera negada: "+e.message}
 }
 $("btnTirarFotoIdade").onclick=async function(){
-var video=$("videoIdade");
-if(!video.videoWidth)return;
-var c=document.createElement("canvas");
-c.width=c.height=512;
-var ctx=c.getContext("2d");
-var lado=Math.min(video.videoWidth,video.videoHeight);
+var video=$("videoIdade");if(!video.videoWidth)return;
+var c=document.createElement("canvas");c.width=c.height=512;
+var ctx=c.getContext("2d"),lado=Math.min(video.videoWidth,video.videoHeight);
 ctx.translate(512,0);ctx.scale(-1,1);
-ctx.drawImage(video,
-(video.videoWidth-lado)/2,
-(video.videoHeight-lado)/2,
-lado,lado,0,0,512,512);
+ctx.drawImage(video,(video.videoWidth-lado)/2,(video.videoHeight-lado)/2,lado,lado,0,0,512,512);
 var foto=c.toDataURL("image/jpeg",.85);
-$("statusIdade").textContent="Analisando teu rosto...";
-$("btnTirarFotoIdade").disabled=true;
+$("statusIdade").textContent="Analisando teu rosto...";$("btnTirarFotoIdade").disabled=true;
 try{
-var resposta=await conversar(
-"Analise só a faixa etária aparente da pessoa da foto. "
-+"Responda SOMENTE com uma destas opções, sem mais nada: "
-+"menos de 13 anos, 13 a 17 anos, 18 a 24 anos, 25 a 34 anos, "
-+"35 a 44 anos, 45 a 54 anos, 55 anos ou mais. "
-+"Se não der pra ver um rosto de frente, responda: sem rosto",
-{dataUrl:foto,tipo:"image/jpeg",isImage:true});
+var resposta=await conversar("Analise só a faixa etária aparente da pessoa da foto. Responda SOMENTE com uma destas opções, sem mais nada: menos de 13 anos, 13 a 17 anos, 18 a 24 anos, 25 a 34 anos, 35 a 44 anos, 45 a 54 anos, 55 anos ou mais. Se não der pra ver um rosto de frente, responda: sem rosto",{dataUrl:foto,tipo:"image/jpeg",isImage:true});
 var faixa=String(resposta).trim().toLowerCase();
-var opcoes=["menos de 13 anos","13 a 17 anos","18 a 24 anos",
-"25 a 34 anos","35 a 44 anos","45 a 54 anos","55 anos ou mais"];
-var achada=opcoes.find(function(o){
-return faixa.indexOf(o)>-1
-});
-if(!achada){
-$("statusIdade").textContent=
-"Não consegui ver teu rosto de frente. "
-+"Chega mais perto da luz e tenta de novo.";
-}
+var opcoes=["menos de 13 anos","13 a 17 anos","18 a 24 anos","25 a 34 anos","35 a 44 anos","45 a 54 anos","55 anos ou mais"];
+var achada=opcoes.find(function(o){return faixa.indexOf(o)>-1});
+if(!achada)$("statusIdade").textContent="Não consegui ver teu rosto de frente. Chega mais perto da luz e tenta de novo.";
 else{
 var contas=ler("nav_contas",{});
 if(!contas[usuario.email])contas[usuario.email]={};
-contas[usuario.email].faixaEtaria=achada;
-contas[usuario.email].idadeConfirmadaEm=Date.now();
-sal("nav_contas",contas);
-$("statusIdade").innerHTML=
-"Idade confirmada: <b style='color:#22d3ee'>"+achada+"</b>";
-setTimeout(function(){
-fecharIdade();abrirPainelPerfil();
-},1400);
+contas[usuario.email].faixaEtaria=achada;contas[usuario.email].idadeConfirmadaEm=Date.now();sal("nav_contas",contas);
+$("statusIdade").innerHTML="Idade confirmada: <b style='color:#22d3ee'>"+achada+"</b>";
+setTimeout(function(){fecharIdade();abrirPainelPerfil()},1400)
 }
-}catch(e){
-$("statusIdade").textContent="Erro ao analisar: "+e.message;
-}
+}catch(e){$("statusIdade").textContent="Erro ao analisar: "+e.message}
 $("btnTirarFotoIdade").disabled=false;
 };
 var ZEGO_APP_ID=1516647148;
 var ZEGO_SERVER_SECRET="7125abb24e44ac44209d84510c4367e9";
-var zegoZP=null,zegoSalaAtual="";
+var zegoZP=null,zegoSalaAtual="",zegoEntrando=false;
 function carregarZego(){
 return new Promise(function(res,rej){
 if(window.ZegoUIKitPrebuilt)return res();
@@ -3593,28 +3292,31 @@ var s=document.createElement("script");
 s.src="https://unpkg.com/@zegocloud/zego-uikit-prebuilt/zego-uikit-prebuilt.js";
 s.onload=function(){res()};
 s.onerror=function(){rej(new Error("não carregou a ZEGOCLOUD"))};
-document.head.appendChild(s);
-});
+document.head.appendChild(s)
+})
 }
 function salaDaCall(email){
 if(zegoSalaAtual)return zegoSalaAtual;
-return "nav_"+[usuario.email,email].sort()
-.map(chaveSimples).join("_").slice(0,60);
+return "nav_"+[usuario.email,email].sort().map(chaveSimples).join("_").slice(0,60)
 }
 async function entrarSalaZego(sala){
+if(zegoEntrando||zegoZP)return;
+zegoEntrando=true;
+try{
+desenhoAtivo=false;
+if(fluxoLocal){fluxoLocal.getTracks().forEach(function(t){t.stop()});fluxoLocal=null}
+if(fluxoCanvas){fluxoCanvas.getTracks().forEach(function(t){t.stop()});fluxoCanvas=null}
+Object.values(peers).forEach(function(p){try{p.pc.close()}catch(e){}});peers={};
 await carregarZego();
 zegoSalaAtual=sala;
 $("modalLigacao").classList.add("show");
 $("tituloLigacao").textContent="Ligação NAVEGATION";
 $("statusLigacao").textContent="Entrando na sala...";
-$("gradeRemotos").innerHTML=
-"<div id='rootZego' style='width:100%;height:62dvh;border-radius:16px;overflow:hidden;background:#000'></div>";
-$("videoRemoto").style.display="none";
-$("canvasLocal").style.display="none";
+$("gradeRemotos").innerHTML="<div id='rootZego' style='width:100%;height:62dvh;border-radius:16px;overflow:hidden;background:#000'></div>";
+$("videoRemoto").style.display="none";$("canvasLocal").style.display="none";
 document.querySelector(".call-botoes").style.display="none";
-var userID=chaveSimples(usuario.email).slice(0,40);
-var kitToken=ZegoUIKitPrebuilt.generateKitTokenForTest(
-ZEGO_APP_ID,ZEGO_SERVER_SECRET,sala,userID,usuario.nome);
+var userID=(chaveSimples(usuario.email)+"_"+Math.random().toString(36).slice(2,8)).slice(0,40);
+var kitToken=ZegoUIKitPrebuilt.generateKitTokenForTest(ZEGO_APP_ID,ZEGO_SERVER_SECRET,sala,userID,usuario.nome);
 zegoZP=ZegoUIKitPrebuilt.create(kitToken);
 zegoZP.joinRoom({
 container:document.querySelector("#rootZego"),
@@ -3630,109 +3332,76 @@ maxUsers:50,
 layout:"Grid",
 showLayoutButton:true,
 showPreJoinView:false,
-scenario:{
-mode:ZegoUIKitPrebuilt.VideoConference,
-config:{
-role:ZegoUIKitPrebuilt.Host
-}
-},
-onLeaveRoom:function(){sairSalaZego();}
+scenario:{mode:ZegoUIKitPrebuilt.VideoConference,config:{role:ZegoUIKitPrebuilt.Host}},
+onLeaveRoom:function(){sairSalaZego()}
 });
-$("statusLigacao").textContent=
-"Na sala. Esperando a outra pessoa aceitar...";
+$("statusLigacao").textContent="Na sala, câmera e microfone ligados. Esperando a outra pessoa aceitar...";
+}catch(e){zegoZP=null;throw e}
+finally{zegoEntrando=false}
 }
 function sairSalaZego(){
-try{if(zegoZP)zegoZP.destroy();}catch(e){}
-zegoZP=null;zegoSalaAtual="";
+try{if(zegoZP)zegoZP.destroy()}catch(e){}
+zegoZP=null;zegoSalaAtual="";zegoEntrando=false;
 $("gradeRemotos").innerHTML="";
-$("videoRemoto").style.display="";
-$("canvasLocal").style.display="";
+$("videoRemoto").style.display="";$("canvasLocal").style.display="";
 document.querySelector(".call-botoes").style.display="";
-$("modalLigacao").classList.remove("show");
+$("modalLigacao").classList.remove("show")
+}
+function notificarCall(email,sala,convite){
+var pacote={id:"msgcall"+Date.now()+Math.random().toString(36).slice(2,6),de:usuario.email,nome:usuario.nome,texto:"VENHA FAZER UMA CALL COMIGO",convite:convite?1:0,sala:sala,quando:Date.now()};
+function mandar(){
+pacote.quando=Date.now();
+try{noCaixa(email).put(pacote)}catch(e){}
+try{gunGet("caixa_call").forEach(function(no){no.get(chaveSimples(email)).put(pacote)})}catch(e){}
+try{gunGet("chats").forEach(function(no){no.get(chaveChat(usuario.email,email)).get(pacote.id).put({id:pacote.id,de:usuario.email,texto:"VENHA FAZER UMA CALL COMIGO",audio:"",audioTotal:0,quando:pacote.quando,sala:sala})})}catch(e){}
+}
+mandar();
+var vezes=0,timer=setInterval(function(){vezes++;if(vezes>=15){clearInterval(timer);return}mandar()},2000);
+return pacote
 }
 async function chamarPessoaZego(email,convite){
-var antes=contato;contato=email;
-try{enviarMensagemMsg("VENHA FAZER UMA CALL COMIGO");}catch(e){}
-contato=antes;
 var sala=salaDaCall(email);
-noCaixa(email).put({
-id:"msgcall"+Date.now(),de:usuario.email,nome:usuario.nome,
-texto:"VENHA FAZER UMA CALL COMIGO",
-convite:convite?1:0,sala:sala,quando:Date.now()
-});
+var antes=contato;contato=email;
+try{enviarMensagemMsg("VENHA FAZER UMA CALL COMIGO")}catch(e){}
+contato=antes;
+notificarCall(email,sala,convite);
 if(!zegoZP)await entrarSalaZego(sala);
-return sala;
+else $("statusLigacao").textContent="Convite enviado pra "+email;
+return sala
 }
 $("btnLigarMsg").onclick=async function(){
 if(!contato||!usuario)return;
-if(PERFIS_OFICIAIS.some(function(p){return p.email===contato}))
-return alert("Perfil oficial conversa por mensagem e áudio.");
-try{await chamarPessoaZego(contato,false);}
-catch(e){mostrarErro(502,"Erro na ligação: "+e.message,6);}
-};
-var receberMensagemCallAntes=receberMensagemCall;
-receberMensagemCall=function(d){
-if(d&&d.sala&&!caixaVista[d.id])
-zegoSalaAtual=d.sala;
-receberMensagemCallAntes(d);
-if(pendente)pendente.sala=d.sala;
+publicarPerfil(true);ouvirChamadas();
+if(PERFIS_OFICIAIS.some(function(p){return p.email===contato}))return alert("Perfil oficial conversa por mensagem e áudio.");
+try{await chamarPessoaZego(contato,false)}
+catch(e){mostrarErro(502,"Erro na ligação: "+e.message,6)}
 };
 $("btnAtender").onclick=async function(){
 var d=pendente;
-modalRecebida.classList.remove("show");
-pendente=null;
-try{navigator.vibrate(0);}catch(e){}
+modalRecebida.classList.remove("show");pendente=null;
+try{navigator.vibrate(0)}catch(e){}
 if(!d)return;
 contato=d.de;
-try{
-await entrarSalaZego(d.sala||salaDaCall(d.de));
-}catch(e){
-mostrarErro(502,"Erro ao atender: "+e.message,6);
-}
+try{await entrarSalaZego(d.sala||salaDaCall(d.de))}
+catch(e){mostrarErro(502,"Erro ao atender: "+e.message,6)}
 };
 $("listaConvidar").addEventListener("click",async function(e){
-var b=e.target.closest("[data-convidar]");
-if(!b)return;
+var b=e.target.closest("[data-convidar]");if(!b)return;
 e.stopImmediatePropagation();
 var email=b.dataset.convidar;
 b.textContent="Convidando...";b.disabled=true;
-try{
-await chamarPessoaZego(email,true);
-b.textContent="Convite enviado";
-}catch(err){
-b.textContent="Convidar";b.disabled=false;
-}
+try{await chamarPessoaZego(email,true);b.textContent="Convite enviado"}
+catch(err){b.textContent="Convidar";b.disabled=false}
 },true);
 $("btnDesligar").onclick=sairSalaZego;
-setInterval(function(){
-publicarPerfil(false);ouvirTudo();ouvirChamadas()
-},5000);
+setInterval(function(){publicarPerfil(false);ouvirTudo();ouvirChamadas()},5000);
 document.addEventListener("visibilitychange",function(){
-if(!document.hidden&&usuario){
-publicarPerfil(true);ouvirTudo();ouvirChamadas()
-}
+if(!document.hidden&&usuario){publicarPerfil(true);ouvirTudo();ouvirChamadas()}
 });
-trocarLogin("entrar");
-atualizarSom();
-atualizarBotoes();
-renderConversas();
-atualizarLogo();
-mostrarHistoricoNV();
-atualizarAnuncio();
-sincronizarRegistro();
-if(usuario&&usuario.email){
-publicarPerfil(true);
-ouvirTudo();
-ouvirChamadas();
-topo();
-irInicio()
-}
-else{
-usuario=null;
-localStorage.removeItem("nav_usuario");
-topo();
-abrirLogin()
-}
+trocarLogin("entrar");atualizarSom();atualizarBotoes();renderConversas();
+atualizarLogo();mostrarHistoricoNV();atualizarAnuncio();sincronizarRegistro();
+if(usuario&&usuario.email){publicarPerfil(true);ouvirTudo();ouvirChamadas();topo();irInicio()}
+else{usuario=null;localStorage.removeItem("nav_usuario");topo();abrirLogin()}
 </script>
 </body>
 </html>
