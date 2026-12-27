@@ -6,10 +6,10 @@
 <title>NAVEGATION</title>
 <script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
 body{margin:0;background:#121212;color:#fff;font-family:Arial;padding-bottom:110px;overflow-x:hidden}
-button{cursor:pointer;font-family:Arial}
-.hidden{display:none!important}.small{font-size:12px;color:#999;line-height:1.5}
+button{cursor:pointer;font-family:Arial}.hidden{display:none!important}
+.small{font-size:12px;color:#999;line-height:1.5}
 @keyframes g{to{transform:rotate(360deg)}}
 @keyframes balanca{0%{transform:scale(1) rotate(3deg)}50%{transform:scale(1.14) rotate(-3deg)}100%{transform:scale(1) rotate(3deg)}}
 .spinner{width:38px;height:38px;border-radius:50%;border:5px solid #4285F4;border-top-color:#EA4335;border-right-color:#FBBC05;border-bottom-color:#34A853;animation:g .8s linear infinite;margin:auto}
@@ -104,7 +104,7 @@ img.prev{width:100%;border-radius:12px;margin-top:10px}
 .mus-fav{position:absolute;top:8px;left:8px;background:#db2777;border-radius:12px;padding:3px 8px;font-size:11px;font-weight:900}
 .mus-corpo{padding:10px}
 #anunciosBaixo{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#121212;border-top:1px solid #222;display:flex;justify-content:center;align-items:center;overflow:hidden;height:98px}
-.anuncio-app{display:none;justify-content:center;align-items:center;overflow:hidden;background:#1a1a1a}
+.anuncio-app{display:none;justify-content:center;align-items:center;overflow:hidden;background:#1a1a1a;width:100%;height:100%}
 .anuncio-app.ativo{display:flex}.anuncio-app iframe{border:0;background:#1a1a1a}
 #anuncioAI iframe,#anuncioGrafics iframe{width:728px;height:90px;flex-shrink:0}
 #anunciosBaixo:has(#anuncioNV.ativo){height:0;border:0;background:transparent;overflow:visible}
@@ -142,8 +142,8 @@ body:has(#anuncioNV.ativo) .nv-tela{margin-left:124px}.nv-grid{grid-template-col
 <div class="sidebar" id="sidebar"><div style="display:flex;justify-content:space-between"><div class="logo" id="logoMenu"><span id="logoMenuTexto">NAVEGATION</span></div><button class="icon-btn" id="btnFecharMenu">X</button></div>
 <button class="btn-g" id="btnGrafics"><span id="txtBtnGrafics">NAVEGATION GRAFICS</span></button>
 <button class="btn-n" id="btnNaveVideo">NAVEVIDEO</button>
-<button class="btn-mus" id="btnMusics"><b style="font-size:17px">N</b> ♫ NAVE MUSICS</button>
 <button class="btn-m" id="btnMessengers">NAVEGATION MESSENGERS</button>
+<button class="btn-mus" id="btnMusics"><b style="font-size:17px">N</b> ♫ NAVE MUSICS</button>
 <button class="ghost" id="btnNova">Nova conversa</button><h3 class="small">Conversas</h3><div id="listaConversas"></div>
 <button class="ghost" id="btnSair">Sair da conta</button></div>
 <div class="topo"><div style="display:flex;gap:6px;align-items:center"><button class="icon-btn" id="btnMenu">☰</button><div class="logo" id="logoTopo"><span id="logoTexto">NAVEGATION<b>.</b></span></div></div>
@@ -216,16 +216,28 @@ body:has(#anuncioNV.ativo) .nv-tela{margin-left:124px}.nv-grid{grid-template-col
 <button type="button" class="icon-btn" id="btnVozBaixo">Mic</button><button class="icon-btn send">↑</button></form></div>
 <div class="erro" id="erroToast"><b id="erroTitulo"></b><div id="erroTexto"></div></div>
 <input type="file" id="fileInput" style="display:none">
-<div id="anunciosBaixo"><div class="anuncio-app ativo" id="anuncioAI"></div><div class="anuncio-app" id="anuncioGrafics"></div><div class="anuncio-app" id="anuncioNV"></div></div>
+<div id="anunciosBaixo">
+<div class="anuncio-app ativo" id="anuncioAI">
+<script data-cfasync="false" src="https://afders.org/1/2d6426ddc9d3d2e23fe6067ed0ef26bc"></script>
+</div>
+<div class="anuncio-app" id="anuncioGrafics"></div>
+<div class="anuncio-app" id="anuncioNV"></div>
+</div>
 <script>
-function montarAnuncios(){
-function frame(c){var f=document.createElement("iframe");f.setAttribute("scrolling","no");f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups");f.srcdoc="<!DOCTYPE html><html><head><meta charset='utf-8'><style>html,body{margin:0;overflow:hidden;background:#1a1a1a;display:flex;justify-content:center}</style></head><body>"+c+"</body></html>";return f}
-var ai=document.getElementById("anuncioAI"),gr=document.getElementById("anuncioGrafics"),nv=document.getElementById("anuncioNV");
-if(ai&&!ai.children.length)ai.appendChild(frame('<script data-cfasync="false" src="https://afders.org/1/2d6426ddc9d3d2e23fe6067ed0ef26bc"><\/script>'));
-if(gr&&!gr.children.length)gr.appendChild(frame('<script>atOptions={"key":"7b796c9d51841cd596fb29681c3f11c2","format":"iframe","height":90,"width":728,"params":{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/7b796c9d51841cd596fb29681c3f11c2"><\/script>'));
-if(nv&&!nv.children.length)nv.appendChild(frame('<script>atOptions={"key":"db854ad10631e50f49bbd4e31a994ca1","format":"iframe","height":600,"width":160,"params":{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/db854ad10631e50f49bbd4e31a994ca1"><\/script>'));
+function montarAnunciosAdsterra(){
+function frame(c,w,h){
+var f=document.createElement("iframe");
+f.setAttribute("scrolling","no");
+f.width=w;f.height=h;
+f.srcdoc="<!DOCTYPE html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;overflow:hidden;background:#1a1a1a;display:flex;justify-content:center;align-items:center}</style></head><body>"+c+"</body></html>";
+return f;
 }
-montarAnuncios();
+var gr=document.getElementById("anuncioGrafics");
+var nv=document.getElementById("anuncioNV");
+if(gr&&!gr.children.length)gr.appendChild(frame('<script>atOptions={"key":"7b796c9d51841cd596fb29681c3f11c2","format":"iframe","height":90,"width":728,"params":{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/7b796c9d51841cd596fb29681c3f11c2"><\/script>',728,90));
+if(nv&&!nv.children.length)nv.appendChild(frame('<script>atOptions={"key":"db854ad10631e50f49bbd4e31a994ca1","format":"iframe","height":600,"width":160,"params":{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/db854ad10631e50f49bbd4e31a994ca1"><\/script>',160,600));
+}
+montarAnunciosAdsterra();
 var GROQ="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",GEM="AQ.Ab8RN6JtxEVBHLkZPS4o0sTzQ5quQcS7zmU9sMTQ7XD1Z45crQ";
 var YT="AIzaSyA4L_aw9pQuy4LCWAgxTwBY6XkC1hjIdfQ",TAV="tvly-3Jo6pm-a9H4WW49txbbQrx5mAvl6tmj4XN1I3jiKfiamGp2Za",WEA="130af992d29a43dda05203824262312";
 function $(i){return document.getElementById(i)}
