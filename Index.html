@@ -12,7 +12,7 @@ button{cursor:pointer}button:active{transform:scale(.96)}svg{display:block;flex-
 .spinner{width:42px;height:42px;border-radius:50%;border:5px solid #4285F4;border-top-color:#EA4335;border-right-color:#FBBC05;border-bottom-color:#34A853;animation:girar .8s linear infinite;margin:auto}
 .topo{position:fixed;inset:0 0 auto;z-index:20;background:#121212;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
 .logo{font-weight:900;font-size:19px;display:flex;gap:8px;align-items:center;cursor:pointer}.logo b{color:#22d3ee}
-.icon-btn{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center}
 .pill{background:transparent;border:1px solid #333;color:#fff;border-radius:20px;padding:9px 13px;display:flex;gap:8px;align-items:center}
 .mutado,.ouvindo{background:#ef4444!important}.ouvindo{animation:pulso .9s infinite}
 .sidebar{position:fixed;top:0;left:-300px;width:280px;height:100vh;background:#1a1a1a;z-index:30;padding:16px;overflow:auto;transition:.3s}.sidebar.open{left:0}
@@ -29,7 +29,7 @@ button{cursor:pointer}button:active{transform:scale(.96)}svg{display:block;flex-
 .login-box{width:100%;max-width:400px;background:linear-gradient(160deg,#1e293b,#111827);border:1px solid #334155;border-radius:28px;padding:30px 24px;text-align:center}
 .input-wrap{background:#ffffff10;border:1px solid #334155;border-radius:16px;padding:0 16px;margin:12px 0;display:flex;align-items:center;gap:6px}
 .input-wrap input{flex:1;background:transparent;border:0;outline:0;color:#fff;padding:14px 0}
-.input-wrap button{background:transparent;border:0;color:#94a3b8}
+.input-wrap button{background:transparent;border:0;color:#94a3b8;display:flex}
 .small{font-size:12px;color:#999}
 .buscador{width:100%;max-width:760px;background:#1e1e1e;border:1px solid #333;border-radius:28px;display:flex;align-items:center;padding:6px;gap:4px;position:relative;flex-wrap:wrap}
 .buscador input{flex:1;min-width:100px;background:transparent;border:0;outline:0;color:#fff;padding:12px 4px}
@@ -89,7 +89,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .nv-logo{display:flex;align-items:center;gap:9px;background:#1f1f1f;border:2px solid #ef4444;border-radius:16px;padding:7px 12px 7px 7px;box-shadow:0 0 18px #ef444455}
 .nv-logo-icone{width:42px;height:42px;border-radius:12px;background:#ef4444;display:flex;align-items:center;justify-content:center}
 .nv-busca{flex:1;min-width:220px;display:flex}.nv-busca input{flex:1;background:#121212;border:1px solid #333;border-radius:24px 0 0 24px;color:#fff;padding:13px 16px;outline:0}
-.nv-busca button{background:#222;border:1px solid #333;border-left:0;color:#fff;padding:0 16px}
+.nv-busca button{background:#222;border:1px solid #333;border-left:0;color:#fff;padding:0 16px;display:flex;align-items:center;justify-content:center}
 .nv-busca button:last-child{border-radius:0 24px 24px 0}
 .nv-select{background:#222;color:#fff;border:1px solid #333;border-radius:24px;padding:12px;max-width:210px}
 .nv-chips{display:flex;gap:8px;overflow:auto;padding:14px 0}.nv-chip{background:#222;color:#fff;border:0;border-radius:10px;padding:8px 13px;white-space:nowrap}
@@ -97,7 +97,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .nv-card{background:#181818;border:1px solid #262626;border-radius:16px;overflow:hidden}
 .nv-card img.capa{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;display:block;cursor:pointer}.nv-card .corpo{padding:12px}
 .nv-acoes{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.nv-acoes button,.nv-acoes a{background:#262626;color:#fff;border:0;border-radius:20px;padding:8px 12px;font-weight:700;text-decoration:none;font-size:13px}
+.nv-acoes button,.nv-acoes a{background:#262626;color:#fff;border:0;border-radius:20px;padding:8px 12px;font-weight:700;text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:6px}
 .nv-acoes button.ativo{background:#fff;color:#000}
 .nv-comentario{width:100%;background:#111;border:1px solid #333;color:#fff;border-radius:12px;padding:10px;margin-top:9px;outline:0}
 .nv-perfis{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px}
@@ -116,6 +116,7 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .pessoa-card img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #c084fc}
 .online-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;margin-right:5px}
 .offline-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#666;margin-right:5px}
+[data-ico]{display:inline-flex;align-items:center;justify-content:center}
 </style></head><body>
 <div class="carregando" id="carregandoGrafics"><div class="mini" style="height:120px"><span style="height:50px;background:#2563eb"></span><span style="height:80px;background:#0ea5e9"></span><span style="height:105px;background:#22d3ee"></span><span style="height:120px;background:#a5f3fc"></span></div>
 <div style="font-weight:900;font-size:20px">NAVEGATION <span style="color:#22d3ee">GRAFICS</span></div>
@@ -131,26 +132,26 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <p class="small" id="dicaFoto">Escolhe da galeria ou tira uma agora.</p>
 <button class="principal hidden" id="btnSalvarFoto">Salvar foto</button><button class="ghost" id="btnFecharFoto">Cancelar</button></div></div>
 <div class="modal" id="modalPlayer"><div class="modal-box"><div style="display:flex;justify-content:space-between;align-items:center"><b>NAVEGATION PLAYER</b>
-<button class="icon-btn" id="btnFecharPlayer">✕</button></div><div id="playerConteudo"></div></div></div>
+<button class="icon-btn" id="btnFecharPlayer"><span data-ico="fechar"></span></button></div><div id="playerConteudo"></div></div></div>
 <div class="modal" id="modalLigacao"><div class="modal-box" style="max-width:480px;text-align:center"><b id="tituloLigacao">Ligação</b>
 <video id="videoRemoto" autoplay playsinline style="width:100%;border-radius:18px;background:#000;margin-top:12px"></video>
 <video id="videoLocal" autoplay muted playsinline style="width:110px;border-radius:14px;background:#000;margin-top:-70px;position:relative"></video>
-<div class="acoes" style="justify-content:center"><button class="acao" id="btnDesligar" style="background:#ef4444;color:#fff">Desligar</button></div>
+<div class="acoes" style="justify-content:center"><button class="acao" id="btnDesligar" style="background:#ef4444;color:#fff"><span data-ico="telefone"></span>Desligar</button></div>
 <p class="small" id="statusLigacao"></p></div></div>
 <div class="overlay" id="overlay"></div>
 <div class="sidebar" id="sidebar"><div style="display:flex;justify-content:space-between;align-items:center">
 <div class="logo" id="logoMenu"><span id="logoMenuIcone"></span><span id="logoMenuTexto">NAVEGATION</span></div>
-<button class="icon-btn" id="btnFecharMenu">✕</button></div>
-<button class="btn-grafics" id="btnGrafics">📊 <span id="textoBtnGrafics">NAVEGATION GRAFICS</span></button>
-<button class="btn-navevideo" id="btnNaveVideo">▶ NAVEVIDEO</button>
-<button class="btn-messengers" id="btnMessengers">💬 NAVEGATION MESSENGERS</button>
+<button class="icon-btn" id="btnFecharMenu"><span data-ico="fechar"></span></button></div>
+<button class="btn-grafics" id="btnGrafics"><span data-ico="grafico"></span><span id="textoBtnGrafics">NAVEGATION GRAFICS</span></button>
+<button class="btn-navevideo" id="btnNaveVideo"><span data-ico="navevideo"></span>NAVEVIDEO</button>
+<button class="btn-messengers" id="btnMessengers"><span data-ico="messengers"></span>NAVEGATION MESSENGERS</button>
 <button class="ghost" id="btnNova">Nova conversa</button>
 <h3 class="small">Conversas</h3><div id="listaConversas"></div>
 <button class="ghost" id="btnSair">Sair da conta</button></div>
 <div class="topo"><div style="display:flex;align-items:center;gap:8px">
-<button class="icon-btn" id="btnMenu">☰</button>
+<button class="icon-btn" id="btnMenu"><span data-ico="menu"></span></button>
 <div class="logo" id="logoTopo"><span id="logoIcone"></span><span id="logoTexto">NAVEGATION<b>.</b></span></div></div>
-<div style="display:flex;gap:8px;align-items:center"><button class="icon-btn" id="btnSom"><span id="iconeSom">🔊</span></button>
+<div style="display:flex;gap:8px;align-items:center"><button class="icon-btn" id="btnSom"><span id="iconeSom"></span></button>
 <button class="pill" id="btnEntrarTopo"><img id="fotoTopo" style="width:28px;height:28px;border-radius:50%;object-fit:cover;display:none"><span id="nomeTopo">Entrar</span></button>
 <input type="file" id="fileFoto" accept="image/*" style="display:none"></div></div>
 <div class="center" id="telaLogin"><div class="login-box">
@@ -160,25 +161,26 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <p class="small">Nome, email e senha obrigatórios. Ao logar, tua conta aparece online no Conheça melhor dos outros.</p>
 <div class="input-wrap"><input id="inputNome" placeholder="Teu nome"></div>
 <div class="input-wrap"><input id="inputEmail" type="email" placeholder="Teu email"></div>
-<div class="input-wrap"><input id="inputSenha" type="password" placeholder="Tua senha (mínimo 4)"><button type="button" id="btnVerSenha">👁</button></div>
+<div class="input-wrap"><input id="inputSenha" type="password" placeholder="Tua senha (mínimo 4)"><button type="button" id="btnVerSenha"><span data-ico="olho"></span></button></div>
 <button class="principal" id="btnLogin">Entrar</button><p class="small" id="statusLogin"></p></div></div>
 <div class="center hidden" id="telaPrincipal"><h1 style="font-weight:400" id="tituloPrincipal">Como posso ajudar?</h1>
 <form class="buscador" id="formGrande"><div class="menu" id="menuGrande">
 <button type="button" data-arquivo="image/*" data-destino="chat">Enviar Foto</button>
 <button type="button" data-arquivo="*/*" data-destino="chat">Enviar Arquivo</button>
 <button type="button" data-camera="1" data-destino="chat">Fazer Foto Agora</button></div>
-<button type="button" class="icon-btn" id="btnMaisGrande">＋</button>
+<button type="button" class="icon-btn" id="btnMaisGrande"><span data-ico="mais"></span></button>
 <input id="inputGrande" placeholder="PERGUNTE AO NAVEGATION" autocomplete="off">
 <select id="modoGrande" class="select-modo"><option value="auto">Automático</option><option value="conversa">Conversa</option>
 <option value="perfil">Perfil</option><option value="videos">Vídeos</option><option value="imagem">Imagem</option>
 <option value="web">WEB / Google</option><option value="tempo">Tempo</option></select>
-<button type="button" class="icon-btn" id="btnVozGrande">🎤</button><button class="icon-btn send">↑</button></form>
+<button type="button" class="icon-btn" id="btnVozGrande"><span data-ico="mic"></span></button>
+<button class="icon-btn send"><span data-ico="enviar"></span></button></form>
 <div id="areaAnexo" style="width:100%;max-width:680px"></div>
-<div class="painel hidden" id="painelGrafics"><h2>📊 COMPARE ESTES</h2>
+<div class="painel hidden" id="painelGrafics"><h2 style="display:flex;gap:9px;align-items:center"><span data-ico="grafico"></span>COMPARE ESTES</h2>
 <p class="small">Link, @ ou nome exato. Sem Wikipedia. Números ao vivo.</p><div id="listaComparar"></div>
-<button class="ghost" id="btnAdicionar">+ Adicionar outro</button>
+<button class="ghost" id="btnAdicionar">Adicionar outro</button>
 <div style="display:flex;gap:6px"><input id="perguntaComparar" class="campo" style="flex:1" placeholder="O que quer que compare?">
-<button class="btn-mic" id="btnVozGrafics" style="margin:6px 0">🎤</button></div>
+<button class="btn-mic" id="btnVozGrafics" style="margin:6px 0"><span data-ico="mic"></span></button></div>
 <div class="anexo-botoes"><button data-arquivo="image/*" data-destino="grafics">Foto</button>
 <button data-arquivo="*/*" data-destino="grafics">Arquivo</button><button data-camera="1" data-destino="grafics">Fazer Foto Agora</button></div>
 <div id="areaAnexoGrafics"></div><button class="principal" id="btnComparar">Comparar</button>
@@ -188,7 +190,8 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div class="nv-logo"><div class="nv-logo-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><polygon points="7,4 20,12 7,20"/></svg></div>
 <div><b>NAVE<span style="color:#ef4444">VIDEO</span></b><div class="small" id="nomeRedeNV">YouTube</div></div></div>
 <form class="nv-busca" id="formNV"><input id="inputNV" placeholder="Pesquisar vídeo, perfil, live, post..." autocomplete="off">
-<button type="button" id="btnVozNV">🎤</button><button>🔎</button></form>
+<button type="button" id="btnVozNV"><span data-ico="mic"></span></button>
+<button><span data-ico="busca"></span></button></form>
 <select id="filtroNV" class="nv-select"><option value="todos">Filtro: Todos</option><option value="videos">Vídeos</option>
 <option value="shorts">Shorts / Reels</option><option value="lives">Lives</option><option value="posts">Posts</option>
 <option value="status">Status / Stories</option><option value="perfis">Perfis</option></select>
@@ -212,23 +215,26 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 <div style="display:flex;gap:10px;align-items:center;background:#1a1a1a;border-radius:16px;padding:10px">
 <img id="fotoContato" style="width:46px;height:46px;border-radius:50%;object-fit:cover">
 <div style="flex:1"><b id="nomeContato"></b><div class="small" id="vistoContato"></div></div>
-<button class="icon-btn" id="btnLigarMsg">📞</button><button class="icon-btn" id="btnMenuContato">⋮</button></div>
+<button class="icon-btn" id="btnLigarMsg"><span data-ico="telefone"></span></button>
+<button class="icon-btn" id="btnMenuContato"><span data-ico="pontos"></span></button></div>
 <div class="menu" id="menuContato" style="position:relative;bottom:auto;left:auto;margin-top:8px;width:100%">
 <button id="btnDenunciar">Denunciar</button><button id="btnBloquear">Bloquear</button><button id="btnExcluirContato">Excluir contato</button></div>
 <div id="mensagensMsg" style="min-height:260px;padding:12px 0"></div>
 <div style="display:flex;gap:8px"><input id="inputMensagem" class="campo" style="flex:1;margin:0" placeholder="Mensagem">
-<button class="acao" id="btnAudioMsg">🎤</button><button class="acao ativo" id="btnEnviarMsg">Enviar</button></div></div></div>
+<button class="acao" id="btnAudioMsg"><span data-ico="mic"></span></button>
+<button class="acao ativo" id="btnEnviarMsg">Enviar</button></div></div></div>
 <button class="voltar" id="btnVoltar">Voltar ao GRAFICS</button>
 <div class="barra" id="barra"><form class="buscador" id="formBaixo"><div class="menu" id="menuBaixo">
 <button type="button" data-arquivo="image/*" data-destino="chat">Enviar Foto</button>
 <button type="button" data-arquivo="*/*" data-destino="chat">Enviar Arquivo</button>
 <button type="button" data-camera="1" data-destino="chat">Fazer Foto Agora</button></div>
-<button type="button" class="icon-btn" id="btnMaisBaixo">＋</button>
+<button type="button" class="icon-btn" id="btnMaisBaixo"><span data-ico="mais"></span></button>
 <input id="inputBaixo" placeholder="PERGUNTE AO NAVEGATION" autocomplete="off">
 <select id="modoBaixo" class="select-modo"><option value="auto">Automático</option><option value="conversa">Conversa</option>
 <option value="perfil">Perfil</option><option value="videos">Vídeos</option><option value="imagem">Imagem</option>
 <option value="web">WEB / Google</option><option value="tempo">Tempo</option></select>
-<button type="button" class="icon-btn" id="btnVozBaixo">🎤</button><button class="icon-btn send">↑</button></form></div>
+<button type="button" class="icon-btn" id="btnVozBaixo"><span data-ico="mic"></span></button>
+<button class="icon-btn send"><span data-ico="enviar"></span></button></form></div>
 <div class="erro-toast" id="erroToast"><b id="erroTitulo"></b><div id="erroTexto"></div></div>
 <input type="file" id="fileInput" style="display:none">
 <div class="anuncio-baixo"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1370096072454308"
@@ -242,14 +248,31 @@ function ler(c,p){try{var v=localStorage.getItem(c);return v?JSON.parse(v):p}cat
 function sal(c,v){try{localStorage.setItem(c,JSON.stringify(v))}catch(e){}}
 function esperar(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function esc(t){return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function semEmoji(t){return String(t||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,"").replace(/ {2,}/g," ")}
 function num(n){return Number(n||0).toLocaleString("pt-BR")}
-function formatar(t){return esc(t).replace(/\*\*([^*]+)\*\*/g,"<span class='destaque'>$1</span>").replace(/\n/g,"<br>")}
+function formatar(t){return esc(semEmoji(t)).replace(/\*\*([^*]+)\*\*/g,"<span class='destaque'>$1</span>").replace(/\n/g,"<br>")}
 function norm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/^@/,"").replace(/[^a-z0-9]/g,"")}
 function fotoGerada(n){return "https://api.dicebear.com/9.x/initials/svg?seed="+encodeURIComponent(n||"N")+"&backgroundColor=1d4ed8,164e63,7f1d1d"}
-var ICO={bussola:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="#22d3ee"/></svg>',
-grafico:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" fill="#fff"/><rect x="12" y="8" width="3" height="10" fill="#fff"/><rect x="17" y="5" width="3" height="13" fill="#22d3ee"/></svg>',
-navevideo:'<svg width="26" height="26" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ef4444"/><polygon points="10,9 16,12 10,15" fill="#fff"/></svg>',
-messengers:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'};
+function svg(caminho,cor,tam){return '<svg width="'+(tam||22)+'" height="'+(tam||22)+'" viewBox="0 0 24 24" fill="none" stroke="'+(cor||"currentColor")+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+caminho+'</svg>'}
+var ICO={
+bussola:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="#22d3ee"/></svg>',
+grafico:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" fill="currentColor" stroke="none"/><rect x="12" y="8" width="3" height="10" fill="currentColor" stroke="none"/><rect x="17" y="5" width="3" height="13" fill="#22d3ee" stroke="none"/></svg>',
+navevideo:'<svg width="24" height="24" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ef4444"/><polygon points="10,9 16,12 10,15" fill="#fff"/></svg>',
+messengers:svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',"#c084fc"),
+menu:svg('<path d="M3 6h18M3 12h18M3 18h18"/>'),
+fechar:svg('<path d="M18 6L6 18M6 6l12 12"/>'),
+mais:svg('<path d="M12 5v14M5 12h14"/>'),
+enviar:svg('<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',"currentColor",21),
+mic:svg('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/>',"currentColor",21),
+busca:svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',"currentColor",20),
+olho:svg('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',"currentColor",20),
+telefone:svg('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>'),
+pontos:svg('<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>'),
+som:svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'),
+mudo:svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19" fill="currentColor" stroke="none"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/>'),
+like:svg('<path d="M7 10v12"/><path d="M15 5.88L14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88z"/>',"currentColor",17),
+play:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>'};
+document.querySelectorAll("[data-ico]").forEach(function(el){el.innerHTML=ICO[el.dataset.ico]||""});
 var usuario=ler("nav_usuario",null),conversas=ler("nav_conversas",[]),cid=null,anexoAtual=null,destinoAnexo="chat",
 som=ler("nav_som",true),appGrafics=false,modoAtual="ai",contato=null,playerAtual=null,historico=[],ultimaExplicacao="";
 var gun=null;try{gun=Gun({peers:["https://gun-manhattan.herokuapp.com/gun","https://peer.wallie.io/gun","https://relay.peer.ooo/gun"]})}catch(e){}
@@ -281,7 +304,7 @@ function falarNavegador(t){return new Promise(function(res){var fim=false;
   u.onend=f;u.onerror=f;speechSynthesis.speak(u);setTimeout(f,t.length*180+3000)}catch(e){f()}})}
 async function falarIA(texto){
  if(!som)return;var meu=++falaToken;try{speechSynthesis.cancel()}catch(e){}
- var limpo=String(texto).replace(/\*\*/g,"").replace(/https?:\/\/\S+/g,"");
+ var limpo=semEmoji(texto).replace(/\*\*/g,"").replace(/https?:\/\/\S+/g,"");
  var trechos=limpo.match(/[^.!?\n]+[.!?]+|\S[^.!?\n]*$/g)||[limpo];
  for(var trecho of trechos){
   trecho=trecho.trim();if(!trecho||meu!==falaToken||!som)continue;
@@ -334,11 +357,11 @@ function atualizarLogo(){
  else{icone=ICO.bussola;texto="NAVEGATION<b>.</b>"}
  $("logoIcone").innerHTML=icone;$("logoTexto").innerHTML=texto;
  $("logoMenuIcone").innerHTML=icone;$("logoMenuTexto").innerHTML=texto;$("logoLoginIcone").innerHTML=ICO.bussola}
+function atualizarVoltar(){$("btnVoltar").classList.toggle("show",
+ appGrafics&&modoAtual!=="navevideo"&&modoAtual!=="messengers"&&!$("wrap").classList.contains("hidden"))}
 function esconder(){$("telaLogin").classList.add("hidden");$("telaPrincipal").classList.add("hidden");
  $("wrap").classList.add("hidden");$("telaNaveVideo").classList.add("hidden");
  $("telaMessengers").classList.add("hidden");$("barra").classList.remove("show");atualizarVoltar()}
-function atualizarVoltar(){$("btnVoltar").classList.toggle("show",
- appGrafics&&modoAtual!=="navevideo"&&modoAtual!=="messengers"&&!$("wrap").classList.contains("hidden"))}
 function irInicio(){modoAtual=appGrafics?"grafics":"ai";atualizarLogo();esconder();
  $("telaPrincipal").classList.remove("hidden");atualizarVoltar()}
 function abrirLogin(){modoAtual="ai";atualizarLogo();esconder();$("telaLogin").classList.remove("hidden");topo()}
@@ -350,8 +373,9 @@ $("logoTopo").onclick=function(){
  if(modoAtual==="messengers")return abrirMessengers();
  irInicio();if(appGrafics)setTimeout(function(){$("painelGrafics").scrollIntoView({behavior:"smooth"})},80)};
 $("logoMenu").onclick=function(){fecharMenu();irInicio()};
-$("btnSom").onclick=function(){som=!som;sal("nav_som",som);
- $("iconeSom").textContent=som?"🔊":"🔇";$("btnSom").classList.toggle("mutado",!som);if(!som)pararFala()};
+function atualizarSom(){$("iconeSom").innerHTML=som?ICO.som:ICO.mudo;
+ $("btnSom").classList.toggle("mutado",!som)}
+$("btnSom").onclick=function(){som=!som;sal("nav_som",som);atualizarSom();if(!som)pararFala()};
 $("btnEntrarTopo").onclick=function(){
  if(usuario){$("inputNome").value=usuario.nome;$("inputEmail").value=usuario.email}abrirLogin()};
 var fotoEscolhida=null,corte={x:0,y:0,escala:1,base:1,img:null};
@@ -465,7 +489,7 @@ async function chamarGemini(texto,imagem){
  if(!r.ok)throw new Error("Gemini "+r.status);
  return d.candidates[0].content.parts.map(function(p){return p.text||""}).join("").trim()}
 async function conversar(prompt,imagem){
- var sistema="Você é o NAVEGATION. Português, engraçado, pode usar emojis, destaque com **assim**. Só mande código se pedirem.";
+ var sistema="Você é o NAVEGATION. Português, engraçado, destaque com **assim**. Nunca use emojis, só texto. Só mande código se pedirem.";
  var mensagens=[{role:"system",content:sistema}].concat(historico.slice(-10)).concat([{role:"user",content:prompt}]);
  var tentativas=imagem
   ?[function(){return chamarGroq("qwen/qwen3.8-27b",sistema+"\nUsuário: "+prompt,imagem)},
@@ -476,7 +500,7 @@ async function conversar(prompt,imagem){
     function(){return chamarGemini(sistema+"\nUsuário: "+prompt)}];
  var erros=[];
  for(var volta=0;volta<2;volta++){
-  for(var t of tentativas){try{var r=await t();if(r)return r}catch(e){erros.push(e.message)}}
+  for(var t of tentativas){try{var r=await t();if(r)return semEmoji(r)}catch(e){erros.push(e.message)}}
   await esperar(1200)}
  mostrarErro(500,"A IA não respondeu. "+(erros[0]||""),6);
  return "ERRO 500: nenhum modelo respondeu.\n"+erros.join("\n")}
@@ -488,8 +512,8 @@ async function buscarWeb(termo){
    .map(function(x){return{titulo:x.title,url:x.url,descricao:x.content||""}})}catch(e){return[]}}
 function favicon(url){try{return "https://www.google.com/s2/favicons?domain="+new URL(url).hostname+"&sz=64"}catch(e){return ""}}
 function htmlLinks(links){return links.slice(0,30).map(function(l){
- return "<a class='link-item' target='_blank' href='"+l.url+"'><img src='"+favicon(l.url)+"'><div><b>"+esc(l.titulo)
- +"</b><div class='small'>"+esc((l.descricao||"").slice(0,200))+"</div></div></a>"}).join("")}
+ return "<a class='link-item' target='_blank' href='"+l.url+"'><img src='"+favicon(l.url)+"'><div><b>"+esc(semEmoji(l.titulo))
+ +"</b><div class='small'>"+esc(semEmoji(l.descricao||"").slice(0,200))+"</div></div></a>"}).join("")}
 function similaridade(a,b){a=norm(a);b=norm(b);if(!a||!b)return 0;if(a===b)return 1;
  if(a.startsWith(b)||b.startsWith(a))return .92;if(a.includes(b)||b.includes(a))return .84;
  var dp=[];for(var j=0;j<=b.length;j++)dp[j]=j;
@@ -524,8 +548,8 @@ async function buscarVideos(assunto){
   return (d.items||[]).map(function(v){return{titulo:v.snippet.title,videoId:v.id.videoId,
    canal:v.snippet.channelTitle,canalId:v.snippet.channelId,thumb:v.snippet.thumbnails.high.url}})}catch(e){return[]}}
 function htmlVideos(vs){return vs.map(function(v){
- return "<div class='video-card' data-video='"+v.videoId+"'><b>"+esc(v.canal)+"</b><img src='"+v.thumb+"'><b>"
- +esc(v.titulo)+"</b><div class='small'>▶ Toca pra assistir aqui</div></div>"}).join("")}
+ return "<div class='video-card' data-video='"+v.videoId+"'><b>"+esc(semEmoji(v.canal))+"</b><img src='"+v.thumb+"'><b>"
+ +esc(semEmoji(v.titulo))+"</b><div class='small' style='display:flex;align-items:center;gap:6px'>"+ICO.play+"Toca pra assistir aqui</div></div>"}).join("")}
 function htmlRel(vs){return vs.length?"<h3>Vídeos relacionados</h3><div class='rel-grid'>"+htmlVideos(vs)+"</div>":""}
 async function enviar(e,anexoPassado){
  if(e)e.preventDefault();destravar();
@@ -565,7 +589,7 @@ async function enviar(e,anexoPassado){
    res="Achei **"+canais.length+" canais** parecidos com **"+nome+"**, do mais certo pro menos certo.";
    extra="<div class='nv-perfis'>"+canais.slice(0,20).map(function(c){
     return "<button class='nv-perfil' data-canal-chat='"+c.id+"'><img src='"+c.snippet.thumbnails.high.url+"'><b>"
-    +esc(c.snippet.title)+"</b><span class='small'>"+esc(c.snippet.customUrl||"")+" - "
+    +esc(semEmoji(c.snippet.title))+"</b><span class='small'>"+esc(c.snippet.customUrl||"")+" - "
     +num(c.statistics.subscriberCount)+" inscritos</span></button>"}).join("")+"</div>"}
   else if(modo==="videos"){
    var assunto=texto.replace(/videos?|vídeos?|sobre|pesquisa|busca|mostra/gi,"").trim()||texto;
@@ -577,7 +601,7 @@ async function enviar(e,anexoPassado){
    var tw=await (await fetchTempo("https://api.weatherapi.com/v1/forecast.json?key="+WEATHER_KEY
     +"&q="+encodeURIComponent(cidade)+"&days=3&lang=pt",{},20000)).json();
    res=tw.error?"Erro: "+tw.error.message
-    :"Em **"+tw.location.name+"**: **"+Math.round(tw.current.temp_c)+"°C**, "+tw.current.condition.text+"."}
+    :"Em **"+tw.location.name+"**: **"+Math.round(tw.current.temp_c)+" graus**, "+tw.current.condition.text+"."}
   else if(modo==="imagem"){
    var prompt=texto.replace(/gera|cria|faz|quero|imagem|foto|desenho|de/gi,"").trim()||texto;
    res="Imagem gerada: **"+prompt+"**";
@@ -629,10 +653,10 @@ function adicionarLinha(){
  var lista=$("listaComparar");if(lista.children.length>=340)return alert("Máximo de 340");
  var div=document.createElement("div");div.className="linha";
  div.innerHTML="<input placeholder='Link, @perfil, nome exato ou dinheiro'>"
- +"<button class='btn-mic btn-mic-linha'>🎤</button>"
+ +"<button class='btn-mic btn-mic-linha'>"+ICO.mic+"</button>"
  +"<select><option value='auto'>Automática</option><option>YouTube</option><option>Instagram</option>"
  +"<option>TikTok</option><option>Facebook</option><option>Dinheiro</option><option>Outra coisa</option></select>"
- +"<button class='btn-carregar'>Carregar</button><button class='btn-x'>✕</button>"
+ +"<button class='btn-carregar'>Carregar</button><button class='btn-x'>"+ICO.fechar+"</button>"
  +"<div class='card-slot' style='flex-basis:100%'></div>";
  lista.appendChild(div)}
 $("btnAdicionar").onclick=adicionarLinha;
@@ -738,7 +762,7 @@ async function itemGenerico(entrada,plataforma){
 function htmlCard(item){
  function caixa(rotulo,campo,valor){return "<div class='numero'><span>"+rotulo+"</span><b data-canal='"
   +(item.canalId||"")+"' data-campo='"+campo+"'>"+valor+"</b></div>"}
- return "<div class='card'><div class='topo-card'><img class='foto' src='"+item.foto+"'><div><b>"+esc(item.nome)+"</b>"
+ return "<div class='card'><div class='topo-card'><img class='foto' src='"+item.foto+"'><div><b>"+esc(semEmoji(item.nome))+"</b>"
  +"<div style='color:#22d3ee;font-size:13px'>"+(item.user?"@"+esc(item.user)+" - ":"")+esc(item.plataforma)+"</div>"
  +(item.plataforma==="YouTube"?"<div class='small' style='color:#22c55e;font-weight:900'>AO VIVO - atualiza a cada 30s</div>":"")
  +(item.url?"<a class='btn-ver' target='_blank' href='"+item.url+"'>Ver perfil</a>":"")+"</div></div><div class='grid'>"
@@ -751,9 +775,9 @@ function htmlCard(item){
  +(item.top&&item.top.length?"<b>3 mais virais - toca pra assistir aqui</b>"+item.top.map(function(v,i){
    return v.videoId
    ?"<button class='top-viral' data-video='"+v.videoId+"'>"+(v.thumb?"<img src='"+v.thumb+"'>":"")
-    +"<div><b>"+(i+1)+". "+esc(v.titulo)+"</b><div class='small'>"+num(v.views)+" views - "+num(v.likes)+" likes - ▶ assistir</div></div></button>"
-   :"<button class='top-viral' data-embed='"+esc(v.url)+"' data-titulo='"+esc(v.titulo)+"'>"
-    +(v.thumb?"<img src='"+v.thumb+"'>":"")+"<div><b>"+(i+1)+". "+esc(v.titulo)+"</b><div class='small'>▶ assistir aqui</div></div></button>"}).join(""):"")
+    +"<div><b>"+(i+1)+". "+esc(semEmoji(v.titulo))+"</b><div class='small' style='display:flex;align-items:center;gap:6px'>"+num(v.views)+" views - "+num(v.likes)+" likes - "+ICO.play+"assistir</div></div></button>"
+   :"<button class='top-viral' data-embed='"+esc(v.url)+"' data-titulo='"+esc(semEmoji(v.titulo))+"'>"
+    +(v.thumb?"<img src='"+v.thumb+"'>":"")+"<div><b>"+(i+1)+". "+esc(semEmoji(v.titulo))+"</b><div class='small' style='display:flex;align-items:center;gap:6px'>"+ICO.play+"assistir aqui</div></div></button>"}).join(""):"")
  +(item.links&&item.links.length?"<div style='margin-top:10px'><b>Fontes</b>"+htmlLinks(item.links)+"</div>":"")+"</div>"}
 async function atualizarAoVivo(div){
  var item=div._item;if(!item||item.plataforma!=="YouTube"||!item.canalId)return;
@@ -831,7 +855,7 @@ async function videoGrafico(lista,vencedor,pergunta){
   im.onload=function(){fotos[item.nome]=im;res()};im.onerror=res;im.src=item.foto})}));
  var cores=["#22d3ee","#2563eb","#a855f7","#ec4899","#f59e0b","#22c55e","#ef4444","#eab308"];
  var maximo=Math.max.apply(null,ordenados.map(pontuacao).concat([1]));
- function quebrar(texto,largura){var palavras=String(texto).split(/\s+/),linhas=[],linha="";
+ function quebrar(texto,largura){var palavras=semEmoji(texto).split(/\s+/),linhas=[],linha="";
   palavras.forEach(function(p){if(ctx.measureText(linha+" "+p).width>largura&&linha){linhas.push(linha);linha=p}
    else linha=linha?linha+" "+p:p});
   if(linha)linhas.push(linha);return linhas}
@@ -851,7 +875,7 @@ async function videoGrafico(lista,vencedor,pergunta){
     ctx.fillStyle=cores[idx%cores.length];ctx.fillRect(x,y,largura,altura);
     if(fotos[item.nome]){ctx.save();ctx.beginPath();ctx.arc(x+largura/2,y-32,25,0,Math.PI*2);ctx.clip();
      ctx.drawImage(fotos[item.nome],x+largura/2-25,y-57,50,50);ctx.restore()}
-    ctx.fillStyle="#fff";ctx.font="700 15px Arial";ctx.fillText(item.nome.slice(0,14),x+largura/2,472)})}
+    ctx.fillStyle="#fff";ctx.font="700 15px Arial";ctx.fillText(semEmoji(item.nome).slice(0,14),x+largura/2,472)})}
   else{
    var item=cena.item;
    if(item&&fotos[item.nome]){var raio=cena.vencedor?82:68;
@@ -897,7 +921,7 @@ $("btnComparar").onclick=async function(){
  var pergunta=$("perguntaComparar").value.trim()||"Quem é o maior dessa comparação?";
  $("resultadoGrafics").innerHTML="<div class='gerando'>"+miniHtml()+"<div>Comparando "+itens.length+" itens...</div></div><div id='slotGrafico'></div>";
  var vencedor=itens.slice().sort(function(a,b){return pontuacao(b)-pontuacao(a)})[0];
- var explicacao=await conversar("MODO GRAFICS. Responda FORMAL, sem giria. Pergunta: "+pergunta+"\nDados:\n"
+ var explicacao=await conversar("MODO GRAFICS. Responda FORMAL, sem giria e sem emojis. Pergunta: "+pergunta+"\nDados:\n"
   +itens.map(function(i){return i.nome+" ("+i.plataforma+") seguidores: "+num(i.seguidores)+", views: "+num(i.views)
    +", likes: "+num(i.likes)+", monetizacao: "+i.monetizacao+", faturamento: R$ "+num(i.faturamento)}).join("\n")
   +"\nVencedor: "+vencedor.nome+". Explique quem venceu e o porque.");
@@ -909,8 +933,7 @@ $("btnComparar").onclick=async function(){
   +formatar(explicacao)+"<button class='principal' id='btnOuvirExp'>Ouvir explicação</button></div>"
   +"<div id='slotGrafico'></div>"+itens.map(htmlCard).join("")+"<div id='relacionadosGrafics'></div>"
   +(links.length?"<h3>Links da internet</h3>"+htmlLinks(links):"");
- $("btnOuvirExp").onclick=function(){destravar();if(!som){som=true;sal("nav_som",true);
-  $("iconeSom").textContent="🔊"}falarIA(ultimaExplicacao)};
+ $("btnOuvirExp").onclick=function(){destravar();if(!som){som=true;sal("nav_som",true);atualizarSom()}falarIA(ultimaExplicacao)};
  buscarVideos(vencedor.nome+" "+pergunta).then(function(vs){
   var caixa=$("relacionadosGrafics");if(caixa)caixa.innerHTML=htmlRel(vs.slice(0,6))});
  try{var videoUrl=await videoGrafico(itens,vencedor,pergunta);
@@ -964,14 +987,14 @@ function mostrarMeusComentarios(){
  var caixa=$("meusComentarios");if(!caixa)return;
  caixa.innerHTML=lista.map(function(c,i){
   return "<div class='comentario'><img src='"+(c.foto||fotoGerada(c.nome))+"'><div style='flex:1'><b>"+esc(c.nome)
-  +"</b> <span class='small'>no NAVEGATION</span><div>"+esc(c.texto)+"</div>"
+  +"</b> <span class='small'>no NAVEGATION</span><div>"+esc(semEmoji(c.texto))+"</div>"
   +"<button class='btn-respostas' data-responder='"+i+"'>Responder</button><div id='responder-"+i+"'></div>"
   +((c.respostas||[]).length?"<div class='respostas'>"+c.respostas.map(function(r){
     return "<div class='comentario'><img src='"+(r.foto||fotoGerada(r.nome))+"'><div><b>"+esc(r.nome)
-    +"</b><div>"+esc(r.texto)+"</div></div></div>"}).join("")+"</div>":"")+"</div></div>"}).join("")}
+    +"</b><div>"+esc(semEmoji(r.texto))+"</div></div></div>"}).join("")+"</div>":"")+"</div></div>"}).join("")}
 function acoesPlayer(){
  var likes=ler("nav_likes",{}),seguindo=ler("nav_inscritos",{})[playerAtual.canalId||playerAtual.canal];
- return "<div class='acoes'><button class='acao "+(likes[playerAtual.videoId]?"ativo":"")+"' id='btnLike'>👍 "
+ return "<div class='acoes'><button class='acao "+(likes[playerAtual.videoId]?"ativo":"")+"' id='btnLike'>"+ICO.like
  +(likes[playerAtual.videoId]?"Curtido":"Like")+"</button>"
  +"<button class='acao "+(seguindo?"":"ativo")+"' id='btnSeguirPlayer'>"+(seguindo?"Seguindo":"Seguir")+"</button>"
  +"<button class='acao' id='btnCompartilhar'>Compartilhar</button>"
@@ -995,7 +1018,8 @@ async function abrirVideo(videoId){
    playerAtual.canalId=video.snippet.channelId;
    playerAtual.views=Number(video.statistics.viewCount||0);
    playerAtual.likes=Number(video.statistics.likeCount||0);
-   $("playerTitulo").textContent=playerAtual.titulo;$("playerCanal").textContent=playerAtual.canal;
+   $("playerTitulo").textContent=semEmoji(playerAtual.titulo);
+   $("playerCanal").textContent=semEmoji(playerAtual.canal);
    $("playerCanal").onclick=function(){abrirCanal(playerAtual.canalId)};
    $("playerFoto").onclick=function(){abrirCanal(playerAtual.canalId)};
    $("playerStats").textContent=num(playerAtual.views)+" visualizações - "+num(playerAtual.likes)+" likes";
@@ -1014,11 +1038,11 @@ async function abrirVideo(videoId){
    var c=item.snippet.topLevelComment.snippet,respostas=(item.replies&&item.replies.comments)||[];
    var total=item.snippet.totalReplyCount||respostas.length;
    return "<div class='comentario'><img src='"+c.authorProfileImageUrl+"'><div style='flex:1'><b>"
-   +esc(c.authorDisplayName)+"</b><div>"+esc(c.textDisplay)+"</div><div class='small'>Likes: "+num(c.likeCount)+"</div>"
+   +esc(semEmoji(c.authorDisplayName))+"</b><div>"+esc(semEmoji(c.textDisplay))+"</div><div class='small'>Likes: "+num(c.likeCount)+"</div>"
    +(total?"<button class='btn-respostas' data-ver-respostas='"+idx+"'>Ver "+num(total)+" respostas</button>"
     +"<div class='respostas hidden' id='respostas-"+idx+"'>"+respostas.map(function(r){
       return "<div class='comentario'><img src='"+r.snippet.authorProfileImageUrl+"'><div><b>"
-      +esc(r.snippet.authorDisplayName)+"</b><div>"+esc(r.snippet.textDisplay)+"</div></div></div>"}).join("")+"</div>":"")
+      +esc(semEmoji(r.snippet.authorDisplayName))+"</b><div>"+esc(semEmoji(r.snippet.textDisplay))+"</div></div></div>"}).join("")+"</div>":"")
    +"</div></div>"}).join(""):"<p class='small'>Sem comentários públicos.</p>";
  }catch(e){var el=$("listaComentarios");if(el)el.innerHTML="<p class='small'>Comentários desativados.</p>"}}
 async function abrirCanal(canalId){
@@ -1032,10 +1056,10 @@ async function abrirCanal(canalId){
   $("playerConteudo").innerHTML=(banner?"<img src='"+banner+"=w1200' style='width:100%;border-radius:14px'>":"")
    +"<div style='text-align:center;margin-top:"+(banner?"-46px":"8px")+"'>"
    +"<img src='"+c.snippet.thumbnails.high.url+"' style='width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #ef4444;background:#000'>"
-   +"<h3>"+esc(c.snippet.title)+"</h3><div class='small'>"+esc(c.snippet.customUrl||"")+" - "
+   +"<h3>"+esc(semEmoji(c.snippet.title))+"</h3><div class='small'>"+esc(c.snippet.customUrl||"")+" - "
    +num(c.statistics.subscriberCount)+" inscritos - "+num(c.statistics.videoCount)+" vídeos - "
    +num(c.statistics.viewCount)+" views</div>"
-   +(c.snippet.description?"<p class='small' style='white-space:pre-wrap'>"+esc(c.snippet.description.slice(0,500))+"</p>":"")
+   +(c.snippet.description?"<p class='small' style='white-space:pre-wrap'>"+esc(semEmoji(c.snippet.description).slice(0,500))+"</p>":"")
    +"</div>"+acoesPlayer()+"<h4>Vídeos do canal</h4><div id='videosDoCanal'><div class='spinner'></div></div>";
   mostrarMeusComentarios();
   var v=await (await fetchTempo("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=date&maxResults=24&channelId="
@@ -1051,16 +1075,16 @@ function abrirEmbed(item){
  playerAtual={videoId:item.url,url:item.url,titulo:item.titulo||"",canal:item.canal||redeAtual.nome};
  $("playerConteudo").innerHTML="<iframe class='player-frame "+(embed&&embed.vertical?"vertical":"")
   +"' src='"+esc(embed?embed.src:item.url)+"' allow='autoplay; encrypted-media; picture-in-picture; fullscreen' allowfullscreen></iframe>"
-  +"<h3>"+esc(item.titulo||"")+"</h3><div class='small'>"+esc(item.canal||redeAtual.nome)+" - "+esc(item.tipo||"")+"</div>"
-  +(item.descricao?"<p class='small'>"+esc(item.descricao.slice(0,300))+"</p>":"")+acoesPlayer();
+  +"<h3>"+esc(semEmoji(item.titulo||""))+"</h3><div class='small'>"+esc(semEmoji(item.canal||redeAtual.nome))+" - "+esc(item.tipo||"")+"</div>"
+  +(item.descricao?"<p class='small'>"+esc(semEmoji(item.descricao).slice(0,300))+"</p>":"")+acoesPlayer();
  $("modalPlayer").classList.add("show");mostrarMeusComentarios()}
 function abrirPerfil(item){
  destravar();var embed=embedDaUrl(item.url),user=usuarioDaUrl(item.url);
  playerAtual={videoId:item.url,url:item.url,titulo:item.titulo||"",canal:item.canal||redeAtual.nome};
  $("playerConteudo").innerHTML="<div style='text-align:center;padding:8px 0'>"
   +"<img src='"+item.thumb+"' style='width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #ef4444'>"
-  +"<h3>"+esc(item.titulo||user||"Perfil")+"</h3><div class='small'>"+(user?"@"+esc(user)+" - ":"")+esc(redeAtual.nome)+"</div>"
-  +(item.descricao?"<p class='small'>"+esc(item.descricao.slice(0,300))+"</p>":"")+"</div>"
+  +"<h3>"+esc(semEmoji(item.titulo||user||"Perfil"))+"</h3><div class='small'>"+(user?"@"+esc(user)+" - ":"")+esc(redeAtual.nome)+"</div>"
+  +(item.descricao?"<p class='small'>"+esc(semEmoji(item.descricao).slice(0,300))+"</p>":"")+"</div>"
   +(embed?"<iframe class='player-frame "+(embed.vertical?"vertical":"")+"' src='"+esc(embed.src)
    +"' allow='autoplay; encrypted-media; picture-in-picture; fullscreen' allowfullscreen></iframe>"
    :"<img class='prev' src='"+thumbDaUrl(item.url)+"'><p class='small'>Prévia do perfil. Usa Abrir original pra ver tudo.</p>")
@@ -1088,21 +1112,22 @@ function renderNV(itens,acrescentar){
  if(ehPerfis){
   var htmlP=itens.map(function(item,i){
    return "<button class='nv-perfil' data-indice='"+(inicio+i)+"'><img src='"+item.thumb+"'><b>"
-   +esc(item.titulo)+"</b><span class='small'>"+esc(item.canal||redeAtual.nome)+"</span></button>"}).join("");
+   +esc(semEmoji(item.titulo))+"</b><span class='small'>"+esc(semEmoji(item.canal||redeAtual.nome))+"</span></button>"}).join("");
   caixa.innerHTML=acrescentar?caixa.innerHTML+htmlP:(htmlP||"<p class='small'>ERRO 503: pesquisa não encontrada.</p>");
   return}
  var likes=ler("nav_nv_likes",{}),seguindo=ler("nav_nv_seguindo",{});
  var html=itens.map(function(item,i){var indice=inicio+i;
   return "<div class='nv-card' data-indice='"+indice+"'><img class='capa' src='"+item.thumb+"'><div class='corpo'><b>"
-  +esc(item.titulo)+"</b><div class='small'><span data-canal-nv='"+indice+"' style='color:#22d3ee;font-weight:900;cursor:pointer'>"
-  +esc(item.canal||redeAtual.nome)+"</span> - "+esc(item.tipo||"")+"</div>"
-  +(item.descricao?"<div class='small'>"+esc(item.descricao.slice(0,160))+"</div>":"")
-  +"<div class='nv-acoes'><button data-acao='assistir'>▶ Assistir aqui</button>"
-  +"<button data-acao='like' class='"+(likes[item.url]?"ativo":"")+"'>👍 "+(likes[item.url]?"Curtido":"Like")+"</button>"
+  +esc(semEmoji(item.titulo))+"</b><div class='small'><span data-canal-nv='"+indice+"' style='color:#22d3ee;font-weight:900;cursor:pointer'>"
+  +esc(semEmoji(item.canal||redeAtual.nome))+"</span> - "+esc(item.tipo||"")+"</div>"
+  +(item.descricao?"<div class='small'>"+esc(semEmoji(item.descricao).slice(0,160))+"</div>":"")
+  +"<div class='nv-acoes'><button data-acao='assistir'>"+ICO.play+"Assistir aqui</button>"
+  +"<button data-acao='like' class='"+(likes[item.url]?"ativo":"")+"'>"+ICO.like+(likes[item.url]?"Curtido":"Like")+"</button>"
   +"<button data-acao='seguir' class='"+(seguindo[item.canal||item.url]?"ativo":"")+"'>"
   +(seguindo[item.canal||item.url]?"Seguindo":"Seguir")+"</button>"
   +"<a target='_blank' href='"+item.url+"'>Validar no "+esc(redeAtual.nome)+"</a></div>"
-  +"<input class='nv-comentario' placeholder='Comentar e apertar Enter'><div class='small comentarios-nv'></div></div></div>"}).join("");
+  +"<```html
+input class='nv-comentario' placeholder='Comentar e apertar Enter'><div class='small comentarios-nv'></div></div></div>"}).join("");
  caixa.innerHTML=acrescentar?caixa.innerHTML+html:(html||"<p class='small'>ERRO 503: pesquisa não encontrada.</p>")}
 async function pesquisarNV(e,mais){
  if(e)e.preventDefault();
@@ -1190,7 +1215,7 @@ $("resultadosNV").addEventListener("click",function(e){
   else if(botao.dataset.acao==="like"){
    var likes=ler("nav_nv_likes",{});likes[item.url]=!likes[item.url];sal("nav_nv_likes",likes);
    botao.classList.toggle("ativo",likes[item.url]);
-   botao.textContent="👍 "+(likes[item.url]?"Curtido":"Like")}
+   botao.innerHTML=ICO.like+(likes[item.url]?"Curtido":"Like")}
   else{
    var seguindo=ler("nav_nv_seguindo",{}),chave=item.canal||item.url;
    seguindo[chave]=!seguindo[chave];sal("nav_nv_seguindo",seguindo);
@@ -1210,7 +1235,7 @@ $("resultadosNV").addEventListener("keydown",function(e){
  card.querySelector(".comentarios-nv").innerHTML=todos[item.url].map(function(c){
   return "<div style='display:flex;gap:7px;align-items:center;margin-top:6px'>"
   +(c.foto?"<img src='"+c.foto+"' style='width:24px;height:24px;border-radius:50%;object-fit:cover'>":"")
-  +"<span><b>"+esc(c.nome)+":</b> "+esc(c.texto)+"</span></div>"}).join("");
+  +"<span><b>"+esc(c.nome)+":</b> "+esc(semEmoji(c.texto))+"</span></div>"}).join("");
  e.target.value=""});
 document.addEventListener("click",async function(e){
  var arquivo=e.target.closest("[data-arquivo]"),camera=e.target.closest("[data-camera]");
@@ -1251,7 +1276,7 @@ document.addEventListener("click",async function(e){
   var likes=ler("nav_likes",{});
   likes[playerAtual.videoId]=!likes[playerAtual.videoId];sal("nav_likes",likes);
   e.target.classList.toggle("ativo",likes[playerAtual.videoId]);
-  e.target.textContent="👍 "+(likes[playerAtual.videoId]?"Curtido":"Like");return}
+  e.target.innerHTML=ICO.like+(likes[playerAtual.videoId]?"Curtido":"Like");return}
  if(e.target.id==="btnSeguirPlayer"&&playerAtual){
   var inscritos=ler("nav_inscritos",{}),chave=playerAtual.canalId||playerAtual.canal;
   inscritos[chave]=!inscritos[chave];sal("nav_inscritos",inscritos);
@@ -1466,7 +1491,7 @@ function abrirConversaMsg(email){
    if(contato===email)renderMensagens();
    if(modoAtual==="messengers")renderMessengers()})}}
 function destacarLinks(t){
- return esc(t).replace(/(https?:\/\/[^\s]+)/g,
+ return esc(semEmoji(t)).replace(/(https?:\/\/[^\s]+)/g,
   "<a target='_blank' href='$1' style='background:#1d4ed8;color:#fff;padding:1px 7px;border-radius:6px;font-weight:700'>$1</a>")}
 function renderMensagens(){
  if(!contato)return;
@@ -1611,8 +1636,7 @@ function ouvirChamadas(){
      .put({id:d.id,resposta:JSON.stringify(resposta),quando:Date.now()});
    }catch(e){mostrarErro(502,"Erro ao atender: "+e.message,6)}})}
 setInterval(function(){publicarPerfil();ouvirChamadas()},8000);
-$("iconeSom").textContent=som?"🔊":"🔇";
-$("btnSom").classList.toggle("mutado",!som);
+atualizarSom();
 renderConversas();atualizarLogo();mostrarHistoricoNV();
 if(!navigator.onLine)mostrarErro(404,"Sem internet. Verifique sua conexão com a rede WI-FI.",8);
 if(usuario&&usuario.email){
