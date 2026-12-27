@@ -3447,6 +3447,552 @@ localStorage.removeItem("nav_usuario");
 topo();
 abrirLogin();
 }
+var s=document.createElement("script");
+s.src="https://unpkg.com/@zegocloud/zego-uikit-prebuilt/zego-uikit-prebuilt.js";
+s.onload=function(){res()};
+s.onerror=function(){rej(new Error("não carregou a ZEGOCLOUD"))};
+document.head.appendChild(s);
+});
+}
+function salaDaCall(email){
+if(zegoSalaAtual)return zegoSalaAtual;
+return "nav_"+[usuario.email,email].sort().map(chaveSimples).join("_").slice(0,60);
+}
+async function entrarSalaZego(sala){
+if(zegoEntrando||zegoZP)return;
+zegoEntrando=true;
+try{
+await carregarZego();
+zegoSalaAtual=sala;
+$("modalLigacao").classList.add("show");
+$("tituloLigacao").textContent="Ligação NAVEGATION";
+$("statusLigacao").textContent="Entrando na sala...";
+$("gradeRemotos").innerHTML="<div id='rootZego' style='width:100%;height:62dvh;border-radius:16px;overflow:hidden;background:#000'></div>";
+var userID=(chaveSimples(usuario.email)+"_"+Math.random().toString(36).slice(2,8)).slice(0,40);
+var kitToken=ZegoUIKitPrebuilt.generateKitTokenForTest(ZEGO_APP_ID,ZEGO_SERVER_SECRET,sala,userID,usuario.nome);
+zegoZP=ZegoUIKitPrebuilt.create(kitToken);
+zegoZP.joinRoom({
+container:document.querySelector("#rootZego"),
+turnOnMicrophoneWhenJoining:true,
+turnOnCameraWhenJoining:true,
+showMyCameraToggleButton:true,
+showMyMicrophoneToggleButton:true,
+showAudioVideoSettingsButton:true,
+showScreenSharingButton:true,
+showTextChat:true,
+showUserList:true,
+maxUsers:50,
+layout:"Grid",
+showLayoutButton:true,
+showPreJoinView:false,
+scenario:{mode:ZegoUIKitPrebuilt.VideoConference,config:{role:ZegoUIKitPrebuilt.Host}},
+onLeaveRoom:function(){sairSalaZego()}
+});
+mutado=false;cameraLigada=true;vivaVoz=false;efeitoIdx=0;
+atualizarBotoesCall();prepararCameraLocal();
+$("statusLigacao").textContent="Na sala, câmera e microfone ligados. Esperando a outra pessoa aceitar...";
+}catch(e){zegoZP=null;throw e}
+finally{zegoEntrando=false}
+}
+function sairSalaZego(){
+try{if(zegoZP)zegoZP.destroy()}catch(e){}
+zegoZP=null;zegoSalaAtual="";zegoEntrando=false;desenhoAtivo=false;
+if(fluxoLocal){
+fluxoLocal.getTracks().forEach(function(t){t.stop()});
+fluxoLocal=null;
+}
+$("videoLocal").srcObject=null;
+$("gradeRemotos").innerHTML="";
+$("areaConvidar").classList.add("hidden");
+$("modalLigacao").classList.remove("show");
+}
+function notificarCall(email,sala,convite){
+var pacote={
+id:"msgcall"+Date.now()+Math.random().toString(36).slice(2,6),
+de:usuario.email,nome:usuario.nome,
+texto:"VENHA FAZER UMA CALL COMIGO",
+convite:convite?1:0,sala:sala,quando:Date.now()
+};
+function mandar(){
+pacote.quando=Date.now();
+try{noCaixa(email).put(pacote)}catch(e){}
+try{gunGet("caixa_call").forEach(function(no){no.get(chaveSimples(email)).put(pacote)})}catch(e){}
+try{
+gunGet("chats").forEach(function(no){
+no.get(chaveChat(usuario.email,email)).get(pacote.id).put({
+id:pacote.id,de:usuario.email,
+texto:"VENHA FAZER UMA CALL COMIGO",
+audio:"",quando:pacote.quando,sala:sala
+});
+});
+}catch(e){}
+}
+mandar();
+var vezes=0;
+var timer=setInterval(function(){
+vezes++;
+if(vezes>=15){clearInterval(timer);return}
+mandar();
+},2000);
+return pacote;
+}
+async function chamarPessoaZego(email,convite){
+var sala=salaDaCall(email),antes=contato;
+contato=email;
+try{enviarMensagemMsg("VENHA FAZER UMA CALL COMIGO")}catch(e){}
+contato=antes;
+notificarCall(email,sala,convite);
+if(!zegoZP)await entrarSalaZego(sala);
+else $("statusLigacao").textContent="Convite enviado pra "+email;
+return sala;
+}
+$("btnLigarMsg").onclick=async function(){
+if(!contato||!usuario)return;
+publicarPerfil(true);ouvirChamadas();
+if(PERFIS_OFICIAIS.some(function(p){return p.email===contato}))
+return alert("Perfil oficial conversa por mensagem e áudio.");
+try{await chamarPessoaZego(contato,false)}
+catch(e){alert("Erro na ligação: "+e.message)}
+};
+$("btnAtender").onclick=async function(){
+var d=pendente;
+modalRecebida.classList.remove("show");
+pendente=null;
+try{navigator.vibrate(0)}catch(e){}
+if(!d)return;
+contato=d.de;
+try{await entrarSalaZego(d.sala||salaDaCall(d.de))}
+catch(e){alert("Erro ao atender: "+e.message)}
+};
+function renderConvidar(){
+var termo=norm($("inputConvidar").value);
+var pessoas=contasLogadas().filter(function(par){
+return !par[1].oficial
+&&(!termo||norm(par[1].nome).includes(termo)||norm(par[0]).includes(termo));
+});
+$("listaConvidar").innerHTML=pessoas.length
+?pessoas.map(function(par){
+var online=Date.now()-(par[1].visto||0)<120000;
+return "<div class='item' style='display:flex;gap:10px;align-items:center'>"
++"<img src='"+(par[1].foto||fotoGerada(par[1].nome))+"' style='width:42px;height:42px;border-radius:50%;object-fit:cover'>"
++"<div style='flex:1'><b>"+esc(par[1].nome)+"</b>"
++"<div class='small'><span class='dot' style='background:"+(online?"#22c55e":"#666")+"'></span>"+esc(par[0])+"</div></div>"
++"<button class='acao ativo' data-convidar='"+par[0]+"'>Convidar</button></div>";
+}).join("")
+:"<p class='small'>Ninguém pra convidar.</p>";
+}
+$("btnConvidar").onclick=function(){
+$("areaConvidar").classList.toggle("hidden");
+publicarPerfil(true);ouvirTudo();renderConvidar();
+};
+$("inputConvidar").addEventListener("input",renderConvidar);
+$("listaConvidar").addEventListener("click",async function(e){
+var b=e.target.closest("[data-convidar]");
+if(!b)return;
+var email=b.dataset.convidar;
+b.textContent="Convidando...";b.disabled=true;
+try{
+await chamarPessoaZego(email,true);
+b.textContent="Convite enviado";
+}catch(err){
+b.textContent="Convidar";b.disabled=false;
+}
+});
+$("btnDesligar").onclick=sairSalaZego;
+var musicasAtuais=[],musicaMenu=null;
+var menuMusica=document.createElement("div");
+menuMusica.style.cssText="position:fixed;z-index:9999;background:#222;border:1px solid #444;border-radius:16px;padding:8px;width:250px;display:none;box-shadow:0 12px 40px #000c";
+document.body.appendChild(menuMusica);
+function checarBanidoMusics(){
+var ate=ler("nav_musics_banido_ate",0);
+if(Date.now()<ate){
+alert("Você está banido temporariamente do NAVE MUSICS até "+new Date(ate).toLocaleString("pt-BR")+" por denúncias falsas.");
+return true;
+}
+return false;
+}
+async function ytMusics(url){
+var d=await (await ft(url,{},20000)).json();
+if(d.error)throw new Error(d.error.message);
+return d;
+}
+async function detalhesMusicas(ids){
+if(!ids.length)return[];
+var d=await ytMusics("https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id="+ids.join(",")+"&key="+YT);
+var removidas=ler("nav_musics_removidas",[]);
+var bloqueados=ler("nav_musics_nao_quero",[]);
+return (d.items||[])
+.filter(function(v){
+return !removidas.includes(v.id)
+&&!bloqueados.some(function(t){return norm(v.snippet.title+" "+v.snippet.channelTitle).includes(t)});
+})
+.map(function(v){
+return{
+id:v.id,titulo:v.snippet.title,
+canal:v.snippet.channelTitle,canalId:v.snippet.channelId,
+thumb:(v.snippet.thumbnails.high||v.snippet.thumbnails.medium).url,
+views:Number(v.statistics.viewCount||0),
+likes:Number(v.statistics.likeCount||0),
+descricao:v.snippet.description||""
+};
+});
+}
+function comentariosMusica(id){
+return ler("nav_musics_comentarios",{})[id]||[];
+}
+function renderMusicas(lista,titulo){
+musicasAtuais=lista;
+$("tituloMusics").textContent=titulo;
+$("resultadosMusics").className="mus-grid";
+$("resultadosMusics").innerHTML=lista.length
+?lista.map(function(m,i){
+var fav=ler("nav_musics_favoritos",[]).some(function(f){return f.id===m.id});
+return "<div class='mus-card' data-musica='"+i+"'>"
++"<div class='mus-capa'><img src='"+m.thumb+"'>"
++"<button class='mus-pontos' data-pontinhos='"+i+"'>⋮</button>"
++(fav?"<span class='mus-fav'>FAVORITO</span>":"")
++"</div>"
++"<div class='mus-corpo'><b>"+esc(semEmoji(m.titulo))+"</b>"
++"<div class='small'>"+esc(semEmoji(m.canal))+"</div>"
++"<div class='small'>"+num(m.views)+" views • "+num(m.likes)+" likes</div>"
++"<button class='acao ativo' data-reproduzir='"+i+"' style='width:100%;margin-top:9px'>▶ Reproduzir</button>"
++comentariosMusica(m.id).slice(0,3).map(function(c){
+return "<div class='small' style='margin-top:5px'><b style='color:#fff'>"+esc(c.nome)+":</b> "+esc(c.texto)+"</div>";
+}).join("")
++"<input class='campo' data-comentar='"+i+"' placeholder='Comentar no NAVEGATION'>"
++"</div></div>";
+}).join("")
+:"<p class='small'>Nenhuma música achada.</p>";
+}
+function mostrarChipsMusics(){
+var hist=ler("nav_musics_historico",[]);
+$("chipsMusics").innerHTML=
+[["Destaques","destaques"],["Favoritos","favoritos"],["Perfis","perfis"]]
+.map(function(p){return "<button class='nv-chip' data-chip-modo='"+p[1]+"'>"+p[0]+"</button>"}).join("")
++hist.map(function(t){return "<button class='nv-chip' data-chip-termo='"+esc(t)+"'>"+esc(t)+"</button>"}).join("");
+}
+async function pesquisarMusics(termo,modo){
+if(checarBanidoMusics())return;
+termo=(termo||"").trim();
+modo=modo||$("filtroMusics").value;
+$("statusMusics").textContent="Procurando só músicas no YouTube...";
+$("resultadosMusics").innerHTML="<div class='spinner'></div>";
+try{
+if(modo==="favoritos"){
+renderMusicas(ler("nav_musics_favoritos",[]),"FAVORITOS");
+$("statusMusics").textContent="Tuás músicas salvas.";
+return;
+}
+if(modo==="perfis"){
+var canais=await canaisBusca(termo||"musica");
+$("tituloMusics").textContent="PERFIS QUE FAZEM MÚSICA";
+$("resultadosMusics").className="nv-perfis";
+$("resultadosMusics").innerHTML=canais.map(function(c){
+return "<button class='nv-perfil' data-perfil-musica='"+c.id+"' data-nome-perfil='"+esc(c.snippet.title)+"'>"
++"<img src='"+c.snippet.thumbnails.high.url+"' style='border-color:#db2777'><b>"
++esc(semEmoji(c.snippet.title))+"</b>"
++"<span class='small'>"+num(c.statistics.subscriberCount)+" inscritos</span></button>";
+}).join("")||"<p class='small'>Nenhum perfil achado.</p>";
+$("statusMusics").textContent="Toca num perfil pra ver as músicas oficiais dele.";
+return;
+}
+var ordem=modo==="recentes"?"date":(modo==="ouvidas"||modo==="destaques")?"viewCount":"relevance";
+var busca=termo||(modo==="destaques"?"musica em alta brasil":"musica");
+var d=await ytMusics("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&maxResults=30&order="+ordem+"&q="+encodeURIComponent(busca)+"&key="+YT);
+var lista=await detalhesMusicas((d.items||[]).map(function(v){return v.id.videoId}).filter(Boolean));
+if(modo==="destaques")lista.sort(function(a,b){return b.views-a.views});
+renderMusicas(lista,modo==="destaques"?"DESTAQUES ATUALMENTE":"MÚSICAS: "+busca);
+$("statusMusics").textContent=lista.length+" músicas achadas.";
+if(termo){
+var hist=ler("nav_musics_historico",[]);
+sal("nav_musics_historico",[termo].concat(hist.filter(function(x){return x!==termo})).slice(0,12));
+mostrarChipsMusics();
+}
+}catch(e){
+$("statusMusics").textContent="ERRO: "+e.message;
+}
+}
+$("chipsMusics").addEventListener("click",function(e){
+var m=e.target.closest("[data-chip-modo]");
+var t=e.target.closest("[data-chip-termo]");
+if(m){
+$("filtroMusics").value=m.dataset.chipModo;
+pesquisarMusics($("inputMusics").value,m.dataset.chipModo);
+}
+if(t){
+$("inputMusics").value=t.dataset.chipTermo;
+pesquisarMusics(t.dataset.chipTermo,"musicas");
+}
+});
+$("btnMusics").onclick=async function(){
+fecharMenu();
+if(!usuario)return abrirLogin();
+if(checarBanidoMusics())return;
+$("loadMusics").classList.add("show");
+await esperar(1800);
+$("loadMusics").classList.remove("show");
+modoAtual="musics";atualizarLogo();esconder();
+$("telaMusics").classList.remove("hidden");
+mostrarChipsMusics();
+pesquisarMusics("","destaques");
+};
+$("btnSairMusics").onclick=irInicio;
+$("formMusics").onsubmit=function(e){
+e.preventDefault();
+pesquisarMusics($("inputMusics").value);
+};
+$("filtroMusics").onchange=function(){
+pesquisarMusics($("inputMusics").value);
+};
+var boneco=document.createElement("div");
+boneco.style.cssText="position:fixed;inset:0;z-index:9999;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px";
+boneco.innerHTML="<div style='font-size:110px'>🗣️</div>"
++"<b style='font-size:22px'>Fala aí, que música tu quer?</b>"
++"<div class='small' id='bonecoTexto'>Estou ouvindo...</div>"
++"<button class='acao' id='btnFecharBoneco'>Cancelar</button>";
+document.body.appendChild(boneco);
+$("btnFecharBoneco").onclick=function(){
+boneco.style.display="none";
+pararMic=true;
+if(recAtual){try{recAtual.stop()}catch(e){}}
+};
+$("btnVozMusics").onclick=function(){
+boneco.style.display="flex";
+$("bonecoTexto").textContent="Estou ouvindo...";
+ouvirVoz(null,$("inputMusics"),function(texto){
+$("bonecoTexto").textContent="Procurando: "+texto;
+setTimeout(function(){
+boneco.style.display="none";
+pesquisarMusics(texto,"musicas");
+},700);
+});
+};
+function abrirPlayerMusica(m){
+playerAtual={videoId:m.id,url:"https://www.youtube.com/watch?v="+m.id,titulo:m.titulo};
+$("playerConteudo").innerHTML=
+"<div style='text-align:center'>"
++"<img src='"+m.thumb+"' style='width:min(320px,80vw);aspect-ratio:1/1;object-fit:cover;border-radius:20px'>"
++"<h3>"+esc(semEmoji(m.titulo))+"</h3>"
++"<div class='small'>"+esc(semEmoji(m.canal))+" • "+num(m.views)+" views • "+num(m.likes)+" likes</div>"
++"<div class='acoes' style='justify-content:center'>"
++"<button class='acao ativo' id='btnOuvirImagem'>▶ Ouvir com imagem</button>"
++"<button class='acao' id='btnVerVideoMusica'>▶ Ver vídeo da música</button>"
++"</div></div>"
++"<div id='areaPlayerMusica'></div>"+acoesPlayer();
+$("modalPlayer").classList.add("show");
+mostrarMeusComentarios();
+function tocar(video){
+$("areaPlayerMusica").innerHTML=
+"<iframe class='player-frame' src='https://www.youtube.com/embed/"+m.id+"?autoplay=1&rel=0&playsinline=1' allow='autoplay; encrypted-media; picture-in-picture' allowfullscreen style='"
++(video?"":"width:1px;height:1px;opacity:0;position:absolute")+"'></iframe>"
++(video?"":"<p class='small' style='text-align:center'>Tocando com a imagem da música.</p>");
+}
+$("btnOuvirImagem").onclick=function(){tocar(false)};
+$("btnVerVideoMusica").onclick=function(){tocar(true)};
+tocar(false);
+}
+function abrirMenuMusica(m,x,y){
+musicaMenu=m;
+var fav=ler("nav_musics_favoritos",[]).some(function(f){return f.id===m.id});
+menuMusica.innerHTML=
+"<button class='ghost' data-menu-musica='favorito'>"+(fav?"Remover dos FAVORITOS":"FAVORITOS")+"</button>"
++"<button class='ghost' data-menu-musica='mais'>RECOMENDAR MAIS DESSE TIPO!</button>"
++"<button class='ghost' data-menu-musica='menos'>NÃO QUERO VER CONTEÚDOS DESSE TIPO</button>"
++"<button class='ghost' data-menu-musica='denunciar' style='color:#f87171'>DENUNCIAR</button>";
+menuMusica.style.left=Math.min(x,innerWidth-260)+"px";
+menuMusica.style.top=Math.min(y,innerHeight-260)+"px";
+menuMusica.style.display="block";
+}
+document.addEventListener("click",function(e){
+if(!menuMusica.contains(e.target)&&!e.target.closest("[data-pontinhos]"))
+menuMusica.style.display="none";
+});
+menuMusica.addEventListener("click",function(e){
+var b=e.target.closest("[data-menu-musica]");
+if(!b||!musicaMenu)return;
+var m=musicaMenu,acao=b.dataset.menuMusica;
+menuMusica.style.display="none";
+if(acao==="favorito"){
+var favs=ler("nav_musics_favoritos",[]);
+if(favs.some(function(f){return f.id===m.id}))
+favs=favs.filter(function(f){return f.id!==m.id});
+else favs.unshift(m);
+sal("nav_musics_favoritos",favs);
+renderMusicas(musicasAtuais,$("tituloMusics").textContent);
+}
+if(acao==="mais"){
+var tipos=ler("nav_musics_mais_tipo",[]);
+tipos.unshift(m.canal);
+sal("nav_musics_mais_tipo",tipos.slice(0,10));
+pesquisarMusics(m.canal+" musica","musicas");
+}
+if(acao==="menos"){
+var nao=ler("nav_musics_nao_quero",[]);
+nao.push(norm(m.canal));
+sal("nav_musics_nao_quero",nao);
+renderMusicas(
+musicasAtuais.filter(function(x){return x.canal!==m.canal}),
+$("tituloMusics").textContent
+);
+$("statusMusics").textContent="Beleza, não recomendo mais desse tipo.";
+}
+if(acao==="denunciar")abrirDenuncia(m);
+});
+var modalDenuncia=document.createElement("div");
+modalDenuncia.className="modal";
+modalDenuncia.style.zIndex="9999";
+modalDenuncia.innerHTML=
+"<div class='modal-box' style='max-width:460px'><b>DENUNCIAR MÚSICA</b>"
++"<p class='small' id='denunciaTitulo'></p>"
++"<textarea id='denunciaMotivo' class='campo' rows='4' placeholder='Escreve o porquê da denúncia'></textarea>"
++"<input id='denunciaTrecho' class='campo' placeholder='Trecho da música ou comentário (opcional)'>"
++"<input type='file' id='denunciaImagem' accept='image/*' class='campo'>"
++"<p class='small' id='denunciaStatus'></p>"
++"<button class='principal' id='btnEnviarDenuncia'>Enviar denúncia</button>"
++"<button class='ghost' id='btnCancelarDenuncia'>Cancelar</button></div>";
+document.body.appendChild(modalDenuncia);
+var musicaDenuncia=null;
+function abrirDenuncia(m){
+musicaDenuncia=m;
+$("denunciaTitulo").textContent=m.titulo+" - "+m.canal;
+$("denunciaMotivo").value="";
+$("denunciaTrecho").value="";
+$("denunciaImagem").value="";
+$("denunciaStatus").textContent="";
+modalDenuncia.classList.add("show");
+}
+$("btnCancelarDenuncia").onclick=function(){
+modalDenuncia.classList.remove("show");
+};
+$("btnEnviarDenuncia").onclick=async function(){
+var motivo=$("denunciaMotivo").value.trim();
+if(!motivo)return alert("Escreve o porquê da denúncia.");
+var m=musicaDenuncia;
+var trecho=$("denunciaTrecho").value.trim();
+$("denunciaStatus").textContent="BOT analisando a música, letra, legenda e comentários...";
+$("btnEnviarDenuncia").disabled=true;
+await esperar(2500);
+try{
+var analise=await conversar(
+"Você é o BOT de denúncias do NAVE MUSICS. Analise se a música infringe regras da plataforma. "
++"Música: "+m.titulo+"\nCanal: "+m.canal
++"\nDescrição/legenda: "+m.descricao.slice(0,1500)
++"\nComentários do NAVEGATION: "+comentariosMusica(m.id).map(function(c){return c.texto}).join(" | ")
++"\nDenúncia do usuário: "+motivo
++"\nTrecho apontado: "+trecho
++"\nResponda SOMENTE com REMOVER, se infringiu, ou FALSA, se a denúncia não procede."
+);
+if(String(analise).toUpperCase().includes("REMOVER")){
+var removidas=ler("nav_musics_removidas",[]);
+removidas.push(m.id);
+sal("nav_musics_removidas",removidas);
+$("denunciaStatus").textContent="Denúncia aceita. Música removida do catálogo.";
+renderMusicas(
+musicasAtuais.filter(function(x){return x.id!==m.id}),
+$("tituloMusics").textContent
+);
+}else{
+var adv=ler("nav_musics_advertencias",0)+1;
+sal("nav_musics_advertencias",adv);
+if(adv>=3){
+var minutos=[10,60,1440][Math.min(2,ler("nav_musics_bans",0))];
+sal("nav_musics_bans",ler("nav_musics_bans",0)+1);
+sal("nav_musics_banido_ate",Date.now()+minutos*60000);
+sal("nav_musics_advertencias",0);
+$("denunciaStatus").textContent="ADVERTÊNCIA 3/3: denúncia falsa. Banido temporariamente por "+minutos+" minutos.";
+}else{
+$("denunciaStatus").textContent="ADVERTÊNCIA "+adv+"/3: a denúncia não procede. Com 3, tu é banido temporariamente.";
+}
+}
+}catch(e){
+$("denunciaStatus").textContent="Erro na análise: "+e.message;
+}
+$("btnEnviarDenuncia").disabled=false;
+setTimeout(function(){modalDenuncia.classList.remove("show")},3500);
+};
+var pressTimer=null;
+$("telaMusics").addEventListener("pointerdown",function(e){
+var card=e.target.closest("[data-musica]");
+if(!card)return;
+pressTimer=setTimeout(function(){
+abrirMenuMusica(musicasAtuais[Number(card.dataset.musica)],e.clientX,e.clientY);
+},650);
+});
+$("telaMusics").addEventListener("pointerup",function(){
+clearTimeout(pressTimer);
+});
+$("telaMusics").addEventListener("contextmenu",function(e){
+var card=e.target.closest("[data-musica]");
+if(!card)return;
+e.preventDefault();
+abrirMenuMusica(musicasAtuais[Number(card.dataset.musica)],e.clientX,e.clientY);
+});
+$("telaMusics").addEventListener("click",async function(e){
+var perfil=e.target.closest("[data-perfil-musica]");
+if(perfil){
+$("statusMusics").textContent="Carregando músicas oficiais de "+perfil.dataset.nomePerfil+"...";
+var d=await ytMusics("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&maxResults=30&order=date&channelId="+perfil.dataset.perfilMusica+"&key="+YT);
+renderMusicas(
+await detalhesMusicas((d.items||[]).map(function(v){return v.id.videoId})),
+"MÚSICAS DE "+perfil.dataset.nomePerfil
+);
+return;
+}
+var pontinhos=e.target.closest("[data-pontinhos]");
+if(pontinhos){
+e.stopPropagation();
+abrirMenuMusica(musicasAtuais[Number(pontinhos.dataset.pontinhos)],e.clientX,e.clientY);
+return;
+}
+var repro=e.target.closest("[data-reproduzir]");
+if(repro)abrirPlayerMusica(musicasAtuais[Number(repro.dataset.reproduzir)]);
+});
+$("telaMusics").addEventListener("keydown",function(e){
+if(e.key!=="Enter"||e.target.dataset.comentar===undefined)return;
+var m=musicasAtuais[Number(e.target.dataset.comentar)];
+var texto=e.target.value.trim();
+if(!m||!texto)return;
+var todos=ler("nav_musics_comentarios",{});
+if(!todos[m.id])todos[m.id]=[];
+todos[m.id].unshift({nome:usuario?usuario.nome:"Visitante",texto:texto});
+sal("nav_musics_comentarios",todos);
+renderMusicas(musicasAtuais,$("tituloMusics").textContent);
+});
+setInterval(function(){
+publicarPerfil(false);
+ouvirTudo();
+ouvirChamadas();
+},5000);
+setInterval(sincronizarRegistro,3000);
+setInterval(atualizarAnuncio,500);
+document.addEventListener("visibilitychange",function(){
+if(!document.hidden&&usuario){
+publicarPerfil(true);
+ouvirTudo();
+ouvirChamadas();
+}
+});
+montarAnuncios();
+trocarLogin("entrar");
+atualizarSom();
+renderConversas();
+atualizarLogo();
+mostrarHistoricoNV();
+mostrarChipsMusics();
+atualizarAnuncio();
+sincronizarRegistro();
+if(usuario&&usuario.email){
+publicarPerfil(true);
+ouvirTudo();
+ouvirChamadas();
+topo();
+irInicio();
+}else{
+usuario=null;
+localStorage.removeItem("nav_usuario");
+topo();
+abrirLogin();
+}
 </script>
 </body>
 </html>
