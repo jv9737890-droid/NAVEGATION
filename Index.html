@@ -2,53 +2,49 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NAVEGATION</title>
 <script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
 <style>
-*{box-sizing:border-box}html,body{margin:0;background:#121212;color:#fff;font-family:Arial;overflow-x:hidden}body{padding-bottom:215px}
-button{cursor:pointer}svg{display:block;flex-shrink:0}.hidden{display:none!important}.small{font-size:12px;color:#999}a{color:#22d3ee}
-@keyframes g{to{transform:rotate(360deg)}}@keyframes b{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-.spinner{width:42px;height:42px;border-radius:50%;border:5px solid #4285F4;border-top-color:#EA4335;border-right-color:#FBBC05;border-bottom-color:#34A853;animation:g .8s linear infinite;margin:auto}
-.topo{position:fixed;inset:0 0 auto;z-index:40;background:#121212;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
-.logo{font-weight:900;font-size:18px;display:flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}.logo b{color:#22d3ee}
+*{box-sizing:border-box}body{margin:0;background:#121212;color:#fff;font-family:Arial;padding-bottom:120px;overflow-x:hidden}
+button{cursor:pointer}.hidden{display:none!important}.small{font-size:12px;color:#999}a{color:#22d3ee}
+@keyframes g{to{transform:rotate(360deg)}}.spinner{width:40px;height:40px;border-radius:50%;border:5px solid #4285F4;border-top-color:#EA4335;border-right-color:#FBBC05;border-bottom-color:#34A853;animation:g .8s linear infinite;margin:auto}
+.topo{position:fixed;inset:0 0 auto;z-index:40;background:#121212;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;padding:10px}
+.logo{font-weight:900;display:flex;gap:7px;align-items:center;cursor:pointer}.logo b{color:#22d3ee}
 .icon-btn{width:40px;height:40px;border-radius:50%;border:0;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.pill{background:#222;border:1px solid #333;color:#fff;border-radius:20px;padding:8px 12px;display:flex;gap:8px;align-items:center}
-.mutado,.ouvindo{background:#ef4444!important}
-.sidebar{position:fixed;top:0;left:-310px;width:280px;max-width:84vw;height:100dvh;background:#1a1a1a;z-index:50;padding:16px;overflow:auto;transition:.3s}.sidebar.open{left:0}
+.pill{background:#222;border:1px solid #333;color:#fff;border-radius:20px;padding:8px 12px;display:flex;gap:7px;align-items:center}
+.sidebar{position:fixed;top:0;left:-300px;width:275px;height:100dvh;background:#1a1a1a;z-index:50;padding:15px;overflow:auto;transition:.3s}.sidebar.open{left:0}
 .overlay{position:fixed;inset:0;background:#000a;z-index:45;display:none}.overlay.show{display:block}
 .principal{width:100%;background:#fff;color:#000;border:0;padding:13px;border-radius:30px;font-weight:900;margin:8px 0}
 .ghost{width:100%;background:#222;color:#fff;border:1px solid #333;padding:11px;border-radius:30px;margin:6px 0}
-.btn-g,.btn-n,.btn-m{width:100%;color:#fff;padding:13px;border-radius:30px;font-weight:900;margin:8px 0;display:flex;align-items:center;justify-content:center;gap:9px}
+.btn-g,.btn-n,.btn-m{width:100%;color:#fff;padding:13px;border-radius:30px;font-weight:900;margin:8px 0}
 .btn-g{background:linear-gradient(90deg,#164e63,#1d4ed8);border:1px solid #22d3ee}.btn-n{background:linear-gradient(90deg,#7f1d1d,#dc2626);border:1px solid #f87171}.btn-m{background:linear-gradient(90deg,#581c87,#9333ea);border:1px solid #c084fc}
 .item{background:#222;border-radius:12px;padding:10px;margin:8px 0;cursor:pointer}
-.center{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:76px 14px 14px}
-.login-box{width:100%;max-width:400px;background:linear-gradient(160deg,#1e293b,#111827);border:1px solid #334155;border-radius:28px;padding:26px 22px;text-align:center}
+.center{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:75px 12px 12px}
+.login-box{width:100%;max-width:400px;background:linear-gradient(160deg,#1e293b,#111827);border:1px solid #334155;border-radius:26px;padding:24px;text-align:center}
 .campo{width:100%;background:#111;border:1px solid #333;color:#fff;border-radius:14px;padding:13px;margin:6px 0;outline:0}
-.buscador{width:100%;max-width:760px;background:#1e1e1e;border:1px solid #333;border-radius:28px;display:flex;align-items:center;padding:6px;gap:4px;position:relative;flex-wrap:wrap}
-.buscador input{flex:1;min-width:80px;background:transparent;border:0;outline:0;color:#fff;padding:12px 4px}
-.buscador select{background:#2a2a2a;color:#fff;border:1px solid #3a3a3a;border-radius:20px;padding:7px;max-width:122px}
-.menu{position:absolute;bottom:58px;left:10px;background:#222;border:1px solid #333;border-radius:14px;padding:8px;width:210px;display:none;z-index:60}
-.menu.show{display:block}.menu button{width:100%;background:transparent;border:0;color:#fff;padding:11px;text-align:left}
-.barra{position:fixed;left:0;right:0;bottom:98px;background:#121212;padding:10px 14px;display:none;justify-content:center;border-top:1px solid #222;z-index:35}
-.barra.show{display:flex}.send{background:#fff!important;color:#000!important}
-.wrap{max-width:760px;margin:auto;padding:76px 14px 150px}
-.msg{border-radius:14px;padding:12px 14px;margin:10px 0;white-space:pre-wrap;line-height:1.6;word-break:break-word}
-.user{background:#1e3a8a;margin-left:52px}.ia{background:#1e1e1e;border:1px solid #2a2a2a;margin-right:14px}
-.autor{font-size:11px;color:#888}.destaque{background:#1d4ed8;padding:1px 7px;border-radius:6px;font-weight:700}
+.buscador{width:100%;max-width:760px;background:#1e1e1e;border:1px solid #333;border-radius:28px;display:flex;align-items:center;padding:6px;gap:4px;flex-wrap:wrap;position:relative}
+.buscador input{flex:1;min-width:75px;background:transparent;border:0;outline:0;color:#fff;padding:12px 4px}
+.buscador select{background:#2a2a2a;color:#fff;border:1px solid #3a3a3a;border-radius:20px;padding:7px;max-width:110px}
+.menu{position:absolute;bottom:58px;left:10px;background:#222;border:1px solid #333;border-radius:14px;padding:8px;width:205px;display:none;z-index:60}.menu.show{display:block}
+.menu button{width:100%;background:transparent;border:0;color:#fff;padding:11px;text-align:left}
+.barra{position:fixed;left:0;right:0;bottom:98px;background:#121212;padding:10px;display:none;justify-content:center;border-top:1px solid #222;z-index:35}.barra.show{display:flex}
+.send{background:#fff!important;color:#000!important}.ouvindo,.mutado{background:#ef4444!important}
+.wrap{max-width:760px;margin:auto;padding:75px 12px 150px}
+.msg{border-radius:14px;padding:12px;margin:10px 0;white-space:pre-wrap;line-height:1.6;word-break:break-word}
+.user{background:#1e3a8a;margin-left:45px}.ia{background:#1e1e1e;border:1px solid #2a2a2a;margin-right:12px}
+.autor{font-size:11px;color:#888}.destaque{background:#1d4ed8;padding:1px 7px;border-radius:6px}
 img.prev{width:100%;border-radius:12px;margin-top:10px}
 .modal{position:fixed;inset:0;background:#000c;z-index:70;display:none;align-items:center;justify-content:center;padding:12px}.modal.show{display:flex}
 .modal-box{background:#1e1e1e;border:1px solid #333;border-radius:20px;padding:16px;width:100%;max-width:820px;max-height:92dvh;overflow:auto}
-.painel{width:100%;max-width:760px;margin-top:16px;background:#161616;border:1px solid #164e63;border-radius:24px;padding:16px}
-.linha{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.linha input{flex:1;min-width:140px;background:#111;border:1px solid #333;color:#fff;border-radius:14px;padding:12px;outline:0}
+.painel{width:100%;max-width:760px;margin-top:15px;background:#161616;border:1px solid #164e63;border-radius:22px;padding:15px}
+.linha{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.linha input{flex:1;min-width:135px;background:#111;border:1px solid #333;color:#fff;border-radius:14px;padding:12px;outline:0}
 .linha select{background:#222;color:#fff;border:1px solid #333;border-radius:14px;padding:10px}
 .card{background:#111;border:1px solid #164e63;border-radius:16px;padding:14px;margin-top:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-top:12px}
 .numero{background:#1b1b1b;border-radius:12px;padding:10px}.numero span{display:block;font-size:11px;color:#999}.numero b{color:#22d3ee}
 .foto{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #22d3ee}
 .top-viral{display:flex;gap:10px;background:#1b1b1b;border:1px solid #2a2a2a;border-radius:12px;padding:8px;margin-top:8px;color:#fff;align-items:center;width:100%;text-align:left}
 .top-viral img{width:92px;height:52px;object-fit:cover;border-radius:8px}
-.btn-ver{display:inline-block;background:#fff;color:#000;font-weight:900;padding:9px 16px;border-radius:20px;text-decoration:none;margin-top:9px}
+.btn-ver{display:inline-block;background:#fff;color:#000;font-weight:900;padding:9px 15px;border-radius:20px;text-decoration:none;margin-top:9px}
 canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:12px}
-.vencedor{background:linear-gradient(135deg,#164e63,#1e3a8a);border:1px solid #22d3ee;border-radius:16px;padding:16px;margin-top:12px}
-.mini{height:74px;display:flex;align-items:flex-end;gap:7px;justify-content:center}.mini span{width:18px;border-radius:5px 5px 0 0;transform-origin:bottom;animation:b 1s ease-in-out infinite}
-.gerando{background:#2b2b2b;border-radius:12px;margin-top:10px;padding:24px;text-align:center}
+.vencedor{background:linear-gradient(135deg,#164e63,#1e3a8a);border:1px solid #22d3ee;border-radius:16px;padding:15px;margin-top:12px}
 .player-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}.player-frame.vertical{aspect-ratio:9/16;max-height:70dvh}
 .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .acao{background:#222;color:#fff;border:1px solid #3a3a3a;border-radius:24px;padding:10px 14px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;gap:7px}.acao.ativo{background:#fff;color:#000}
@@ -57,129 +53,146 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .video-card{background:#111;border:1px solid #222;border-radius:16px;padding:12px;margin-top:12px;cursor:pointer}.video-card img{width:100%;border-radius:12px;margin:8px 0}
 .rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:10px}
 .rel-grid .video-card{padding:8px;margin-top:0;font-size:13px}.rel-grid .video-card img{height:82px;object-fit:cover}
-.carregando{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 38%,#164e63,#0b1220 55%,#121212)}
-.carregando.show{display:flex}.progresso{width:min(300px,78vw);height:9px;background:#1e293b;border-radius:20px;overflow:hidden}.progresso div{height:100%;width:0;background:#22d3ee}
+.carregando{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0b1220}.carregando.show{display:flex}
+.progresso{width:min(300px,78vw);height:9px;background:#1e293b;border-radius:20px;overflow:hidden}.progresso div{height:100%;width:0;background:#22d3ee}
 .nv-tela{padding:72px 12px 30px;max-width:1200px;margin:auto}.nv-topo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.nv-logo{display:flex;align-items:center;gap:9px;background:#1f1f1f;border:2px solid #ef4444;border-radius:16px;padding:7px 12px 7px 7px;box-shadow:0 0 18px #ef444455}
-.nv-logo-icone{width:42px;height:42px;border-radius:12px;background:#ef4444;display:flex;align-items:center;justify-content:center}
-.nv-busca{flex:1;min-width:200px;display:flex}.nv-busca input{flex:1;min-width:0;background:#121212;border:1px solid #333;border-radius:24px 0 0 24px;color:#fff;padding:13px 16px;outline:0}
-.nv-busca button{background:#222;border:1px solid #333;border-left:0;color:#fff;padding:0 14px;display:flex;align-items:center}.nv-busca button:last-child{border-radius:0 24px 24px 0}
-.nv-select{background:#222;color:#fff;border:1px solid #333;border-radius:24px;padding:12px;max-width:200px}
+.nv-logo{display:flex;align-items:center;gap:9px;background:#1f1f1f;border:2px solid #ef4444;border-radius:16px;padding:7px 12px 7px 7px}
+.nv-logo-icone{width:42px;height:42px;border-radius:12px;background:#ef4444;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.nv-busca{flex:1;min-width:190px;display:flex}.nv-busca input{flex:1;min-width:0;background:#121212;border:1px solid #333;border-radius:24px 0 0 24px;color:#fff;padding:13px;outline:0}
+.nv-busca button{background:#222;border:1px solid #333;border-left:0;color:#fff;padding:0 13px}.nv-busca button:last-child{border-radius:0 24px 24px 0}
+.nv-select{background:#222;color:#fff;border:1px solid #333;border-radius:24px;padding:12px;max-width:190px}
 .nv-chips{display:flex;gap:8px;overflow:auto;padding:14px 0}.nv-chip{background:#222;color:#fff;border:0;border-radius:10px;padding:8px 13px;white-space:nowrap}
 .nv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
 .nv-card{background:#181818;border:1px solid #262626;border-radius:16px;overflow:hidden}
 .nv-card img.capa{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;display:block;cursor:pointer}.nv-card .corpo{padding:12px}
 .nv-acoes{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.nv-acoes button,.nv-acoes a{background:#262626;color:#fff;border:0;border-radius:20px;padding:8px 12px;font-weight:700;text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.nv-acoes button,.nv-acoes a{background:#262626;color:#fff;border:0;border-radius:20px;padding:8px 12px;font-weight:700;text-decoration:none;font-size:13px}
 .nv-acoes button.ativo{background:#fff;color:#000}
 .nv-comentario{width:100%;background:#111;border:1px solid #333;color:#fff;border-radius:12px;padding:10px;margin-top:9px;outline:0}
 .nv-perfis{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
-.nv-perfil{background:transparent;border:0;color:#fff;text-align:center;padding:6px}
+.nv-perfil{background:transparent;border:0;color:#fff;text-align:center}
 .nv-perfil img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #ef4444;background:#222;display:block;margin:0 auto 8px}
-.erro{position:fixed;left:14px;right:14px;bottom:170px;z-index:120;background:#7f1d1d;border:1px solid #ef4444;border-radius:16px;padding:14px;display:none}.erro.show{display:block}.erro b{color:#fca5a5}
+.erro{position:fixed;left:14px;right:14px;bottom:165px;z-index:120;background:#7f1d1d;border:1px solid #ef4444;border-radius:16px;padding:14px;display:none}.erro.show{display:block}
 .msg-tela{padding:72px 12px 30px;max-width:760px;margin:auto}.abas{display:flex;gap:8px;margin:14px 0}
-.aba{flex:1;background:#222;color:#fff;border:1px solid #333;border-radius:24px;padding:12px;font-weight:900}.aba.ativa{background:linear-gradient(90deg,#581c87,#9333ea);border-color:#c084fc}
+.aba{flex:1;background:#222;color:#fff;border:1px solid #333;border-radius:24px;padding:12px;font-weight:900}.aba.ativa{background:linear-gradient(90deg,#581c87,#9333ea)}
 .pessoa{background:#181818;border:1px solid #3b0764;border-radius:20px;padding:16px;margin-top:12px;text-align:center}
 .pessoa img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #c084fc}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 #anunciosBaixo{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#121212;border-top:1px solid #222;display:flex;justify-content:center;align-items:center;overflow:hidden;height:98px}
-.anuncio-app{display:none;justify-content:center;align-items:center;overflow:hidden;background:#1a1a1a}
-.anuncio-app.ativo{display:flex}
+.anuncio-app{display:none;justify-content:center;align-items:center;overflow:hidden;background:#1a1a1a}.anuncio-app.ativo{display:flex}
 .anuncio-app iframe{border:0;display:block;background:#1a1a1a}
 #anuncioAI iframe,#anuncioGrafics iframe{width:728px;height:90px;flex-shrink:0}
 #anunciosBaixo:has(#anuncioNV.ativo){height:0;border:0;background:transparent;overflow:visible}
-#anuncioNV.ativo{position:fixed;right:10px;top:76px;width:160px;height:600px;z-index:29;display:flex;background:#1a1a1a;border:1px solid #333;border-radius:12px;overflow:hidden}
-#anuncioNV.ativo iframe{width:160px!important;height:600px!important;transform:none!important;flex-shrink:0}
-body:has(#anuncioNV.ativo) .nv-tela{margin-right:182px}
+#anuncioNV.ativo{position:fixed!important;left:0!important;top:61px!important;bottom:0!important;width:272px!important;height:auto!important;z-index:29;display:flex!important;justify-content:center;align-items:flex-start;background:#232323;border-right:1px solid #333;overflow:hidden}
+#anuncioNV.ativo iframe{width:160px!important;height:600px!important;flex-shrink:0;transform:scale(1.65);transform-origin:top center;margin-top:8px}
+body:has(#anuncioNV.ativo) .nv-tela{margin-left:284px}
 body:has(#anuncioNV.ativo){padding-bottom:20px}
-@media(max-height:760px){#anuncioNV.ativo{transform:scale(.78);transform-origin:top right}}
-@media(max-width:760px){body{padding-bottom:155px}#anunciosBaixo{height:56px}
+.call-botoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.call-btn{background:#262626;color:#fff;border:1px solid #444;border-radius:24px;padding:11px 14px;font-weight:900}
+.call-btn.ligado{background:#fff;color:#000}.call-btn.desligar{background:#ef4444;color:#fff;border-color:#ef4444}
+@media(max-width:760px){#anunciosBaixo{height:56px}.barra{bottom:56px}
 #anuncioAI iframe,#anuncioGrafics iframe{transform:scale(.58)}
-#anuncioNV.ativo{right:2px;top:68px;transform:scale(.5);transform-origin:top right}
-body:has(#anuncioNV.ativo) .nv-tela{margin-right:0;padding-right:88px}
-body:has(#anuncioNV.ativo){padding-bottom:20px}
-.barra{bottom:56px;padding:8px}.erro{bottom:130px}.topo{padding:8px 10px}.logo{font-size:14px}
-.center{padding:66px 10px 10px;justify-content:flex-start}.login-box{padding:20px 16px}
-.buscador select{max-width:94px;font-size:11px}.nv-grid{grid-template-columns:1fr}
-.wrap{padding:66px 10px 160px}.user{margin-left:22px}.nv-select{flex:1;min-width:130px}}
+#anuncioNV.ativo{top:57px!important;width:118px!important}
+#anuncioNV.ativo iframe{transform:scale(.7);margin-top:4px}
+body:has(#anuncioNV.ativo) .nv-tela{margin-left:124px}
+.nv-grid{grid-template-columns:1fr}.user{margin-left:20px}.nv-select{flex:1;min-width:125px}}
 </style></head><body>
-<div class="carregando" id="loadGrafics"><div class="mini" style="height:120px"><span style="height:50px;background:#2563eb"></span><span style="height:80px;background:#0ea5e9"></span><span style="height:105px;background:#22d3ee"></span><span style="height:120px;background:#a5f3fc"></span></div>
-<div style="font-weight:900;font-size:20px">NAVEGATION <span style="color:#22d3ee">GRAFICS</span></div>
+<div class="carregando" id="loadGrafics"><div style="font-weight:900;font-size:20px">NAVEGATION <span style="color:#22d3ee">GRAFICS</span></div>
 <div class="progresso"><div id="progGrafics"></div></div><div class="small" id="pctGrafics">0%</div></div>
-<div class="carregando" id="loadNV" style="background:#0f0f0f">
-<div style="width:96px;height:96px;border-radius:26px;background:#ef4444;display:flex;align-items:center;justify-content:center"><svg width="48" height="48" viewBox="0 0 24 24" fill="#fff"><polygon points="7,4 20,12 7,20"/></svg></div>
-<div style="font-weight:900;font-size:22px">NAVE<span style="color:#ef4444">VIDEO</span></div><div class="spinner"></div><div class="small" id="txtLoadNV"></div></div>
+<div class="carregando" id="loadNV" style="background:#0f0f0f"><div style="font-weight:900;font-size:22px">NAVE<span style="color:#ef4444">VIDEO</span></div>
+<div class="spinner"></div><div class="small" id="txtLoadNV"></div></div>
+
 <div class="modal" id="modalFoto"><div class="modal-box" style="max-width:420px;text-align:center"><b>FOTO DE PERFIL</b>
 <div style="display:flex;gap:8px;margin:14px 0"><button class="principal" id="btnFotoGaleria" style="margin:0">Galeria</button>
 <button class="principal" id="btnFotoCamera" style="margin:0">Tirar agora</button></div>
 <div id="areaCorte" style="position:relative;width:280px;height:280px;margin:auto;overflow:hidden;border-radius:50%;border:3px solid #22d3ee;background:#000;touch-action:none;display:none">
 <img id="imgCorte" style="position:absolute;max-width:none" draggable="false"></div>
 <input type="range" id="zoomFoto" min="1" max="3" step="0.01" value="1" style="width:100%;margin:14px 0;display:none">
-<p class="small" id="dicaFoto">Escolhe da galeria ou tira uma agora.</p>
+<p class="small">Arrasta pra posicionar, barrinha pro zoom.</p>
 <button class="principal hidden" id="btnSalvarFoto">Salvar foto</button><button class="ghost" id="btnFecharFoto">Cancelar</button></div></div>
-<div class="modal" id="modalPlayer"><div class="modal-box"><div style="display:flex;justify-content:space-between;align-items:center"><b>NAVEGATION PLAYER</b>
-<button class="icon-btn" id="btnFecharPlayer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div id="playerConteudo"></div></div></div>
-<div class="modal" id="modalLigacao"><div class="modal-box" style="max-width:480px;text-align:center"><b id="tituloLigacao">Ligação</b>
-<video id="videoRemoto" autoplay playsinline style="width:100%;border-radius:18px;background:#000;margin-top:12px"></video>
-<video id="videoLocal" autoplay muted playsinline style="width:110px;border-radius:14px;background:#000"></video>
-<div class="acoes" style="justify-content:center"><button class="acao" id="btnDesligar" style="background:#ef4444;color:#fff">Desligar</button></div>
+
+<div class="modal" id="modalPlayer"><div class="modal-box">
+<div style="display:flex;justify-content:space-between;align-items:center"><b>NAVEGATION PLAYER</b>
+<button class="icon-btn" id="btnFecharPlayer">X</button></div><div id="playerConteudo"></div></div></div>
+
+<div class="modal" id="modalLigacao"><div class="modal-box" style="max-width:520px;text-align:center">
+<b id="tituloLigacao">Ligação</b>
+<div style="position:relative;margin-top:12px">
+<video id="videoRemoto" autoplay playsinline style="width:100%;border-radius:18px;background:#000;min-height:260px"></video>
+<canvas id="canvasLocal" width="640" height="480" style="position:absolute;right:10px;bottom:10px;width:118px;border-radius:14px;background:#000;border:2px solid #fff"></canvas>
+</div>
+<video id="videoLocal" autoplay muted playsinline style="display:none"></video>
+<audio id="audioRemoto" autoplay playsinline></audio>
+<div class="call-botoes">
+<button class="call-btn" id="btnMutar">Mutar</button>
+<button class="call-btn" id="btnCamera">Câmera</button>
+<button class="call-btn" id="btnVivaVoz">Viva-voz</button>
+<button class="call-btn" id="btnEfeito">Efeito: Normal</button>
+<button class="call-btn desligar" id="btnDesligar">Desligar</button>
+</div>
 <p class="small" id="statusLigacao"></p></div></div>
+
 <div class="overlay" id="overlay"></div>
-<div class="sidebar" id="sidebar"><div style="display:flex;justify-content:space-between;align-items:center">
-<div class="logo" id="logoMenu"><span id="logoMenuIcone"></span><span id="logoMenuTexto">NAVEGATION</span></div>
-<button class="icon-btn" id="btnFecharMenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
-<button class="btn-g" id="btnGrafics"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" fill="#fff"/><rect x="12" y="8" width="3" height="10" fill="#fff"/><rect x="17" y="5" width="3" height="13" fill="#22d3ee"/></svg><span id="txtBtnGrafics">NAVEGATION GRAFICS</span></button>
-<button class="btn-n" id="btnNaveVideo"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ef4444"/><polygon points="10,9 16,12 10,15" fill="#fff"/></svg>NAVEVIDEO</button>
-<button class="btn-m" id="btnMessengers"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>NAVEGATION MESSENGERS</button>
+<div class="sidebar" id="sidebar">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div class="logo" id="logoMenu"><span id="logoMenuTexto">NAVEGATION</span></div>
+<button class="icon-btn" id="btnFecharMenu">X</button></div>
+<button class="btn-g" id="btnGrafics"><span id="txtBtnGrafics">NAVEGATION GRAFICS</span></button>
+<button class="btn-n" id="btnNaveVideo">NAVEVIDEO</button>
+<button class="btn-m" id="btnMessengers">NAVEGATION MESSENGERS</button>
 <button class="ghost" id="btnNova">Nova conversa</button>
 <h3 class="small">Conversas</h3><div id="listaConversas"></div>
 <button class="ghost" id="btnSair">Sair da conta</button></div>
-<div class="topo"><div style="display:flex;align-items:center;gap:6px;min-width:0">
-<button class="icon-btn" id="btnMenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<div class="logo" id="logoTopo"><span id="logoIcone"></span><span id="logoTexto">NAVEGATION<b>.</b></span></div></div>
-<div style="display:flex;gap:6px;align-items:center"><button class="icon-btn" id="btnSom"><span id="iconeSom"></span></button>
+
+<div class="topo"><div style="display:flex;align-items:center;gap:6px">
+<button class="icon-btn" id="btnMenu">☰</button>
+<div class="logo" id="logoTopo"><span id="logoTexto">NAVEGATION<b>.</b></span></div></div>
+<div style="display:flex;gap:6px;align-items:center">
+<button class="icon-btn" id="btnSom">Som</button>
 <button class="pill" id="btnEntrarTopo"><img id="fotoTopo" style="width:28px;height:28px;border-radius:50%;object-fit:cover;display:none"><span id="nomeTopo">Entrar</span></button>
 <input type="file" id="fileFoto" accept="image/*" style="display:none"></div></div>
+
 <div class="center" id="telaLogin"><div class="login-box">
-<div class="logo" style="font-size:26px;justify-content:center"><span id="logoLoginIcone"></span><span>NAVEGATION<b>.</b></span></div><h2>Entrar na conta</h2>
+<div class="logo" style="font-size:26px;justify-content:center"><span>NAVEGATION<b>.</b></span></div><h2>Entrar na conta</h2>
 <img id="fotoLogin" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #22d3ee;cursor:pointer">
-<p class="small">Toca na foto: galeria ou tirar agora, arrasta e dá zoom. Sem foto, gero uma pelo nome.</p>
-<p class="small">Ao logar, tua conta aparece online no Conheça melhor dos outros.</p>
+<p class="small">Toca na foto: galeria ou tirar agora. Ao logar, tu aparece no Conheça melhor dos outros, online e depois offline.</p>
 <input class="campo" id="inputNome" placeholder="Teu nome">
 <input class="campo" id="inputEmail" type="email" placeholder="Teu email">
 <div style="display:flex;gap:6px;align-items:center"><input class="campo" id="inputSenha" type="password" placeholder="Tua senha (mínimo 4)" style="flex:1">
-<button class="icon-btn" id="btnVerSenha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<button class="icon-btn" id="btnVerSenha">Ver</button></div>
 <button class="principal" id="btnLogin">Entrar</button><p class="small" id="statusLogin"></p></div></div>
+
 <div class="center hidden" id="telaPrincipal"><h1 style="font-weight:400" id="tituloPrincipal">Como posso ajudar?</h1>
 <form class="buscador" id="formGrande"><div class="menu" id="menuGrande">
 <button type="button" data-arquivo="image/*" data-destino="chat">Enviar Foto</button>
 <button type="button" data-arquivo="*/*" data-destino="chat">Enviar Arquivo</button>
 <button type="button" data-camera="1" data-destino="chat">Fazer Foto Agora</button></div>
-<button type="button" class="icon-btn" id="btnMaisGrande"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" class="icon-btn" id="btnMaisGrande">+</button>
 <input id="inputGrande" placeholder="PERGUNTE AO NAVEGATION" autocomplete="off">
 <select id="modoGrande"><option value="auto">Automático</option><option value="conversa">Conversa</option>
 <option value="perfil">Perfil</option><option value="videos">Vídeos</option><option value="imagem">Imagem</option>
 <option value="web">WEB / Google</option><option value="tempo">Tempo</option></select>
-<button type="button" class="icon-btn" id="btnVozGrande"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
-<button class="icon-btn send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button></form>
+<button type="button" class="icon-btn" id="btnVozGrande">Mic</button>
+<button class="icon-btn send">↑</button></form>
 <div id="areaAnexo" style="width:100%;max-width:680px"></div>
 <div class="painel hidden" id="painelGrafics"><h2>COMPARE ESTES</h2>
 <p class="small">Link, @ ou nome exato. Sem Wikipedia. Números ao vivo.</p><div id="listaComparar"></div>
 <button class="ghost" id="btnAdicionar">Adicionar outro</button>
 <div style="display:flex;gap:6px"><input id="perguntaComparar" class="campo" style="flex:1" placeholder="O que quer que compare?">
-<button class="icon-btn" id="btnVozGrafics" style="margin:6px 0;border-radius:14px;width:44px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button></div>
+<button class="icon-btn" id="btnVozGrafics" style="margin:6px 0">Mic</button></div>
 <div class="acoes"><button class="acao" data-arquivo="image/*" data-destino="grafics">Foto</button>
 <button class="acao" data-arquivo="*/*" data-destino="grafics">Arquivo</button>
 <button class="acao" data-camera="1" data-destino="grafics">Fazer Foto Agora</button></div>
 <div id="areaAnexoGrafics"></div><button class="principal" id="btnComparar">Comparar</button>
 <div class="small" id="statusGrafics" style="color:#22d3ee;font-weight:900"></div><div id="resultadoGrafics"></div></div></div>
+
 <div class="wrap hidden" id="wrap"><div id="areaChat"></div></div>
+
 <div class="nv-tela hidden" id="telaNaveVideo"><div class="nv-topo">
-<div class="nv-logo"><div class="nv-logo-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><polygon points="7,4 20,12 7,20"/></svg></div>
+<div class="nv-logo"><div class="nv-logo-icone">▶</div>
 <div><b>NAVE<span style="color:#ef4444">VIDEO</span></b><div class="small" id="nomeRedeNV">YouTube</div></div></div>
 <form class="nv-busca" id="formNV"><input id="inputNV" placeholder="Pesquisar vídeo, perfil, live, post..." autocomplete="off">
-<button type="button" id="btnVozNV"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
-<button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></form>
+<button type="button" id="btnVozNV">Mic</button><button>Buscar</button></form>
 <select id="filtroNV" class="nv-select"><option value="todos">Filtro: Todos</option><option value="videos">Vídeos</option>
 <option value="shorts">Shorts / Reels</option><option value="lives">Lives</option><option value="posts">Posts</option>
 <option value="status">Status / Stories</option><option value="perfis">Perfis</option></select>
@@ -191,21 +204,22 @@ body:has(#anuncioNV.ativo){padding-bottom:20px}
 <div class="small" id="statusNV" style="color:#22d3ee;font-weight:900"></div>
 <div class="nv-grid" id="resultadosNV"></div>
 <button class="ghost hidden" id="btnMaisNV">Carregar mais</button></div>
+
 <div class="msg-tela hidden" id="telaMessengers">
 <div style="display:flex;gap:10px;align-items:center"><h2 style="flex:1;margin:0">NAVEGATION <span style="color:#c084fc">MESSENGERS</span></h2>
 <button class="pill" id="btnSairMsg">Voltar</button></div><p class="small" id="statusMsgOnline"></p>
 <div class="abas"><button class="aba ativa" id="abaConversas">Conversas</button>
 <button class="aba" id="abaConheca">Conheça melhor</button></div>
-<div style="display:flex;gap:8px"><input id="inputBuscaPessoa" class="campo" style="flex:1" placeholder="Pesquisar pelo nome ou email">
+<div style="display:flex;gap:8px"><input id="inputBuscaPessoa" class="campo" style="flex:1" placeholder="Nome ou e-mail completo (acha offline também)">
 <button class="principal" id="btnBuscarPessoa" style="width:auto;padding:13px 18px">Buscar</button></div>
 <div id="areaConversasMsg"><div id="resultadoPessoas"></div><h3>Pedidos de amizade</h3><div id="listaPedidos"></div>
 <h3>Conversas</h3><div id="listaContatos"></div></div>
-<div id="areaConheca" class="hidden"><h3>Pessoas pra conhecer</h3><p class="small" id="statusConheca"></p><div id="listaConheca"></div></div>
+<div id="areaConheca" class="hidden"><h3>Recomendadas pra ti</h3><p class="small" id="statusConheca"></p><div id="listaConheca"></div></div>
 <div id="areaConversaMsg" class="hidden">
 <div style="display:flex;gap:10px;align-items:center;background:#1a1a1a;border-radius:16px;padding:10px;margin-top:14px">
 <img id="fotoContato" style="width:46px;height:46px;border-radius:50%;object-fit:cover">
 <div style="flex:1"><b id="nomeContato"></b><div class="small" id="vistoContato"></div></div>
-<button class="icon-btn" id="btnLigarMsg">Ligar</button>
+<button class="acao" id="btnLigarMsg">Ligar</button>
 <button class="icon-btn" id="btnMenuContato">...</button></div>
 <div class="menu" id="menuContato" style="position:relative;bottom:auto;left:auto;margin-top:8px;width:100%">
 <button id="btnDenunciar">Denunciar</button><button id="btnBloquear">Bloquear</button><button id="btnExcluirContato">Excluir contato</button></div>
@@ -213,32 +227,29 @@ body:has(#anuncioNV.ativo){padding-bottom:20px}
 <div style="display:flex;gap:8px"><input id="inputMensagem" class="campo" style="flex:1" placeholder="Mensagem">
 <button class="acao" id="btnAudioMsg">Áudio</button>
 <button class="acao ativo" id="btnEnviarMsg">Enviar</button></div></div></div>
+
 <div class="barra" id="barra"><form class="buscador" id="formBaixo"><div class="menu" id="menuBaixo">
 <button type="button" data-arquivo="image/*" data-destino="chat">Enviar Foto</button>
 <button type="button" data-arquivo="*/*" data-destino="chat">Enviar Arquivo</button>
 <button type="button" data-camera="1" data-destino="chat">Fazer Foto Agora</button></div>
-<button type="button" class="icon-btn" id="btnMaisBaixo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" class="icon-btn" id="btnMaisBaixo">+</button>
 <input id="inputBaixo" placeholder="PERGUNTE AO NAVEGATION" autocomplete="off">
 <select id="modoBaixo"><option value="auto">Automático</option><option value="conversa">Conversa</option>
 <option value="perfil">Perfil</option><option value="videos">Vídeos</option><option value="imagem">Imagem</option>
 <option value="web">WEB / Google</option><option value="tempo">Tempo</option></select>
-<button type="button" class="icon-btn" id="btnVozBaixo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
-<button class="icon-btn send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button></form></div>
+<button type="button" class="icon-btn" id="btnVozBaixo">Mic</button>
+<button class="icon-btn send">↑</button></form></div>
+
 <div class="erro" id="erroToast"><b id="erroTitulo"></b><div id="erroTexto"></div></div>
 <input type="file" id="fileInput" style="display:none">
-<div id="anunciosBaixo">
-<div class="anuncio-app ativo" id="anuncioAI"></div>
-<div class="anuncio-app" id="anuncioGrafics"></div>
-<div class="anuncio-app" id="anuncioNV"></div>
-</div>
+<div id="anunciosBaixo"><div class="anuncio-app ativo" id="anuncioAI"></div>
+<div class="anuncio-app" id="anuncioGrafics"></div><div class="anuncio-app" id="anuncioNV"></div></div>
+
 <script>
 function montarAnuncios(){
- function frame(codigo){
-  var f=document.createElement("iframe");
-  f.setAttribute("scrolling","no");
+ function frame(codigo){var f=document.createElement("iframe");f.setAttribute("scrolling","no");
   f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
-  f.srcdoc="<!DOCTYPE html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;overflow:hidden;background:#1a1a1a;display:flex;justify-content:center;align-items:center}</style></head><body>"+codigo+"</body></html>";
-  return f}
+  f.srcdoc="<!DOCTYPE html><html><head><meta charset='utf-8'><style>html,body{margin:0;overflow:hidden;background:#1a1a1a;display:flex;justify-content:center}</style></head><body>"+codigo+"</body></html>";return f}
  var ai=document.getElementById("anuncioAI"),gr=document.getElementById("anuncioGrafics"),nv=document.getElementById("anuncioNV");
  if(ai&&!ai.children.length)ai.appendChild(frame('<script data-cfasync="false" src="https://afders.org/1/2d6426ddc9d3d2e23fe6067ed0ef26bc"><\/script>'));
  if(gr&&!gr.children.length)gr.appendChild(frame('<script>atOptions={"key":"7b796c9d51841cd596fb29681c3f11c2","format":"iframe","height":90,"width":728,"params":{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/7b796c9d51841cd596fb29681c3f11c2"><\/script>'));
@@ -252,36 +263,20 @@ function ler(c,p){try{var v=localStorage.getItem(c);return v?JSON.parse(v):p}cat
 function sal(c,v){try{localStorage.setItem(c,JSON.stringify(v))}catch(e){}}
 function esperar(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function esc(t){return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
-function semEmoji(t){return String(t||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,"").replace(/ {2,}/g," ")}
+function semEmoji(t){return String(t||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,"")}
 function num(n){return Number(n||0).toLocaleString("pt-BR")}
 function formatar(t){return esc(semEmoji(t)).replace(/\*\*([^*]+)\*\*/g,"<span class='destaque'>$1</span>").replace(/\n/g,"<br>")}
 function norm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/^@/,"").replace(/[^a-z0-9]/g,"")}
 function fotoGerada(n){return "https://api.dicebear.com/9.x/initials/svg?seed="+encodeURIComponent(n||"N")+"&backgroundColor=1d4ed8,164e63,7f1d1d"}
-function svg(p,cor,tam){return '<svg width="'+(tam||22)+'" height="'+(tam||22)+'" viewBox="0 0 24 24" fill="none" stroke="'+(cor||"currentColor")+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
-var ICO={
-bussola:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="#22d3ee"/></svg>',
-grafico:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" fill="currentColor"/><rect x="12" y="8" width="3" height="10" fill="currentColor"/><rect x="17" y="5" width="3" height="13" fill="#22d3ee"/></svg>',
-navevideo:'<svg width="24" height="24" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ef4444"/><polygon points="10,9 16,12 10,15" fill="#fff"/></svg>',
-messengers:svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',"#c084fc"),
-mic:svg('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/>',"currentColor",21),
-fechar:svg('<path d="M18 6L6 18M6 6l12 12"/>'),
-som:svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'),
-mudo:svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19" fill="currentColor" stroke="none"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/>'),
-like:svg('<path d="M7 10v12"/><path d="M15 5.88L14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88z"/>',"currentColor",17),
-play:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>'};
 var usuario=ler("nav_usuario",null),conversas=ler("nav_conversas",[]),cid=null,anexoAtual=null,destinoAnexo="chat",
 som=ler("nav_som",true),appGrafics=false,modoAtual="ai",contato=null,playerAtual=null,historico=[],ultimaExplicacao="";
 var gun=null;
 try{gun=Gun({peers:["https://peer.wallie.io/gun","https://relay.peer.ooo/gun","https://gun-manhattan.herokuapp.com/gun","https://gun.defucc.me/gun","https://shogun-relay.scobrudot.dev/gun"],localStorage:false})}catch(e){}
 var NS=["navigation_messengers_v3","navigation_messengers_v2"];
-function gunGet(tipo){return NS.map(function(ns){return gun.get(ns+"_"+tipo)})}
-function atualizarAnuncio(){
- var ai=$("anuncioAI"),gr=$("anuncioGrafics"),nv=$("anuncioNV");
- if(!ai||!gr||!nv)return;
+function gunGet(t){return NS.map(function(ns){return gun.get(ns+"_"+t)})}
+function atualizarAnuncio(){var ai=$("anuncioAI"),gr=$("anuncioGrafics"),nv=$("anuncioNV");if(!ai)return;
  ai.classList.remove("ativo");gr.classList.remove("ativo");nv.classList.remove("ativo");
- if(modoAtual==="navevideo")nv.classList.add("ativo");
- else if(appGrafics)gr.classList.add("ativo");
- else ai.classList.add("ativo")}
+ if(modoAtual==="navevideo")nv.classList.add("ativo");else if(appGrafics)gr.classList.add("ativo");else ai.classList.add("ativo")}
 setInterval(atualizarAnuncio,500);
 var erroTimer=null;
 function mostrarErro(c,t,s){$("erroTitulo").textContent="ERRO "+c;$("erroTexto").textContent=t;
@@ -291,8 +286,7 @@ window.addEventListener("offline",function(){mostrarErro(404,"Sem internet. Veri
 async function ft(url,op,ms){
  if(!navigator.onLine){mostrarErro(404,"Sem internet. Verifique sua conexão com a rede WI-FI.",8);throw new Error("sem internet")}
  var ultimo=null;
- for(var tent=0;tent<4;tent++){
-  var ctrl=new AbortController(),rel=setTimeout(function(){ctrl.abort()},ms||30000);
+ for(var tent=0;tent<4;tent++){var ctrl=new AbortController(),rel=setTimeout(function(){ctrl.abort()},ms||30000);
   try{var r=await fetch(url,Object.assign({},op||{},{signal:ctrl.signal}));clearTimeout(rel);
    if(r.status===429||r.status>=500)mostrarErro(531,"[INSTABILIDADE NOS SERVIDORES] Muita gente usando ao mesmo tempo.",5);
    if((r.status>=500||r.status===429)&&tent<3){await esperar(900*(tent+1));continue}
@@ -313,11 +307,10 @@ async function falarIA(texto){
  if(!som)return;var meu=++falaToken;try{speechSynthesis.cancel()}catch(e){}
  var limpo=semEmoji(texto).replace(/\*\*/g,"").replace(/https?:\/\/\S+/g,"");
  var trechos=limpo.match(/[^.!?\n]+[.!?]+|\S[^.!?\n]*$/g)||[limpo];
- for(var trecho of trechos){
-  trecho=trecho.trim();if(!trecho||meu!==falaToken||!som)continue;
+ for(var trecho of trechos){trecho=trecho.trim();if(!trecho||meu!==falaToken||!som)continue;
   var tocou=false;
-  if(!ttsQuebrado){
-   try{var r=await ft("https://api.groq.com/openai/v1/audio/speech",{method:"POST",
+  if(!ttsQuebrado){try{
+    var r=await ft("https://api.groq.com/openai/v1/audio/speech",{method:"POST",
      headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ},
      body:JSON.stringify({model:"canopylabs/orpheus-v1-english",voice:"troy",response_format:"wav",input:trecho.slice(0,180)})},25000);
     if(!r.ok)throw new Error(r.status);
@@ -340,8 +333,7 @@ async function ouvirVoz(botao,campo,aoTerminar){
  if(botao)botao.classList.add("ouvindo");campo.placeholder="Ouvindo... fala aí";campo.value="";
  function encerrar(){recAtual=null;if(botao)botao.classList.remove("ouvindo");campo.placeholder=antes;
   var t=campo.value.trim();if(t&&aoTerminar&&!pararMic)aoTerminar(t)}
- function iniciar(){
-  if(pararMic)return encerrar();
+ function iniciar(){if(pararMic)return encerrar();
   var rec=new R();recAtual=rec;rec.lang="pt-BR";rec.interimResults=true;var erroRede=false;
   rec.onresult=function(e){tent=0;var parcial="";
    for(var i=e.resultIndex;i<e.results.length;i++){
@@ -349,43 +341,33 @@ async function ouvirVoz(botao,campo,aoTerminar){
    campo.value=(final+parcial).trim()};
   rec.onerror=function(e){if(e.error==="not-allowed"){pararMic=true;alert("Microfone negado.")}
    else if(e.error!=="aborted")erroRede=true};
-  rec.onend=async function(){
-   if(pararMic||campo.value.trim())return encerrar();
+  rec.onend=async function(){if(pararMic||campo.value.trim())return encerrar();
    if(erroRede&&tent<5){tent++;campo.placeholder="Reconectando microfone "+tent+"/5...";
-    await esperar(600*tent);iniciar();return}
-   encerrar()};
+    await esperar(600*tent);iniciar();return}encerrar()};
   try{rec.start()}catch(e){if(tent<5){tent++;setTimeout(iniciar,700)}else encerrar()}}
  iniciar()}
 function atualizarLogo(){
- var icone,texto;
- if(modoAtual==="navevideo"){icone=ICO.navevideo;texto="NAVE<span style='color:#ef4444'>VIDEO</span>"}
- else if(modoAtual==="messengers"){icone=ICO.messengers;texto="NAVEGATION <span style='color:#c084fc'>MESSENGERS</span>"}
- else if(appGrafics){icone=ICO.grafico;texto="NAVEGATION <b>GRAFICS</b>"}
- else{icone=ICO.bussola;texto="NAVEGATION<b>.</b>"}
- $("logoIcone").innerHTML=icone;$("logoTexto").innerHTML=texto;
- $("logoMenuIcone").innerHTML=icone;$("logoMenuTexto").innerHTML=texto;$("logoLoginIcone").innerHTML=ICO.bussola;
- atualizarAnuncio()}
-function esconder(){$("telaLogin").classList.add("hidden");$("telaPrincipal").classList.add("hidden");
- $("wrap").classList.add("hidden");$("telaNaveVideo").classList.add("hidden");
- $("telaMessengers").classList.add("hidden");$("barra").classList.remove("show")}
+ var texto=modoAtual==="navevideo"?"NAVE<span style='color:#ef4444'>VIDEO</span>"
+  :modoAtual==="messengers"?"NAVEGATION <span style='color:#c084fc'>MESSENGERS</span>"
+  :appGrafics?"NAVEGATION <b>GRAFICS</b>":"NAVEGATION<b>.</b>";
+ $("logoTexto").innerHTML=texto;$("logoMenuTexto").innerHTML=texto;atualizarAnuncio()}
+function esconder(){["telaLogin","telaPrincipal","wrap","telaNaveVideo","telaMessengers"].forEach(function(id){$(id).classList.add("hidden")});
+ $("barra").classList.remove("show")}
 function irInicio(){modoAtual=appGrafics?"grafics":"ai";atualizarLogo();esconder();$("telaPrincipal").classList.remove("hidden")}
 function abrirLogin(){modoAtual="ai";atualizarLogo();esconder();$("telaLogin").classList.remove("hidden");topo()}
 function fecharMenu(){$("sidebar").classList.remove("open");$("overlay").classList.remove("show")}
 $("btnMenu").onclick=function(){$("sidebar").classList.add("open");$("overlay").classList.add("show");renderConversas()};
 $("btnFecharMenu").onclick=fecharMenu;$("overlay").onclick=fecharMenu;
-$("logoTopo").onclick=function(){
- if(modoAtual==="navevideo")return pesquisarNV();
- if(modoAtual==="messengers")return abrirMessengers();
- irInicio()};
+$("logoTopo").onclick=function(){if(modoAtual==="navevideo")return pesquisarNV();
+ if(modoAtual==="messengers")return abrirMessengers();irInicio()};
 $("logoMenu").onclick=function(){fecharMenu();irInicio()};
-function atualizarSom(){$("iconeSom").innerHTML=som?ICO.som:ICO.mudo;$("btnSom").classList.toggle("mutado",!som)}
+function atualizarSom(){$("btnSom").textContent=som?"Som":"Mudo";$("btnSom").classList.toggle("mutado",!som)}
 $("btnSom").onclick=function(){som=!som;sal("nav_som",som);atualizarSom();if(!som)pararFala()};
-$("btnEntrarTopo").onclick=function(){
- if(usuario){$("inputNome").value=usuario.nome;$("inputEmail").value=usuario.email}abrirLogin()};
+$("btnEntrarTopo").onclick=function(){if(usuario){$("inputNome").value=usuario.nome;$("inputEmail").value=usuario.email}abrirLogin()};
 var fotoEscolhida=null,corte={x:0,y:0,escala:1,base:1,img:null};
 function fotoUsuario(){return (usuario&&usuario.foto)||fotoEscolhida||fotoGerada(usuario?usuario.nome:$("inputNome").value)}
 function topo(){$("nomeTopo").textContent=usuario?usuario.nome:"Entrar";
- if(usuario){$("fotoTopo").src=fotoUsuario();$("fotoTopo").style.display="block"}else $("fotoTopo").style.display="none";
+ $("fotoTopo").style.display=usuario?"block":"none";if(usuario)$("fotoTopo").src=fotoUsuario();
  $("fotoLogin").src=fotoUsuario()}
 $("inputNome").addEventListener("input",function(){if(!fotoEscolhida)$("fotoLogin").src=fotoGerada($("inputNome").value)});
 $("fotoLogin").onclick=function(){$("modalFoto").classList.add("show")};
@@ -395,36 +377,31 @@ $("btnFotoCamera").onclick=function(){var f=$("fileFoto");f.setAttribute("captur
 function desenharCorte(){var img=$("imgCorte");
  img.style.width=(corte.img.width*corte.base*corte.escala)+"px";
  img.style.left=corte.x+"px";img.style.top=corte.y+"px"}
-$("fileFoto").addEventListener("change",function(e){
- var f=e.target.files[0];if(!f)return;var r=new FileReader();
+$("fileFoto").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
  r.onload=function(ev){var im=new Image();im.onload=function(){
    corte.img=im;corte.escala=1;$("zoomFoto").value=1;
    corte.base=280/Math.min(im.width,im.height);
    corte.x=(280-im.width*corte.base)/2;corte.y=(280-im.height*corte.base)/2;
    $("imgCorte").src=ev.target.result;$("areaCorte").style.display="block";
-   $("zoomFoto").style.display="block";$("btnSalvarFoto").classList.remove("hidden");
-   $("dicaFoto").textContent="Arrasta pra posicionar, barrinha pro zoom.";desenharCorte()};
+   $("zoomFoto").style.display="block";$("btnSalvarFoto").classList.remove("hidden");desenharCorte()};
   im.src=ev.target.result};r.readAsDataURL(f)});
-$("zoomFoto").addEventListener("input",function(e){
- var nova=Number(e.target.value),cx=140-corte.x,cy=140-corte.y;
- corte.x=140-cx*(nova/corte.escala);corte.y=140-cy*(nova/corte.escala);
- corte.escala=nova;desenharCorte()});
+$("zoomFoto").addEventListener("input",function(e){var nova=Number(e.target.value),cx=140-corte.x,cy=140-corte.y;
+ corte.x=140-cx*(nova/corte.escala);corte.y=140-cy*(nova/corte.escala);corte.escala=nova;desenharCorte()});
 (function(){var arr=false,lx=0,ly=0,area=$("areaCorte");
  area.addEventListener("pointerdown",function(e){arr=true;lx=e.clientX;ly=e.clientY;area.setPointerCapture(e.pointerId)});
  area.addEventListener("pointermove",function(e){if(!arr)return;
   corte.x+=e.clientX-lx;corte.y+=e.clientY-ly;lx=e.clientX;ly=e.clientY;desenharCorte()});
  area.addEventListener("pointerup",function(){arr=false})})();
-$("btnSalvarFoto").onclick=function(){
- if(!corte.img)return;var c=document.createElement("canvas");c.width=c.height=256;
- var total=corte.base*corte.escala;
+$("btnSalvarFoto").onclick=function(){if(!corte.img)return;
+ var c=document.createElement("canvas");c.width=c.height=256;var total=corte.base*corte.escala;
  c.getContext("2d").drawImage(corte.img,-corte.x/total,-corte.y/total,280/total,280/total,0,0,256,256);
  fotoEscolhida=c.toDataURL("image/jpeg",.85);
  if(usuario){usuario.foto=fotoEscolhida;sal("nav_usuario",usuario);publicarPerfil(true)}
  $("modalFoto").classList.remove("show");topo()};
 function hash(s){var h=0,t="nav_"+s;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return String(h)}
 $("btnVerSenha").onclick=function(){var c=$("inputSenha");c.type=c.type==="password"?"text":"password"};
-$("btnLogin").onclick=function(){
- destravar();var nome=$("inputNome").value.trim(),email=$("inputEmail").value.trim().toLowerCase(),senha=$("inputSenha").value;
+$("btnLogin").onclick=function(){destravar();
+ var nome=$("inputNome").value.trim(),email=$("inputEmail").value.trim().toLowerCase(),senha=$("inputSenha").value;
  if(!nome)return $("statusLogin").textContent="Coloca teu nome.";
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return $("statusLogin").textContent="Coloca um email válido.";
  if(senha.length<4)return $("statusLogin").textContent="Senha mínimo 4 caracteres.";
@@ -459,8 +436,7 @@ function atualizarGrafics(){
  $("inputGrande").placeholder=appGrafics?"PERGUNTE AO NAVEGATION GRAFICS":"PERGUNTE AO NAVEGATION";
  $("inputBaixo").placeholder=$("inputGrande").placeholder;
  $("txtBtnGrafics").textContent=appGrafics?"NAVEGATION A.I":"NAVEGATION GRAFICS";atualizarLogo()}
-$("btnGrafics").onclick=async function(){
- fecharMenu();destravar();
+$("btnGrafics").onclick=async function(){fecharMenu();destravar();
  if(appGrafics&&modoAtual!=="navevideo"&&modoAtual!=="messengers"){
   appGrafics=false;atualizarGrafics();irInicio();return}
  if(appGrafics){irInicio();return}
@@ -551,7 +527,7 @@ async function buscarVideos(assunto){
    canal:v.snippet.channelTitle,canalId:v.snippet.channelId,thumb:v.snippet.thumbnails.high.url}})}catch(e){return[]}}
 function htmlVideos(vs){return vs.map(function(v){
  return "<div class='video-card' data-video='"+v.videoId+"'><b>"+esc(semEmoji(v.canal))+"</b><img src='"+v.thumb+"'><b>"
- +esc(semEmoji(v.titulo))+"</b><div class='small' style='display:flex;align-items:center;gap:6px'>"+ICO.play+"Toca pra assistir aqui</div></div>"}).join("")}
+ +esc(semEmoji(v.titulo))+"</b><div class='small'>▶ Toca pra assistir aqui</div></div>"}).join("")}
 function htmlRel(vs){return vs.length?"<h3>Vídeos relacionados</h3><div class='rel-grid'>"+htmlVideos(vs)+"</div>":""}
 async function enviar(e,anexoPassado){
  if(e)e.preventDefault();destravar();
@@ -578,7 +554,7 @@ async function enviar(e,anexoPassado){
  if(conv){conv.msgs.push({role:"user",texto:texto});
   if(conv.titulo==="Nova conversa")conv.titulo=texto.slice(0,40);sal("nav_conversas",conversas)}
  $("areaChat").innerHTML+="<div class='msg ia' id='loadingMsg'><div class='spinner'></div>"
-  +"<div class='small' style='text-align:center;margin-top:10px;color:#22d3ee;font-weight:900'>[PROCURANDO]</div></div>";
+  +"<div class='small' style='text-align:center;color:#22d3ee;font-weight:900'>[PROCURANDO]</div></div>";
  $("loadingMsg").scrollIntoView({behavior:"smooth"});
  var res="",extra="";
  try{
@@ -643,8 +619,7 @@ function mostrarAnexo(){var caixa=caixaAnexo(destinoAnexo);if(!caixa||!anexoAtua
  +"<input class='campo' id='msgAnexo' placeholder='Mensagem sobre isso (opcional)'>"
  +"<button class='principal' id='btnEnviarAnexo'>Enviar e pesquisar</button></div>";
  caixa.scrollIntoView({behavior:"smooth",block:"center"})}
-$("fileInput").addEventListener("change",function(e){
- var f=e.target.files[0];if(!f)return;var r=new FileReader();
+$("fileInput").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
  if(f.type.startsWith("image")){r.onload=function(ev){
    anexoAtual={nome:f.name,dataUrl:ev.target.result,isImage:true,tipo:f.type};mostrarAnexo()};
   r.readAsDataURL(f)}
@@ -655,14 +630,13 @@ function adicionarLinha(){
  var lista=$("listaComparar");if(lista.children.length>=340)return alert("Máximo de 340");
  var div=document.createElement("div");div.className="linha";
  div.innerHTML="<input placeholder='Link, @perfil, nome exato ou dinheiro'>"
- +"<button class='acao btn-mic-linha' style='padding:10px'>"+ICO.mic+"</button>"
+ +"<button class='acao btn-mic-linha'>Mic</button>"
  +"<select><option value='auto'>Automática</option><option>YouTube</option><option>Instagram</option>"
  +"<option>TikTok</option><option>Facebook</option><option>Dinheiro</option><option>Outra coisa</option></select>"
- +"<button class='acao ativo btn-carregar'>Carregar</button><button class='acao btn-x'>"+ICO.fechar+"</button>"
+ +"<button class='acao ativo btn-carregar'>Carregar</button><button class='acao btn-x'>X</button>"
  +"<div class='card-slot' style='flex-basis:100%'></div>";
  lista.appendChild(div)}
 $("btnAdicionar").onclick=adicionarLinha;
-function miniHtml(){return "<div class='mini'><span style='height:34px;background:#2563eb'></span><span style='height:52px;background:#0ea5e9'></span><span style='height:66px;background:#22d3ee'></span><span style='height:74px;background:#a5f3fc'></span></div>"}
 function numeroDoTexto(t){
  var m=String(t).toLowerCase().replace(/\./g,"").match(/([\d]+(?:,\d+)?)\s*(bilh|milh|mil|mi|k|m)?/);
  if(!m)return 0;var v=parseFloat(m[1].replace(",","."));
@@ -777,9 +751,9 @@ function htmlCard(item){
  +(item.top&&item.top.length?"<b>3 mais virais - toca pra assistir aqui</b>"+item.top.map(function(v,i){
    return v.videoId
    ?"<button class='top-viral' data-video='"+v.videoId+"'>"+(v.thumb?"<img src='"+v.thumb+"'>":"")
-    +"<div><b>"+(i+1)+". "+esc(semEmoji(v.titulo))+"</b><div class='small' style='display:flex;align-items:center;gap:6px'>"+num(v.views)+" views - "+num(v.likes)+" likes - "+ICO.play+"assistir</div></div></button>"
+    +"<div><b>"+(i+1)+". "+esc(semEmoji(v.titulo))+"</b><div class='small'>"+num(v.views)+" views - "+num(v.likes)+" likes - ▶ assistir</div></div></button>"
    :"<button class='top-viral' data-embed='"+esc(v.url)+"' data-titulo='"+esc(semEmoji(v.titulo))+"'>"
-    +(v.thumb?"<img src='"+v.thumb+"'>":"")+"<div><b>"+(i+1)+". "+esc(semEmoji(v.titulo))+"</b><div class='small' style='display:flex;align-items:center;gap:6px'>"+ICO.play+"assistir aqui</div></div></button>"}).join(""):"")
+    +(v.thumb?"<img src='"+v.thumb+"'>":"")+"<div><b>"+(i+1)+". "+esc(semEmoji(v.titulo))+"</b><div class='small'>▶ assistir aqui</div></div></button>"}).join(""):"")
  +(item.links&&item.links.length?"<div style='margin-top:10px'><b>Fontes</b>"+htmlLinks(item.links)+"</div>":"")+"</div>"}
 async function atualizarAoVivo(div){
  var item=div._item;if(!item||item.plataforma!=="YouTube"||!item.canalId)return;
@@ -801,7 +775,7 @@ async function carregarItem(div){
  if(!entrada)return alert("Coloca link, @ ou nome exato");
  div._item=null;if(div._timer)clearInterval(div._timer);
  var inicio=Date.now();
- slot.innerHTML="<div class='gerando'>"+miniHtml()+"<div class='small' style='color:#22d3ee;font-weight:900'>[ACHANDO O CERTO]</div></div>";
+ slot.innerHTML="<div class='gerando'><div class='spinner'></div><div class='small' style='color:#22d3ee;font-weight:900'>[ACHANDO O CERTO]</div></div>";
  var item=null,dinheiro=/r\$|reais/i.test(entrada)?numeroDoTexto(entrada):0;
  try{
   if(plataforma==="Dinheiro"||dinheiro>0)
@@ -836,15 +810,14 @@ function pontuacao(i){return Math.log10(1+i.seguidores)*3+Math.log10(1+i.views)*
  +Math.log10(1+i.likes)*2+Math.log10(1+i.faturamento)*2}
 async function videoGrafico(lista,vencedor,pergunta){
  var ordenados=lista.slice().sort(function(a,b){return pontuacao(b)-pontuacao(a)}).slice(0,12);
- var cenas=[{titulo:"NAVEGATION GRAFICS",texto:pergunta,
-   fala:"Bem-vindo ao Navigation Grafics. Hoje a comparação é: "+pergunta},
+ var cenas=[{titulo:"NAVEGATION GRAFICS",texto:pergunta,fala:"Bem-vindo ao Navigation Grafics. Hoje a comparação é: "+pergunta},
   {titulo:"OS PARTICIPANTES",texto:ordenados.map(function(i){return i.nome}).join("  x  "),
    fala:"Os participantes são "+ordenados.map(function(i){return i.nome}).join(", contra ")+"."}];
  ordenados.slice(0,4).forEach(function(item){cenas.push({titulo:item.nome,item:item,
   texto:num(item.seguidores)+" seguidores - "+num(item.views)+" views",
   fala:item.nome+" tem "+num(item.seguidores)+" seguidores, "+num(item.views)
    +" visualizações. Monetização: "+item.monetizacao+". Faturamento estimado: "+num(item.faturamento)+" reais."})});
- cenas.push({titulo:"GRÁFICO",grafico:true,texto:"Seguidores, views, likes e faturamento",fala:"Agora veja o gráfico subindo."});
+ cenas.push({titulo:"GRÁFICO",grafico:true,texto:"",fala:"Agora veja o gráfico subindo."});
  cenas.push({titulo:"VENCEDOR",vencedor:true,item:vencedor,texto:vencedor.nome,
   fala:"E o vencedor é "+vencedor.nome+", porque lidera audiência, views, engajamento e faturamento."});
  cenas.push({titulo:"CONCLUSÃO",texto:"Dados nos cards abaixo",fala:"Essa foi a análise do Navigation Grafics."});
@@ -863,7 +836,7 @@ async function videoGrafico(lista,vencedor,pergunta){
   if(linha)linhas.push(linha);return linhas}
  function desenhar(tempo){
   var indice=Math.min(cenas.length-1,Math.floor(tempo/duracaoCena)),cena=cenas[indice];
-  var dentro=(tempo-indice*duracaoCena)/duracaoCena,entrada=Math.min(1,dentro*4),desloc=(1-entrada)*70;
+  var dentro=(tempo-indice*duracaoCena)/duracaoCena,desloc=(1-Math.min(1,dentro*4))*70;
   var grad=ctx.createRadialGradient(480,220,60,480,270,720);
   grad.addColorStop(0,"#164e63");grad.addColorStop(.55,"#0b1220");grad.addColorStop(1,"#050914");
   ctx.fillStyle=grad;ctx.fillRect(0,0,960,540);ctx.textAlign="center";
@@ -886,8 +859,7 @@ async function videoGrafico(lista,vencedor,pergunta){
     ctx.strokeStyle=cena.vencedor?"#facc15":"#22d3ee";ctx.lineWidth=6;
     ctx.beginPath();ctx.arc(480,248-desloc,raio+4,0,Math.PI*2);ctx.stroke()}
    ctx.fillStyle="#e2e8f0";ctx.font="700 27px Arial";
-   var linhas=[];String(cena.texto).split("\n").forEach(function(p){linhas=linhas.concat(quebrar(p,800))});
-   linhas.slice(0,5).forEach(function(l,i){ctx.fillText(l,480,(item?372:238)+i*38-desloc)});
+   quebrar(cena.texto,800).slice(0,5).forEach(function(l,i){ctx.fillText(l,480,(item?372:238)+i*38-desloc)});
    if(cena.vencedor)for(var k=0;k<90;k++){ctx.fillStyle=cores[k%cores.length];
     ctx.fillRect((k*97+tempo*.16)%960,(k*61+tempo*.28)%540,7,12)}}
   ctx.fillStyle="rgba(0,0,0,.62)";ctx.fillRect(54,478,852,42);
@@ -906,22 +878,20 @@ async function videoGrafico(lista,vencedor,pergunta){
  await new Promise(function(res){
   function quadro(agora){var tempo=agora-inicio;
    if(tempo>=60000){desenhar(59999);res();return}
-   desenhar(tempo);
-   $("statusGrafics").textContent="[VÍDEO COM NARRAÇÃO: "+Math.floor(tempo/1000)+"s / 60s]";
+   desenhar(tempo);$("statusGrafics").textContent="[VÍDEO COM NARRAÇÃO: "+Math.floor(tempo/1000)+"s / 60s]";
    requestAnimationFrame(quadro)}
   requestAnimationFrame(quadro)});
  if(gravador)return new Promise(function(res){
   gravador.onstop=function(){res(URL.createObjectURL(new Blob(pedacos,{type:"video/webm"})))};
   gravador.stop()});
  return null}
-$("btnComparar").onclick=async function(){
- destravar();
+$("btnComparar").onclick=async function(){destravar();
  for(var div of Array.from($("listaComparar").children))
   if(div.querySelector("input").value.trim()&&!div._item)await carregarItem(div);
  var itens=Array.from($("listaComparar").children).map(function(d){return d._item}).filter(Boolean);
  if(itens.length<2)return alert("Coloca pelo menos 2 pra comparar");
  var pergunta=$("perguntaComparar").value.trim()||"Quem é o maior dessa comparação?";
- $("resultadoGrafics").innerHTML="<div class='gerando'>"+miniHtml()+"<div>Comparando "+itens.length+" itens...</div></div><div id='slotGrafico'></div>";
+ $("resultadoGrafics").innerHTML="<div class='gerando'><div class='spinner'></div><div>Comparando "+itens.length+" itens...</div></div><div id='slotGrafico'></div>";
  var vencedor=itens.slice().sort(function(a,b){return pontuacao(b)-pontuacao(a)})[0];
  var explicacao=await conversar("MODO GRAFICS. Responda FORMAL, sem giria e sem emojis. Pergunta: "+pergunta+"\nDados:\n"
   +itens.map(function(i){return i.nome+" ("+i.plataforma+") seguidores: "+num(i.seguidores)+", views: "+num(i.views)
@@ -998,7 +968,7 @@ function listaRespostas(rs){
   +"</b><div>"+esc(semEmoji(r.texto))+"</div></div></div>"}).join("")+"</div>"}
 function acoesPlayer(){
  var likes=ler("nav_likes",{}),seguindo=ler("nav_inscritos",{})[playerAtual.canalId||playerAtual.canal];
- return "<div class='acoes'><button class='acao "+(likes[playerAtual.videoId]?"ativo":"")+"' id='btnLike'>"+ICO.like
+ return "<div class='acoes'><button class='acao "+(likes[playerAtual.videoId]?"ativo":"")+"' id='btnLike'>"
  +(likes[playerAtual.videoId]?"Curtido":"Like")+"</button>"
  +"<button class='acao "+(seguindo?"":"ativo")+"' id='btnSeguirPlayer'>"+(seguindo?"Seguindo":"Seguir")+"</button>"
  +"<button class='acao' id='btnCompartilhar'>Compartilhar</button>"
@@ -1124,8 +1094,8 @@ function renderNV(itens,acrescentar){
   +esc(semEmoji(item.titulo))+"</b><div class='small'><span data-canal-nv='"+indice+"' style='color:#22d3ee;font-weight:900;cursor:pointer'>"
   +esc(semEmoji(item.canal||redeAtual.nome))+"</span> - "+esc(item.tipo||"")+"</div>"
   +(item.descricao?"<div class='small'>"+esc(semEmoji(item.descricao).slice(0,160))+"</div>":"")
-  +"<div class='nv-acoes'><button data-acao='assistir'>"+ICO.play+"Assistir aqui</button>"
-  +"<button data-acao='like' class='"+(likes[item.url]?"ativo":"")+"'>"+ICO.like+(likes[item.url]?"Curtido":"Like")+"</button>"
+  +"<div class='nv-acoes'><button data-acao='assistir'>▶ Assistir aqui</button>"
+  +"<button data-acao='like' class='"+(likes[item.url]?"ativo":"")+"'>"+(likes[item.url]?"Curtido":"Like")+"</button>"
   +"<button data-acao='seguir' class='"+(seguindo[item.canal||item.url]?"ativo":"")+"'>"
   +(seguindo[item.canal||item.url]?"Seguindo":"Seguir")+"</button>"
   +"<a target='_blank' href='"+item.url+"'>Validar no "+esc(redeAtual.nome)+"</a></div>"
@@ -1206,7 +1176,7 @@ $("resultadosNV").addEventListener("click",function(e){
   else if(botao.dataset.acao==="like"){
    var likes=ler("nav_nv_likes",{});likes[item.url]=!likes[item.url];sal("nav_nv_likes",likes);
    botao.classList.toggle("ativo",likes[item.url]);
-   botao.innerHTML=ICO.like+(likes[item.url]?"Curtido":"Like")}
+   botao.textContent=likes[item.url]?"Curtido":"Like"}
   else{var seguindo=ler("nav_nv_seguindo",{}),chave=item.canal||item.url;
    seguindo[chave]=!seguindo[chave];sal("nav_nv_seguindo",seguindo);
    botao.classList.toggle("ativo",seguindo[chave]);
@@ -1263,7 +1233,7 @@ document.addEventListener("click",async function(e){
   var likes=ler("nav_likes",{});
   likes[playerAtual.videoId]=!likes[playerAtual.videoId];sal("nav_likes",likes);
   e.target.classList.toggle("ativo",likes[playerAtual.videoId]);
-  e.target.innerHTML=ICO.like+(likes[playerAtual.videoId]?"Curtido":"Like");return}
+  e.target.textContent=likes[playerAtual.videoId]?"Curtido":"Like";return}
  if(e.target.id==="btnSeguirPlayer"&&playerAtual){
   var inscritos=ler("nav_inscritos",{}),chave=playerAtual.canalId||playerAtual.canal;
   inscritos[chave]=!inscritos[chave];sal("nav_inscritos",inscritos);
@@ -1307,6 +1277,18 @@ function salvarMsg(d){sal("nav_messengers",d)}
 function chaveEmail(e){return encodeURIComponent(e).replace(/\./g,"%2E")}
 function chaveChat(a,b){return [a,b].sort().join("|")}
 var ultimoPublish=0,pessoasOnline={},buscaMsgTimer=null;
+function registroPessoas(){return ler("nav_pessoas_conhecidas",{})}
+function registrarPessoa(p){
+ if(!p||!p.email||!p.nome)return;
+ var email=String(p.email).toLowerCase(),reg=registroPessoas(),atual=reg[email];
+ if(!atual||(p.visto||0)>=(atual.visto||0)){
+  reg[email]={nome:p.nome,email:email,foto:p.foto||fotoGerada(p.nome),visto:p.visto||Date.now()};
+  sal("nav_pessoas_conhecidas",reg)}}
+function sincronizarRegistro(){
+ Object.entries(ler("nav_contas",{})).forEach(function(par){
+  if(par[1]&&par[1].nome)registrarPessoa({nome:par[1].nome,email:par[0],foto:par[1].foto,visto:par[1].visto})});
+ Object.values(pessoasOnline).forEach(registrarPessoa)}
+setInterval(sincronizarRegistro,3000);
 function publicarPerfil(forcar){
  if(!usuario)return;
  var contas=ler("nav_contas",{});
@@ -1316,6 +1298,7 @@ function publicarPerfil(forcar){
  contas[usuario.email].visto=Date.now();contas[usuario.email].logado=true;
  sal("nav_contas",contas);
  pessoasOnline[usuario.email]={nome:usuario.nome,email:usuario.email,foto:contas[usuario.email].foto,visto:Date.now()};
+ registrarPessoa(pessoasOnline[usuario.email]);
  if(gun&&(forcar||Date.now()-ultimoPublish>4000)){
   ultimoPublish=Date.now();
   var dados={nome:usuario.nome,email:usuario.email,
@@ -1323,8 +1306,8 @@ function publicarPerfil(forcar){
   gunGet("profiles").forEach(function(no){no.get(chaveEmail(usuario.email)).put(dados)})}}
 setInterval(function(){if(usuario)publicarPerfil(false)},5000);
 function textoVisto(email){
- var c=pessoasOnline[email]||ler("nav_contas",{})[email];
- if(!c||!c.visto)return "visto por último: nunca";
+ var c=pessoasOnline[email]||registroPessoas()[email]||ler("nav_contas",{})[email];
+ if(!c||!c.visto)return "ainda não entrou / offline";
  var min=Math.floor((Date.now()-c.visto)/60000);
  if(min<2)return "online agora";
  if(min<60)return "visto por último há "+min+" min";
@@ -1332,15 +1315,19 @@ function textoVisto(email){
  if(h<24)return "visto por último há "+h+"h";
  return "visto por último em "+new Date(c.visto).toLocaleDateString("pt-BR")}
 function contasLogadas(){
- publicarPerfil(false);
+ publicarPerfil(false);sincronizarRegistro();
  var mapa={};
+ Object.values(registroPessoas()).forEach(function(p){mapa[p.email]=p});
  Object.entries(ler("nav_contas",{})).forEach(function(par){
-  if(par[1]&&par[1].nome)mapa[par[0]]={nome:par[1].nome,email:par[0],foto:par[1].foto,visto:par[1].visto||0}});
+  if(par[1]&&par[1].nome&&(!mapa[par[0]]||(par[1].visto||0)>=(mapa[par[0]].visto||0)))
+   mapa[par[0]]={nome:par[1].nome,email:par[0],foto:par[1].foto,visto:par[1].visto||0}});
  Object.values(pessoasOnline).forEach(function(p){
   if(p&&p.email&&p.nome&&(!mapa[p.email]||(p.visto||0)>=(mapa[p.email].visto||0)))mapa[p.email]=p});
  return Object.values(mapa)
   .filter(function(p){return usuario&&p.email!==usuario.email})
-  .sort(function(a,b){return (b.visto||0)-(a.visto||0)})
+  .sort(function(a,b){
+   var ao=Date.now()-(a.visto||0)<120000?0:1,bo=Date.now()-(b.visto||0)<120000?0:1;
+   return ao-bo||(b.visto||0)-(a.visto||0)})
   .map(function(p){return[p.email,p]})}
 function botoesPessoa(email){
  var d=dadosMsg();
@@ -1351,57 +1338,72 @@ function botoesPessoa(email){
  if(pediuPraMim)return "<button class='acao ativo' data-aceitar='"+email+"'>Aceitar amizade</button><button class='acao' data-contato='"+email+"'>Conversar</button>";
  if(jaPediu)return "<span class='small'>Pedido enviado</span><button class='acao ativo' data-contato='"+email+"'>Conversar</button>";
  return "<button class='acao' data-pedir='"+email+"'>Pedir amizade</button><button class='acao ativo' data-contato='"+email+"'>Conversar</button>"}
+function cardPessoa(email,c){
+ var online=c.visto&&Date.now()-c.visto<120000;
+ return "<div class='pessoa'><img src='"+(c.foto||fotoGerada(c.nome))+"'>"
+ +"<h3 style='margin:10px 0 2px'>"+esc(c.nome)+"</h3><div class='small'>"+esc(email)+"</div>"
+ +"<div class='small' style='margin:6px 0'><span class='dot' style='background:"+(online?"#22c55e":"#666")+"'></span>"
+ +(online?"online agora":textoVisto(email))+"</div>"
+ +"<div class='acoes' style='justify-content:center'>"+botoesPessoa(email)+"</div></div>"}
 function renderConheca(){
  if(!usuario)return;
  var termo=norm($("inputBuscaPessoa").value),todas=contasLogadas();
- var pessoas=todas.filter(function(par){return !termo||norm(par[1].nome).includes(termo)||norm(par[0]).includes(termo)});
+ var pessoas=todas.filter(function(par){
+  return !termo||norm(par[1].nome).includes(termo)||norm(par[0]).includes(termo)});
+ var online=pessoas.filter(function(par){return Date.now()-(par[1].visto||0)<120000});
+ var offline=pessoas.filter(function(par){return Date.now()-(par[1].visto||0)>=120000});
  $("statusConheca").textContent=todas.length
-  ?todas.length+" conta(s) encontrada(s), da mais recente pra mais antiga. Atualizando sozinho..."
-  :"Procurando contas online... deixa esta tela aberta, atualiza sozinho.";
- $("listaConheca").innerHTML=pessoas.length?pessoas.map(function(par){
-  var email=par[0],c=par[1],online=c.visto&&Date.now()-c.visto<120000;
-  return "<div class='pessoa'><img src='"+(c.foto||fotoGerada(c.nome))+"'>"
-  +"<h3 style='margin:10px 0 2px'>"+esc(c.nome)+"</h3><div class='small'>"+esc(email)+"</div>"
-  +"<div class='small' style='margin:6px 0'><span class='dot' style='background:"+(online?"#22c55e":"#666")+"'></span>"
-  +textoVisto(email)+"</div><div class='acoes' style='justify-content:center'>"
-  +botoesPessoa(email)+"</div></div>"}).join("")
-  :"<p class='small'>Ninguém pra conhecer com essa busca ainda.</p>"}
+  ?todas.length+" pessoa(s) já entraram na plataforma. Recomendadas pra ti, online primeiro:"
+  :"Procurando quem já entrou na plataforma... deixa aberto, atualiza sozinho.";
+ $("listaConheca").innerHTML=
+  (online.length?"<h3>Online agora</h3>"+online.map(function(par){return cardPessoa(par[0],par[1])}).join(""):"")
+  +(offline.length?"<h3>Offline, mas já entraram</h3>"+offline.map(function(par){return cardPessoa(par[0],par[1])}).join(""):"")
+  +(!pessoas.length?"<p class='small'>Ninguém com essa busca. Digita o e-mail completo da pessoa pra achar ela.</p>":"")}
 function buscarPessoas(){
  if(!usuario)return;
- publicarPerfil(true);ouvirTudo();
- var termo=norm($("inputBuscaPessoa").value),todos=contasLogadas();
- if(!todos.length){
-  $("resultadoPessoas").innerHTML="<p class='small'>Procurando pessoas online... deixa aberto, atualiza sozinho.</p>";
-  renderConheca();return}
+ publicarPerfil(true);ouvirTudo();sincronizarRegistro();
+ var bruto=$("inputBuscaPessoa").value.trim().toLowerCase(),termo=norm(bruto),todos=contasLogadas();
  var achados=todos.filter(function(par){
    return !termo||norm(par[1].nome).includes(termo)||norm(par[0]).includes(termo)})
   .sort(function(a,b){
+   var ae=a[0]===bruto?0:1,be=b[0]===bruto?0:1;
    var ac=norm(a[1].nome).startsWith(termo)?0:1,bc=norm(b[1].nome).startsWith(termo)?0:1;
-   return ac-bc||(b[1].visto||0)-(a[1].visto||0)});
- if(!achados.length){
-  $("resultadoPessoas").innerHTML="<p class='small'>Ninguém com essa inicial/nome ainda. Encontradas: "
-   +todos.map(function(par){return esc(par[1].nome)}).join(", ")+"</p>";
-  renderConheca();return}
- $("resultadoPessoas").innerHTML="<p class='small'>"+achados.length+" pessoa(s) pra conhecer:</p>"
+   return ae-be||ac-bc||(b[1].visto||0)-(a[1].visto||0)});
+ var html="";
+ if(achados.length){
+  html="<p class='small'>"+achados.length+" pessoa(s) encontrada(s), online e offline:</p>"
   +achados.map(function(par){var email=par[0],c=par[1];
+   var online=c.visto&&Date.now()-c.visto<120000;
    return "<div class='item' style='display:flex;gap:10px;align-items:center'>"
    +"<img src='"+(c.foto||fotoGerada(c.nome))+"' style='width:46px;height:46px;border-radius:50%;object-fit:cover'>"
-   +"<div style='flex:1'><b>"+esc(c.nome)+"</b><div class='small'>"+esc(email)+" - "+textoVisto(email)+"</div></div>"
-   +botoesPessoa(email)+"</div>"}).join("");
+   +"<div style='flex:1'><b>"+esc(c.nome)+"</b><div class='small'>"
+   +"<span class='dot' style='background:"+(online?"#22c55e":"#666")+"'></span>"
+   +esc(email)+" - "+(online?"online agora":textoVisto(email))+"</div></div>"
+   +botoesPessoa(email)+"</div>"}).join("")}
+ if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(bruto)&&bruto!==usuario.email
+    &&!achados.some(function(par){return par[0]===bruto})){
+  var nomeEmail=bruto.split("@")[0];
+  registrarPessoa({nome:nomeEmail,email:bruto,foto:fotoGerada(nomeEmail),visto:0});
+  html+="<p class='small'>Essa pessoa ainda não apareceu online pra ti, mas pelo e-mail dá pra chamar:</p>"
+   +cardPessoa(bruto,{nome:nomeEmail,foto:fotoGerada(nomeEmail),visto:0})}
+ if(!html)html=todos.length
+  ?"<p class='small'>Ninguém com essa busca. Digita o nome, o começo do nome ou o e-mail completo.</p>"
+  :"<p class='small'>Procurando pessoas que já entraram... deixa aberto, atualiza sozinho.</p>";
+ $("resultadoPessoas").innerHTML=html;
  renderConheca()}
 function renderMessengers(){
  if(!usuario)return;
  var d=dadosMsg(),contas=ler("nav_contas",{});
  var pedidos=d.pedidos.filter(function(p){return p.para===usuario.email});
  $("listaPedidos").innerHTML=pedidos.length?pedidos.map(function(p){
-  var nome=(pessoasOnline[p.de]||contas[p.de]||{}).nome||p.de;
+  var nome=(pessoasOnline[p.de]||registroPessoas()[p.de]||contas[p.de]||{}).nome||p.de;
   return "<div class='item'><b>"+esc(nome)+"</b><div class='small'>"+esc(p.de)+"</div>"
   +"<div class='acoes'><button class='acao ativo' data-aceitar='"+p.de+"'>Aceitar</button>"
   +"<button class='acao' data-recusar='"+p.de+"'>Recusar</button></div></div>"}).join("")
   :"<p class='small'>Nenhum pedido.</p>";
  var amigos=(d.amigos[usuario.email]||[]).filter(function(e){return !d.bloqueados[usuario.email+"|"+e]});
  $("listaContatos").innerHTML=amigos.length?amigos.map(function(email){
-  var c=pessoasOnline[email]||contas[email]||{nome:email};
+  var c=pessoasOnline[email]||registroPessoas()[email]||contas[email]||{nome:email};
   return "<div class='item' data-contato='"+email+"' style='display:flex;gap:10px;align-items:center'>"
   +"<img src='"+(c.foto||fotoGerada(c.nome))+"' style='width:44px;height:44px;border-radius:50%;object-fit:cover'>"
   +"<div><b>"+esc(c.nome)+"</b><div class='small'>"+textoVisto(email)+"</div></div></div>"}).join("")
@@ -1417,7 +1419,7 @@ $("abaConheca").onclick=function(){mostrarAbaMsg(true)};
 function abrirMessengers(){
  fecharMenu();publicarPerfil(true);ouvirTudo();modoAtual="messengers";atualizarLogo();esconder();
  $("telaMessengers").classList.remove("hidden");
- $("statusMsgOnline").textContent="Buscando contas online de verdade... quem logar aparece aqui e no Conheça melhor.";
+ $("statusMsgOnline").textContent="Quem já entrou aparece aqui e no Conheça melhor, online ou offline. Busca pelo nome ou e-mail completo.";
  mostrarAbaMsg(false);
  clearInterval(buscaMsgTimer);
  buscaMsgTimer=setInterval(function(){
@@ -1459,7 +1461,7 @@ $("telaMessengers").addEventListener("click",function(e){
 var ouvindoChats={};
 function abrirConversaMsg(email){
  contato=email;
- var c=pessoasOnline[email]||ler("nav_contas",{})[email]||{nome:email};
+ var c=pessoasOnline[email]||registroPessoas()[email]||ler("nav_contas",{})[email]||{nome:email};
  $("areaConversaMsg").classList.remove("hidden");
  $("fotoContato").src=c.foto||fotoGerada(c.nome);
  $("nomeContato").textContent=c.nome;
@@ -1542,13 +1544,113 @@ $("btnExcluirContato").onclick=function(){
  d.amigos[usuario.email]=(d.amigos[usuario.email]||[]).filter(function(e){return e!==contato});
  delete d.chats[chaveChat(usuario.email,contato)];salvarMsg(d);
  $("areaConversaMsg").classList.add("hidden");contato=null;renderMessengers();buscarPessoas()};
-var pc=null,fluxoChamada=null,chamadaTratada="";
+
+/* LIGAÇÃO COM VOZ, MUTAR, VIVA-VOZ E EFEITOS */
+var pc=null,fluxoLocal=null,fluxoCanvas=null,chamadaTratada="",
+ mutado=false,cameraLigada=true,vivaVoz=false,efeitoIdx=0,desenhoAtivo=false;
+var EFEITOS=[
+ {nome:"Normal",filtro:"none",extra:""},
+ {nome:"Beleza",filtro:"brightness(1.15) contrast(1.05) saturate(1.25)",extra:"brilho"},
+ {nome:"Preto e branco",filtro:"grayscale(1) contrast(1.15)",extra:""},
+ {nome:"Sepia",filtro:"sepia(.85) contrast(1.1)",extra:""},
+ {nome:"Neon",filtro:"saturate(2.4) hue-rotate(35deg) contrast(1.2)",extra:"neon"},
+ {nome:"Invertido",filtro:"invert(1) hue-rotate(180deg)",extra:""},
+ {nome:"Desenho",filtro:"contrast(1.7) saturate(1.8) brightness(1.08)",extra:"bordas"},
+ {nome:"Fundo roxo",filtro:"saturate(1.35)",extra:"fundo"},
+ {nome:"Zoom cara",filtro:"brightness(1.08)",extra:"zoom"}];
+function atualizarBotoesChamada(){
+ $("btnMutar").textContent=mutado?"Desmutar":"Mutar";
+ $("btnMutar").classList.toggle("ligado",mutado);
+ $("btnCamera").textContent=cameraLigada?"Câmera ligada":"Câmera desligada";
+ $("btnCamera").classList.toggle("ligado",!cameraLigada);
+ $("btnVivaVoz").textContent=vivaVoz?"Viva-voz ligado":"Viva-voz";
+ $("btnVivaVoz").classList.toggle("ligado",vivaVoz);
+ $("btnEfeito").textContent="Efeito: "+EFEITOS[efeitoIdx].nome;
+ $("btnEfeito").classList.toggle("ligado",efeitoIdx>0)}
+function desenharEfeito(){
+ if(!desenhoAtivo)return;
+ var video=$("videoLocal"),canvas=$("canvasLocal"),ctx=canvas.getContext("2d"),ef=EFEITOS[efeitoIdx];
+ ctx.save();
+ if(ef.extra==="fundo"){
+  var grad=ctx.createLinearGradient(0,0,640,480);
+  grad.addColorStop(0,"#581c87");grad.addColorStop(1,"#0ea5e9");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,640,480);
+  ctx.beginPath();ctx.ellipse(320,240,215,225,0,0,Math.PI*2);ctx.clip()}
+ ctx.filter=ef.filtro;
+ if(!cameraLigada){
+  ctx.filter="none";ctx.fillStyle="#111";ctx.fillRect(0,0,640,480);
+  ctx.fillStyle="#fff";ctx.font="900 34px Arial";ctx.textAlign="center";
+  ctx.fillText(usuario?usuario.nome:"Câmera desligada",320,250)}
+ else if(video.readyState>=2){
+  if(ef.extra==="zoom")ctx.drawImage(video,video.videoWidth*.22,video.videoHeight*.08,
+   video.videoWidth*.56,video.videoHeight*.56,0,0,640,480);
+  else ctx.drawImage(video,0,0,640,480)}
+ ctx.restore();
+ if(ef.extra==="neon"&&cameraLigada){
+  ctx.strokeStyle="#22d3ee";ctx.lineWidth=14;ctx.strokeRect(7,7,626,466);
+  ctx.strokeStyle="#e879f9";ctx.lineWidth=5;ctx.strokeRect(20,20,600,440)}
+ if(ef.extra==="brilho"&&cameraLigada){
+  ctx.fillStyle="rgba(255,255,255,.10)";ctx.fillRect(0,0,640,480)}
+ requestAnimationFrame(desenharEfeito)}
+async function aplicarVivaVoz(){
+ var audios=[$("audioRemoto"),$("videoRemoto")];
+ for(var el of audios){
+  el.volume=vivaVoz?1:.65;el.muted=false;
+  if(el.setSinkId){
+   try{
+    var aparelhos=await navigator.mediaDevices.enumerateDevices();
+    var saidas=aparelhos.filter(function(d){return d.kind==="audiooutput"});
+    var alvo=vivaVoz
+     ?saidas.find(function(d){return /speaker|alto|loud/i.test(d.label)})
+     :saidas.find(function(d){return /earpiece|receiver|fone/i.test(d.label)});
+    await el.setSinkId(alvo?alvo.deviceId:"default");
+   }catch(e){}}}
+ $("statusLigacao").textContent=vivaVoz
+  ?"Viva-voz ligado, som no alto-falante."
+  :"Viva-voz desligado. Se o aparelho não trocar sozinho, tira do ouvido que o som sai normal."}
+$("btnMutar").onclick=function(){
+ mutado=!mutado;
+ if(fluxoLocal)fluxoLocal.getAudioTracks().forEach(function(t){t.enabled=!mutado});
+ atualizarBotoesChamada();
+ $("statusLigacao").textContent=mutado?"Você está mutado, a outra pessoa não te ouve.":"Microfone ligado, já podem te ouvir."};
+$("btnCamera").onclick=function(){
+ cameraLigada=!cameraLigada;
+ if(fluxoLocal)fluxoLocal.getVideoTracks().forEach(function(t){t.enabled=cameraLigada});
+ atualizarBotoesChamada()};
+$("btnVivaVoz").onclick=async function(){
+ vivaVoz=!vivaVoz;atualizarBotoesChamada();await aplicarVivaVoz()};
+$("btnEfeito").onclick=function(){
+ efeitoIdx=(efeitoIdx+1)%EFEITOS.length;atualizarBotoesChamada();
+ $("statusLigacao").textContent="Efeito na tua cara: "+EFEITOS[efeitoIdx].nome+". A outra pessoa vê assim também."};
 async function prepararPC(outro){
- pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
- fluxoChamada=await navigator.mediaDevices.getUserMedia({audio:true,video:true});
- $("videoLocal").srcObject=fluxoChamada;
- fluxoChamada.getTracks().forEach(function(t){pc.addTrack(t,fluxoChamada)});
- pc.ontrack=function(e){$("videoRemoto").srcObject=e.streams[0];$("statusLigacao").textContent="Conectado"};
+ pc=new RTCPeerConnection({iceServers:[
+  {urls:"stun:stun.l.google.com:19302"},
+  {urls:"stun:stun1.l.google.com:19302"},
+  {urls:"stun:stun2.l.google.com:19302"}]});
+ fluxoLocal=await navigator.mediaDevices.getUserMedia({
+  audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},
+  video:{width:{ideal:640},height:{ideal:480},facingMode:"user"}});
+ mutado=false;cameraLigada=true;vivaVoz=false;efeitoIdx=0;
+ $("videoLocal").srcObject=fluxoLocal;
+ await $("videoLocal").play().catch(function(){});
+ desenhoAtivo=true;desenharEfeito();
+ fluxoCanvas=$("canvasLocal").captureStream(24);
+ var trilhaAudio=fluxoLocal.getAudioTracks()[0];
+ var trilhaVideo=fluxoCanvas.getVideoTracks()[0];
+ if(trilhaAudio)pc.addTrack(trilhaAudio,fluxoLocal);
+ if(trilhaVideo)pc.addTrack(trilhaVideo,fluxoCanvas);
+ pc.ontrack=function(e){
+  var fluxo=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);
+  if(e.track.kind==="audio"){
+   $("audioRemoto").srcObject=fluxo;$("audioRemoto").muted=false;$("audioRemoto").volume=1;
+   $("audioRemoto").play().catch(function(){
+    $("statusLigacao").textContent="Toca na tela pra liberar o som da ligação."})}
+  if(e.track.kind==="video"){
+   $("videoRemoto").srcObject=fluxo;$("videoRemoto").muted=false;
+   $("videoRemoto").play().catch(function(){})}
+  $("statusLigacao").textContent="Conectado, voz e vídeo chegando."};
+ pc.onconnectionstatechange=function(){
+  if(pc)$("statusLigacao").textContent="Ligação: "+pc.connectionState};
  pc.onicecandidate=function(e){
   if(e.candidate&&gun)gunGet("calls").forEach(function(no){
    no.get(chaveEmail(outro)+"_cand_"+chaveEmail(usuario.email))
@@ -1559,28 +1661,37 @@ async function prepararPC(outro){
    .map().on(async function(d){
     if(d&&d.candidato&&pc&&pc.remoteDescription){
      try{await pc.addIceCandidate(JSON.parse(d.candidato))}catch(e){}}})});
+ atualizarBotoesChamada();
  return pc}
 function desligar(){
+ desenhoAtivo=false;
  if(pc){pc.close();pc=null}
- if(fluxoChamada){fluxoChamada.getTracks().forEach(function(t){t.stop()});fluxoChamada=null}
+ if(fluxoLocal){fluxoLocal.getTracks().forEach(function(t){t.stop()});fluxoLocal=null}
+ if(fluxoCanvas){fluxoCanvas.getTracks().forEach(function(t){t.stop()});fluxoCanvas=null}
+ $("videoRemoto").srcObject=null;$("audioRemoto").srcObject=null;$("videoLocal").srcObject=null;
  $("modalLigacao").classList.remove("show")}
 $("btnDesligar").onclick=desligar;
+$("modalLigacao").addEventListener("pointerdown",function(){
+ $("audioRemoto").play().catch(function(){});
+ $("videoRemoto").play().catch(function(){})});
 $("btnLigarMsg").onclick=async function(){
  if(!contato||!usuario||!gun)return;
  try{
   $("modalLigacao").classList.add("show");
   $("tituloLigacao").textContent="Ligando pra "+$("nomeContato").textContent;
-  $("statusLigacao").textContent="Chamando de verdade...";
+  $("statusLigacao").textContent="Abrindo microfone e câmera...";
   await prepararPC(contato);
-  var oferta=await pc.createOffer();await pc.setLocalDescription(oferta);
+  var oferta=await pc.createOffer({offerToReceiveAudio:true,offerToReceiveVideo:true});
+  await pc.setLocalDescription(oferta);
   var id="call"+Date.now();chamadaTratada=id;
+  $("statusLigacao").textContent="Chamando de verdade...";
   gunGet("calls").forEach(function(no){
    no.get(chaveEmail(contato))
     .put({id:id,de:usuario.email,nome:usuario.nome,oferta:JSON.stringify(oferta),quando:Date.now()});
    no.get(chaveEmail(usuario.email)+"_resposta").on(async function(d){
     if(d&&d.id===id&&d.resposta&&pc&&!pc.remoteDescription){
      await pc.setRemoteDescription(JSON.parse(d.resposta));
-     $("statusLigacao").textContent="Atendeu, conectando..."}})});
+     $("statusLigacao").textContent="Atendeu, conectando voz e vídeo..."}})});
  }catch(e){mostrarErro(502,"Erro na ligação: "+e.message,6);desligar()}};
 var ouvindo=false;
 function ouvirTudo(){
@@ -1592,6 +1703,7 @@ function ouvirTudo(){
    var atual=pessoasOnline[email];
    if(atual&&(atual.visto||0)>=(p.visto||0)&&atual.nome===p.nome)return;
    pessoasOnline[email]={nome:p.nome,email:email,foto:p.foto||fotoGerada(p.nome),visto:p.visto||Date.now()};
+   registrarPessoa(pessoasOnline[email]);
    var contas=ler("nav_contas",{});
    contas[email]=Object.assign({},contas[email],
     {nome:p.nome,foto:pessoasOnline[email].foto,visto:pessoasOnline[email].visto,logado:true});
@@ -1621,17 +1733,19 @@ function ouvirChamadas(){
    try{
     contato=d.de;$("modalLigacao").classList.add("show");
     $("tituloLigacao").textContent="Ligação de "+(d.nome||d.de);
-    $("statusLigacao").textContent="Atendendo...";
+    $("statusLigacao").textContent="Abrindo microfone e câmera...";
     await prepararPC(d.de);
     await pc.setRemoteDescription(JSON.parse(d.oferta));
-    var resposta=await pc.createAnswer();await pc.setLocalDescription(resposta);
+    var resposta=await pc.createAnswer();
+    await pc.setLocalDescription(resposta);
     gunGet("calls").forEach(function(n2){
      n2.get(chaveEmail(d.de)+"_resposta")
       .put({id:d.id,resposta:JSON.stringify(resposta),quando:Date.now()})});
-   }catch(e){mostrarErro(502,"Erro ao atender: "+e.message,6)}})})}
+    $("statusLigacao").textContent="Atendeu, conectando voz e vídeo...";
+   }catch(e){mostrarErro(502,"Erro ao atender: "+e.message,6);desligar()}})})}
 setInterval(function(){publicarPerfil(false);ouvirTudo();ouvirChamadas()},8000);
-atualizarSom();
-renderConversas();atualizarLogo();mostrarHistoricoNV();atualizarAnuncio();
+atualizarSom();atualizarBotoesChamada();
+renderConversas();atualizarLogo();mostrarHistoricoNV();atualizarAnuncio();sincronizarRegistro();
 if(!navigator.onLine)mostrarErro(404,"Sem internet. Verifique sua conexão com a rede WI-FI.",8);
 if(usuario&&usuario.email){
  publicarPerfil(true);ouvirTudo();ouvirChamadas();topo();irInicio()}
