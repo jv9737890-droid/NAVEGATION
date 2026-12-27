@@ -87,9 +87,17 @@ canvas.gv,video.gv{width:100%;border-radius:16px;background:#0b1220;margin-top:1
 .anuncio-app.ativo{display:flex}
 .anuncio-app iframe{border:0;display:block;background:#1a1a1a}
 #anuncioAI iframe,#anuncioGrafics iframe{width:728px;height:90px;flex-shrink:0}
-#anuncioNV iframe{width:160px;height:600px;flex-shrink:0;transform:scale(.16)}
+#anunciosBaixo:has(#anuncioNV.ativo){height:0;border:0;background:transparent;overflow:visible}
+#anuncioNV.ativo{position:fixed;right:10px;top:76px;width:160px;height:600px;z-index:29;display:flex;background:#1a1a1a;border:1px solid #333;border-radius:12px;overflow:hidden}
+#anuncioNV.ativo iframe{width:160px!important;height:600px!important;transform:none!important;flex-shrink:0}
+body:has(#anuncioNV.ativo) .nv-tela{margin-right:182px}
+body:has(#anuncioNV.ativo){padding-bottom:20px}
+@media(max-height:760px){#anuncioNV.ativo{transform:scale(.78);transform-origin:top right}}
 @media(max-width:760px){body{padding-bottom:155px}#anunciosBaixo{height:56px}
-#anuncioAI iframe,#anuncioGrafics iframe{transform:scale(.58)}#anuncioNV iframe{transform:scale(.09)}
+#anuncioAI iframe,#anuncioGrafics iframe{transform:scale(.58)}
+#anuncioNV.ativo{right:2px;top:68px;transform:scale(.5);transform-origin:top right}
+body:has(#anuncioNV.ativo) .nv-tela{margin-right:0;padding-right:88px}
+body:has(#anuncioNV.ativo){padding-bottom:20px}
 .barra{bottom:56px;padding:8px}.erro{bottom:130px}.topo{padding:8px 10px}.logo{font-size:14px}
 .center{padding:66px 10px 10px;justify-content:flex-start}.login-box{padding:20px 16px}
 .buscador select{max-width:94px;font-size:11px}.nv-grid{grid-template-columns:1fr}
@@ -474,8 +482,8 @@ async function chamarGroq(modelo,mensagens,imagem){
  return d.choices[0].message.content.trim()}
 async function chamarGemini(texto,imagem){
  var partes=[{text:texto}];
- if(imagem)partes.push({inlineData:{mimeType:imagem.tipo||"image/jpeg",
-  data:String(imagem.dataUrl).split(",")[1]||""}});
+ if(imagem){var dados=String(imagem.dataUrl),pos=dados.indexOf(String.fromCharCode(44));
+  partes.push({inlineData:{mimeType:imagem.tipo||"image/jpeg",data:dados.substring(pos+1)}})}
  var r=await ft("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
   {method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEM},
    body:JSON.stringify({contents:[{role:"user",parts:partes}]})},45000);
